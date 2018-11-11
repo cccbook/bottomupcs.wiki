@@ -53,13 +53,12 @@ The job of the compiler is to translate the higher level language into assembly 
 
 ### Alignment
 
-Figure 7.1. Alignment
+> Figure 7.1. Alignment
 
 ![](http://www.bottomupcs.com/chapter06/figures/alignment.png)
 
-CPU's can generally only load values into registers from memory on specific alignments. Unaligned loads lead to, at best, performance degradation.
+> CPU's can generally only load values into registers from memory on specific alignments. Unaligned loads lead to, at best, performance degradation.
 
-----
 
 Alignment of variables in memory is an important consideration for the compiler. Systems programmers need to be aware of alignment constraints to help the compiler create the most efficient code it can.
 
@@ -75,7 +74,7 @@ Programmers need to consider alignment especially when creating structs. Whilst 
 
 The C99 standard only says that structures will be ordered in memory in the same order as they are specified in the declaration, and that in an array of structures all elements will be the same size.
 
-Example 7.1. Struct padding example
+> Example 7.1. Struct padding example
 
 ```
 $ cat struct.c
@@ -119,13 +118,12 @@ $ ./struct-packed
 
 In the example above, we contrive a structure that has two bytes (chars followed by a 4 byte integer. The compiler pads the structure as below.
 
-Figure 7.2. Alignment
+> Figure 7.2. Alignment
 
 ![](http://www.bottomupcs.com/chapter06/figures/padding.png)
 
-The compiler pads the structure to align the integer on a 4 byte boundary.
+> The compiler pads the structure to align the integer on a 4 byte boundary.
 
-----
 
 In the other example we direct the compiler not to pad structures and correspondingly we can see that the integer starts directly after the two chars.
 
@@ -146,7 +144,7 @@ Consequently as a programmer you should never make assumptions about the way var
 ### Making Assumptions
 Thus, as a C programmer you need to be familiar with what you can assume about what the compiler will do and what may be variable. What exactly you can assume and can not assume is detailed in the C99 standard; if you are programming in C it is certainly worth the investment in becoming familiar with the rules to avoid writing non-portable or buggy code.
 
-Example 7.2. Stack alignment example
+> Example 7.2. Stack alignment example
 
 ```
 $ cat stack.c
@@ -187,7 +185,7 @@ There are a few common sequences of code that deal with alignment; generally mos
 
 We can take some examples from the Linux kernel, which often has to deal with alignment of pages of memory within the system.
 
-Example 7.3. Page alignment manipulations
+> Example 7.3. Page alignment manipulations
 
 ```c
 [ include/asm-ia64/page.h ]
@@ -301,7 +299,7 @@ Note that when you type gcc that actually runs a driver program that hides most 
 
 We will show the compilation process with the two following examples. Both are C source files, one defined the main() function for the initial program entry point, and another declares a helper type function. There is one global variable too, just for illustration.
 
-Example 7.4. Hello World
+> Example 7.4. Hello World
 
 ```c
 #include <stdio.h>
@@ -323,7 +321,7 @@ int main(void)
 }
 ```
 
-Example 7.5. Function Example
+> Example 7.5. Function Example
 
 ```c
 #include <stdio.h>
@@ -346,7 +344,7 @@ All compilers have an option to only execute the first step of compilation. Usua
 
 Thus we can show the first step with gcc -S as illustrated in the example below.
 
-Example 7.6. Compilation Example
+> Example 7.6. Compilation Example
 
 ```
 ianw@lime:~/programs/csbu/wk7/code$ gcc -S hello.c
@@ -413,7 +411,7 @@ We now have two assembly files ready to be assembled into machine code!
 ### Assembly
 Assembly is a fairly straight forward process. The assembler is usually called as and takes arguments in a similar fashion to gcc
 
-Example 7.7. Assembly Example
+> Example 7.7. Assembly Example
 
 ```
 ianw@lime:~/programs/csbu/wk7/code$ as -o function.o function.s
@@ -427,7 +425,7 @@ After assembling we have object code, which is ready to be linked together into 
 
 We can't inspect the object code directly, as it is in a binary format (in future weeks we will learn about this binary format). However we can use some tools to inspect the object files, for example readelf --symbols will show us symbols in the object file.
 
-Example 7.8. Readelf Example
+> Example 7.8. Readelf Example
 
 ```
 ianw@lime:~/programs/csbu/wk7/code$ readelf --symbols ./hello.o
@@ -486,7 +484,7 @@ Actually invoking the linker, called ld, is a very complicated process on a real
 
 But of course we can spy on what gcc is doing under the hood with the -v (verbose) flag.
 
-Example 7.9. Linking Example
+> Example 7.9. Linking Example
 
 ```
 /usr/lib/gcc-lib/ia64-linux/3.3.5/collect2 -static 
@@ -532,7 +530,7 @@ Although the details are complicated, the concept is straight forward. All the o
 ### The Executable
 We will go into more details about the executable in the short future, but we can do some inspection in a similar fashion to the object files to see what has happened.
 
-Example 7.10. Executable Example
+> Example 7.10. Executable Example
 
 ```
 ianw@lime:~/programs/csbu/wk7/code$ gcc -o program hello.c function.c

@@ -8,7 +8,7 @@ We can think of each process as a bundle of elements kept by the kernel to keep 
 
 ## Elements of a process
 
-Figure 5.1. The Elements of a Process
+> Figure 5.1. The Elements of a Process
 
 ![](http://www.bottomupcs.com/chapter04/figures/theprocess.png)
 
@@ -61,7 +61,7 @@ We can see how having a stack brings about many of the features of functions.
 * Stacks are ultimately managed by the compiler, as it is responsible for generating the program code. To the operating system the stack just looks like any other area of memory for the process.
 * To keep track of the current growth of the stack, the hardware defines a register as the stack pointer. The compiler (or the programmer, when writing in assembler) uses this register to keep track of the current top of the stack.
 
-Example 5.1. Stack pointer example
+> Example 5.1. Stack pointer example
 
 ```
 $ cat sp.c
@@ -162,7 +162,7 @@ All other processes can be considered children of this initial process. Processe
 
 Certainly children can create more children and so on and so forth.
 
-Example 5.2. pstree example
+> Example 5.2. pstree example
 
 ```
 init-+-apmd
@@ -208,7 +208,7 @@ clone allows you to explicitly specify which parts of the new process are copied
 #### Threads
 While fork copies all of the attributes we mentioned above, imagine if everything was copied for the new process except for the memory. This means the parent and child share the same memory, which includes program code and data.
 
-Figure 5.4. Threads
+> Figure 5.4. Threads
 
 ![](http://www.bottomupcs.com/chapter04/figures/threads.png)
 
@@ -254,7 +254,8 @@ A process stays as a zombie until the parent collects the return code with the w
 In this case, the zombie child will be reparented to the init process which has a special handler that reaps the return value. Thus the process is finally free and the descriptor can be removed from the kernels process table.
 
 #### Zombie example
-Example 5.3. Zombie example process
+
+> Example 5.3. Zombie example process
 
 ```
 $ cat zombie.c
@@ -337,7 +338,7 @@ The current scheduler is known as the O(1) scheduler, which refers to the proper
 
 Previous incarnations of the Linux scheduler used the concept of goodness to determine which process to run next. All possible tasks are kept on a run queue, which is simply a linked list of processes which the kernel knows are in a "runnable" state (i.e. not waiting on disk activity or otherwise asleep). The problem arises that to calculate the next process to run, every possible runnable process must have its goodness calculated and the one with the highest goodness ``wins''. You can see that for more tasks, it will take longer and longer to decide which processes will run next.
 
-Figure 5.5. The O(1) scheduler
+> Figure 5.5. The O(1) scheduler
 
 ![](http://www.bottomupcs.com/chapter04/figures/o1queue.png)
 
@@ -387,7 +388,7 @@ This raises the question of what happens after the signal is received. Once the 
 ### Example
 The following simple program introduces a lot of signals to run!
 
-Example 5.4. Signals Example
+> Example 5.4. Signals Example
 
 ```
 $ cat signal.c

@@ -45,18 +45,18 @@ ELF is an extremely flexible format for representing binary code in a system. By
 
 ELF extends on COFF and gives the header sufficient flexibility to define an arbitrary number of sections, each with its own properties. This facilitates easier dynamic linking and debugging.
 
-Figure 8.1. ELF Overview
+> Figure 8.1. ELF Overview
 
 ![](http://www.bottomupcs.com/chapter07/figures/elf-overview.png)
 
-ELF Overview
+> ELF Overview
 
-----
 
 ### ELF File Header
+
 Overall, the file has a file header which describes the file in general and then has pointers to each of the individual sections that make up the file. Example 8.1, “The ELF Header” shows the description as given in the API documentation for ELF32 (the 32-bit form of ELF). This is the layout of the C structure which defines a ELF header.
 
-Example 8.1. The ELF Header
+> Example 8.1. The ELF Header
 
 ```
 typedef struct {
@@ -77,7 +77,7 @@ typedef struct {
 } Elf32_Ehdr;
 ```
 
-Example 8.2. The ELF Header, as shown by readelf 
+> Example 8.2. The ELF Header, as shown by readelf 
 
 ```
 $ readelf --header /bin/ls
@@ -111,7 +111,7 @@ shows a human readable form as present by the readelf program, which is part of 
 
 The e_ident array is the first thing at the start of any ELF file, and always starts with a few "magic" bytes. The first byte is 0x7F and then the next three bytes are "ELF". You can inspect an ELF binary to see this for yourself with something like the hexdump command.
 
-Example 8.3. Inspecting the ELF magic number
+> Example 8.3. Inspecting the ELF magic number
 
 ```
   1 ianw@mingus:~$ hexdump -C /bin/ls | more
@@ -126,7 +126,7 @@ Next we have some flags for the type of machine this binary is created for. The 
 
 The apparently innocuous entry point address seems straight forward enough; this is the address in memory that the program code starts at. Beginning C programmers are told that main() is the first program called in your program. Using the entry point address we can actually verify that it isn't.
 
-Example 8.4. Investigating the entry point
+> Example 8.4. Investigating the entry point
 
 ```
 $ cat test.c
@@ -172,7 +172,7 @@ As we have done before, it is sometimes easier to look at the higher level of ab
 
 As we mentioned the ELF file has an header that describes the overall layout of the file. The ELF header actually points to another group of headers called the program headers. These headers describe to the operating system anything that might be required for it to load the binary into memory and execute it. Segments are described by program headers, but so are some other things required to get the executable running.
 
-Example 8.5. The Program Header
+> Example 8.5. The Program Header
 
 ```
 typedef struct {
@@ -201,7 +201,7 @@ As we have mentioned, sections make up segments. Sections are a way to organise 
 
 We've seen how segments ultimately come down to a blob of data in a file on disk with some descriptions about where it should be loaded and what permissions it has. Sections have a similar header to segments, as shown in Example 8.6, “Sections ”.
 
-Example 8.6. Sections
+> Example 8.6. Sections
 
 ```c
 typedef struct {
@@ -223,7 +223,7 @@ Sections have a few more types defined for the sh_type field; for example a sect
 
 Below we will examine the program listed in Example 8.7, “Sections ”.
 
-Example 8.7. Sections
+> Example 8.7. Sections
 
 ```c
 #include <stdio.h>
@@ -245,7 +245,7 @@ int main(void)
 
 Example 8.8, “Sections readelf output ” shows the output of readelf with some parts stripped clarity. Using this output we can analyse each part of our simple program and see where it ends up in the final output binary.
 
-Example 8.8. Sections readelf output
+> Example 8.8. Sections readelf output
 
 ```
 $ readelf --all ./sections
@@ -324,7 +324,7 @@ main however lives in the .text section, as we expect (remember the name "text" 
 
 ### Sections and Segments together
 
-Example 8.9. Sections and Segments
+> Example 8.9. Sections and Segments
 
 ```
 $ readelf --segments /bin/ls
@@ -379,7 +379,7 @@ Executables are of course one of the primary uses of the ELF format. Contained w
 
 Since an executable is designed to be run in a process with a unique address space (see Chapter 6, Virtual Memory) the code can make assumptions about where the various parts of the program will be loaded in memory. Example 8.10, “Segments of an executable file” shows an example using the readelf tool to examine the segments of an executable file. We can see the virtual addresses at which the LOAD segments are required to be placed at. We can further see that one segment is for code — it has read and execute permissions only — and one is for data, unsurprisingly with read and write permissions, but importantly no execute permissions (without execute permissions, even if a bug allowed an attacker to introduce arbitrary data the pages backing it would not be marked with execute permissions, and most processors will hence disallow any execution of code in those pages).
 
-Example 8.10. Segments of an executable file
+> Example 8.10. Segments of an executable file
 
 ```
 $ readelf --segments /bin/ls
@@ -432,7 +432,7 @@ A static library is simply a group of object files. The object files are kept in
 
 Below we show the creation of basic static library and introduce some common tools for working with libraries.
 
-Example 8.11. Creating and using a static library
+> Example 8.11. Creating and using a static library
 
 ```
 $ cat library.c
@@ -515,7 +515,7 @@ Traditionally the primary method of post mortem debugging is referred to as the 
 
 Thus a core dump is simply a complete snapshot of the program as it was running at a particular time. A debugger can then be used to examine this dump and reconstruct the program state. Example 8.12, “Example of creating a core dump and using it with gdb” shows a sample program that writes to a random memory location in order to force a crash. At this point the processes will be halted and a dump of the current state is recorded.
 
-Example 8.12. Example of creating a core dump and using it with gdb
+> Example 8.12. Example of creating a core dump and using it with gdb
 
 ```
 $ cat coredump.c
@@ -552,7 +552,7 @@ As Example 8.12, “Example of creating a core dump and using it with gdb” sho
 
 Including debugging information can make executable files and libraries very large; although this data is not required resident in memory for actually running it can still take up considerable disk space. Thus the usual process is to strip this information from the ELF file. While it is possible to arrange for shipping of both stripped and unstripped files, most all current binary distribution methods provide the debugging information in separate files. The objcopy tool can be used to extract the debugging information (--only-keep-debug) and then add a link in the original executable to this stripped information (--add-gnu-debuglink). After this is done, a special section called .gnu_debuglink will be present in the original executable, which contains a hash so that when a debugging sessions starts the debugger can be sure it associates the right debugging information with the right executable.
 
-Example 8.13. Example of stripping debugging information into separate files using objcopy
+> Example 8.13. Example of stripping debugging information into separate files using objcopy
 
 ```
 $ gcc -g -shared -o libtest.so libtest.c
@@ -573,7 +573,7 @@ Symbols take up much less space, but are also targets for removal from final out
 ### Inside coredumps
 A coredump is really just another ELF file; this illustrates the flexibility of ELF as a binary format.
 
-Example 8.14. Example of using readelf and eu-readelf to examine a coredump.
+> Example 8.14. Example of using readelf and eu-readelf to examine a coredump.
 
 ```
 $ readelf --all ./core
@@ -697,7 +697,7 @@ For the most part, organisation of code, data and symbols is something a program
 
 The modinfo tool can inspect this information within a module and present it to the user. Below we use the example of the FUSE Linux kernel module, which allows user-space libraries to provide file-system implementations to the kernel.
 
-Example 8.15. Example of modinfo output
+> Example 8.15. Example of modinfo output
 
 ```
   1 $ cd /lib/modules/$(uname -r)
@@ -755,7 +755,7 @@ Example 8.15. Example of modinfo output
 
 As you can see above, modinfo is parsing the .modinfo section embedded within the module file to present the details of the module. Example 8.16, “Putting module info into sections” shows how one field, the "author" is put into the module. The code mostly comes from include/linux/module.h.
 
-Example 8.16. Putting module info into sections
+> Example 8.16. Putting module info into sections
 
 ```
   1 /*
@@ -802,7 +802,7 @@ There is extensive use of stringification macros, which are rather arcane tricks
 
 We can inspect the symbols placed in the final module to see the end result:
 
-Example 8.17. Module symbols in .modinfo sections
+> Example 8.17. Module symbols in .modinfo sections
 
 ```
   1 $ objdump --syms ./fuse.ko | grep modinfo
@@ -830,7 +830,7 @@ In Example 8.7, “Sections ” we described how sections make up segments in th
 
 Example 8.18, “The default linker script” shows an extract of the default linker script, which the linker will show when given its verbose flag via specifying -Wl,--verbose to gcc. The default script is built-in to the linker and is based on the standard API definitions to create working user-space programs for the building platform.
 
-Example 8.18. The default linker script
+> Example 8.18. The default linker script
 
 ```
   1 $ gcc -Wl,--verbose -o test test.c
@@ -933,7 +933,7 @@ We mentioned that programmers make system calls indirectly through calling funct
 ### Starting the program
 Once the kernel has loaded the interpreter it passes it to the entry point as given in the interpreter file (note will not examine how the dynamic linker starts at this stage; see Chapter 9, Dynamic Linking for a full discussion of dynamic linking). The dynamic linker will jump to the entry point address as given in the ELF binary.
 
-Example 8.19. Disassembley of program startup
+> Example 8.19. Disassembley of program startup
 
 ```
   1 $ cat test.c
@@ -1010,7 +1010,7 @@ At this stage we can see that the __libc_start_main function will receive quite 
 
 We need some way to indicate in the source code that a function should be called by init or fini. With gcc we use attributes to label two functions as constructors and destructors in our main program. These terms are more commonly used with object oriented languages to describe object life cycles.
 
-Example 8.20. Constructors and Destructors
+> Example 8.20. Constructors and Destructors
 
 ```
   1 $ cat test.c

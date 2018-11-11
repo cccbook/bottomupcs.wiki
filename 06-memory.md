@@ -23,13 +23,11 @@ While 64-bit processors have 64-bit wide registers, systems generally do not imp
 
 Thus most architectures define an unimplemented region of the address space which the processor will consider invalid for use. x86-64 and Itanium both define the most-significant valid bit of an address, which must then be sign-extended (see the section called “Sign-extension”) to create a valid address. The result of this is that the total address space is effectively divided into two parts, an upper and a lower portion, with the addresses in-between considered invalid. This is illustrated in Figure 6.1, “Illustration of canonical addresses”. Valid addresses are termed canonical addresses (invalid addresses being non-canonical).
 
-Figure 6.1. Illustration of canonical addresses
+> Figure 6.1. Illustration of canonical addresses
 
 ![](http://www.bottomupcs.com/chapter05/figures/canonical.png)
 
-By defining a most-significant bit that must be sign-extended to create a full address, the address-space is effectively partitioned into upper and lower portions, with intermediate addresses considered invalid by the processor.
-
-----
+> By defining a most-significant bit that must be sign-extended to create a full address, the address-space is effectively partitioned into upper and lower portions, with intermediate addresses considered invalid by the processor.
 
 The exact most-significant bit value for the processor can usually be found by querying the processor itself using its informational instructions. Although the exact value is implementation dependent, a typical value would be 48; providing 248 = 256 TiB of usable address-space.
 
@@ -45,7 +43,7 @@ The total address-space is divided into individual pages. Pages can be many diff
 
 Additionally, each page has a number of attributes set by the operating system. Generally, these include read, write and execute permissions for the current page. For example, the operating system can generally mark the code pages of a process with an executable flag and the processor can choose to not execute any code from pages without this bit set.
 
-Figure 6.2. Virtual memory pages
+> Figure 6.2. Virtual memory pages
 
 ![](http://www.bottomupcs.com/chapter05/figures/page.png)
 
@@ -83,13 +81,12 @@ When translating a virtual-address to a physical-address we only deal with the p
 
 Since the page-tables are under the control of the operating system, if the virtual-address doesn't exist in the page-table then the operating-system knows the process is trying to access memory that has not been allocated to it and the access will not be allowed.
 
-Figure 6.3. Virtual Address Translation
+> Figure 6.3. Virtual Address Translation
 
 ![](http://www.bottomupcs.com/chapter05/figures/virtaddress.png)
 
-Converting a virtual address to a physical address
+> Converting a virtual address to a physical address
 
-----
 
 We can follow this through for our previous example of a simple linear page-table. We calculated that a 32-bit address-space would require a table of 1048576 entries when using 4KiB pages. Thus to map a theoretical address of 0x80001234, the first step would be to remove the offset bits. In this case, with 4KiB pages, we know we have 12-bits (2<sup>12</sup> == 4096) of offset. So we would right-shift out 12-bits of the virtual address, leaving us with 0x80001. Thus (in decimal) the value in row 524289 of the linear page table would be the physical frame corresponding to this page.
 
@@ -162,13 +159,12 @@ Segmentation is really only interesting as a historical note, since virtual memo
 
 In segmentation there are a number of registers which hold an address that is the start of a segment. The only way to get to an address in memory is to specify it as an offset from one of these segment registers. The size of the segment (and hence the maximum offset you can specify) is determined by the number of bits available to offset from segment base register. In the x86, the maximum offset is 16 bits, or only 64K[18] . This causes all sorts of havoc if one wants to use an address that is more than 64K away, which as memory grew into the megabytes (and now gigabytes) became more than a slight inconvenience to a complete failure.
 
-Figure 6.4. Segmentation
+> Figure 6.4. Segmentation
 
 ![](http://www.bottomupcs.com/chapter05/figures/segmentation.png)
 
-A segmentation problem. You only have three segment registers, and can only offset a short distance from each segment. How do you get to another address? You need to manually reorganise the segment registers, which quickly becomes a bottleneck.
+> A segmentation problem. You only have three segment registers, and can only offset a short distance from each segment. How do you get to another address? You need to manually reorganise the segment registers, which quickly becomes a bottleneck.
 
-----
 
 In the above figure, there are three segment registers which are all pointing to segments. The maximum offset (constrained by the number of bits available) is shown by shading. If the program wants an address outside this range, the segment registers must be reconfigured. This quickly becomes a major annoyance. Virtual memory, on the other hand, allows the program to specify any address and the operating system and hardware do the hard work of translating to a physical address.
 
@@ -242,13 +238,12 @@ Although the basic concepts of virtual memory remain constant, the specifics of 
 ### Address Space Layout
 Linux divides the available address space up into a shared kernel component and private user space addresses. This means that addresses in the kernel port of the address space map to the same physical memory for each process, whilst user-space addresses are private to the process. On Linux, the shared kernel space is at the very top of the available address space. On the most common processor, the 32 bit x86, this split happens at the 3GB point. As 32 bits can map a maximum of 4GB, this leaves the top 1GB for the shared kernel region[20].
 
-Figure 6.5. Linux address space layout
+> Figure 6.5. Linux address space layout
 
 ![](http://www.bottomupcs.com/chapter05/figures/linux-layout.png)
 
-The Linux address space layout. Note that pages in the user-space address space are private, whilst the kernel pages are shared.
+> The Linux address space layout. Note that pages in the user-space address space are private, whilst the kernel pages are shared.
 
-----
 
 ### Three Level Page Table
 There are many different ways for an operating system to organise the page tables but Linux chooses to use a hierarchical system.
@@ -259,13 +254,12 @@ The concept of the three level page table is not difficult. We already know that
 
 Each level is a page table of it's own right; i.e. it maps a page number of a physical page. In a single level page table the "level 1" entry would directly map to the physical frame. In the multilevel version each of the upper levels gives the address of the physical memory frame holding the next lower levels page table.
 
-Figure 6.6. Linux Three Level Page Table
+> Figure 6.6. Linux Three Level Page Table
 
 ![](http://www.bottomupcs.com/chapter05/figures/threelevel.png)
 
-A three level page table
+> A three level page table
 
-----
 
 So a sample reference involves going to the top level page table, finding the physical frame that the next level address is on, reading that levels table and finding the physical frame that the next levels page table lives on, and so on.
 
@@ -296,18 +290,17 @@ The Itanium MMU provides many interesting features for the operating system to w
 ### Address spaces
 the section called “Flushing the TLB” introduced the concept of the address-space ID to reduce the overheads of flushing the TLB when context switching. However, programmers often use threads to allow execution contexts to share an address space. Each thread has the same ASID and hence shares TLB entries, leading to increased performance. However, a single ASID prevents the TLB from enforcing protection; sharing becomes an "all or nothing" approach. To share even a few bytes, threads must forgo all protection from each other (see also the section called “Protection”).
 
-Figure 6.7. Illustration Itanium regions and protection keys
+> Figure 6.7. Illustration Itanium regions and protection keys
 
 ![](http://www.bottomupcs.com/chapter05/figures/ia64-regions-keys.png)
 
-Itanium regions and protection keys. In this example the processes alias region 1. Each process has a private mapping and they share a key for another.
-
-----
+> Itanium regions and protection keys. In this example the processes alias region 1. Each process has a private mapping and they share a key for another.
 
 The Itanium MMU considers these problems and provides the ability to share an address space (and hence translation entries) at a much lower granularity whilst still maintaining protection within the hardware. The Itanium divides the 64-bit address space up into 8 regions, as illustrated in Figure 6.7, “Illustration Itanium regions and protection keys”. Each process has eight 24-bit region registers as part of its state, which each hold a region ID (RID) for each of the eight regions of the process address space. TLB translations are tagged with the RID and thus will only match if the process also holds this RID, as illustrated in Figure 6.8, “Illustration of Itanium TLB translation”.
 
-Figure 6.8. Illustration of Itanium TLB translation
-Illustration of the Itanium translation process (Mosberger).
+> Figure 6.8. Illustration of Itanium TLB translation
+
+> Illustration of the Itanium translation process (Mosberger).
 
 ![](http://www.bottomupcs.com/chapter05/figures/ia64-tlb-translation.png)
 
@@ -332,30 +325,29 @@ The virtual linear page-table implementation is referred to in documentation as 
 
 The usual solution is a multi-level or hierarchical page-table, where the bits comprising the virtual page number are used as an index into intermediate levels of the page-table (see the section called “Three Level Page Table”). Empty regions of the virtual address space simply do not exist in the hierarchical page-table. Compared to a linear page-table, for the (realistic) case of a tightly-clustered and sparsely-filled address space, relatively little space is wasted in overheads. The major disadvantage is the multiple memory references required for lookup.
 
-Figure 6.9. Illustration of a hierarchical page-table
+> Figure 6.9. Illustration of a hierarchical page-table
 
 ![](http://www.bottomupcs.com/chapter05/figures/ia64-tlb-translation.png)
 
-The hierarchical page-table
+> The hierarchical page-table
 
-----
 
 With a 64-bit address space, even a 512~GiB linear table identified in the section called “Virtual Address Translation” takes only 0.003% of the 16-exabytes available. Thus a virtual linear page-table (VLPT) can be created in a contiguous area of virtual address space.
 
 Just as for a physically linear page-table, on a TLB miss the hardware uses the virtual page number to offset from the page-table base. If this entry is valid, the translation is read and inserted directly into the TLB. However, with a VLPT the address of the translation entry is itself a virtual address and thus there is the possibility that the virtual page which it resides in is not present in the TLB. In this case a nested fault is raised to the operating system. The software must then correct this fault by mapping the page holding the translation entry into the VLPT.
 
-Figure 6.10. Itanium short-format VHPT implementation
+> Figure 6.10. Itanium short-format VHPT implementation
 
 ![](http://www.bottomupcs.com/chapter05/figures/ia64-short-format.png)
 
-Operation of the Itanium short-format VHPT
+> Operation of the Itanium short-format VHPT
 
-----
 
 This process can be made quite straight forward if the operating system keeps a hierarchical page-table. The leaf page of a hierarchical page-table holds translation entries for a virtually contiguous region of addresses and can thus be mapped by the TLB to create the VLPT as described in Figure 6.10, “Itanium short-format VHPT implementation”.
 
-Figure 6.11. Itanium PTE entry formats
-Itanium PTE entry formats
+> Figure 6.11. Itanium PTE entry formats
+
+> Itanium PTE entry formats
 
 ![](http://www.bottomupcs.com/chapter05/figures/ia64-ptes.png)
 

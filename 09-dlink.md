@@ -32,7 +32,7 @@ The dynamic section of the executable requires a NEEDED entry for each shared li
 
 Again, we can inspect these fields with the readelf program. Below we have a look at a very standard binary, /bin/ls
 
-Example 9.1. Specifying Dynamic Libraries
+> Example 9.1. Specifying Dynamic Libraries
 
 ```
   1 
@@ -51,7 +51,7 @@ You can see that it specifies three libraries. The most common library shared by
 
 Reading the ELF file directly is sometimes useful, but the usual way to inspect a dynamically linked executable is via ldd. ldd "walks" the dependencies of libraries for you; that is if a library depends on another library, it will show it to you.
 
-Example 9.2. Looking at dynamic libraries
+> Example 9.2. Looking at dynamic libraries
 
 ```
   1 
@@ -85,7 +85,7 @@ The dynamic linker is the program that manages shared dynamic libraries on behal
 
 ELF allows executables to specify an interpreter, which is a program that should be used to run the executable. The compiler and static linker set the interpreter of executables that rely on dynamic libraries to be the dynamic linker.
 
-Example 9.3. Checking the program interpreter
+> Example 9.3. Checking the program interpreter
 
 ```
   1 
@@ -119,7 +119,7 @@ We mentioned that dynamically linked executables leave behind references that ne
 ### Relocations
 The essential part of the dynamic linker is fixing up addresses at runtime, which is the only time you can know for certain where you are loaded in memory. A relocation can simply be thought of as a note that a particular address will need to be fixed at load time. Before the code is ready to run you will need to go through and read all the relocations and fix the addresses it refers to to point to the right place.
 
-Table 9.1. Relocation Example
+> Table 9.1. Relocation Example
 
 
 Address | Action
@@ -129,7 +129,7 @@ Address | Action
 
 There are many types of relocation for each architecture, and each types exact behaviour is documented as part of the ABI for the system. The definition of a relocation is quite straight forward.
 
-Example 9.4. Relocation as defined by ELF
+> Example 9.4. Relocation as defined by ELF
 
 ```
   1 
@@ -157,7 +157,7 @@ The trade offs of each approach should be clear. With REL you need to do an extr
 ### Relocations in action
 The example below shows how relocations work. We create two very simple shared libraries and reference one from in the other.
 
-Example 9.5. Specifying Dynamic Libraries
+> Example 9.5. Specifying Dynamic Libraries
 
 ```
   1 
@@ -212,19 +212,18 @@ A fairly straight forward enhancement would be to set aside space in our binary 
 
 The area that is set aside for these addresses is called the Global Offset Table, or GOT. The GOT lives in a section of the ELF file called .got.
 
-Figure 9.1. Memory access via the GOT
+> Figure 9.1. Memory access via the GOT
 
 ![](http://www.bottomupcs.com/chapter08/figures/got-plt.png)
 
-To keep code (green) sharable, we define process private areas to which we can store the addresses of common variables. This allows us to load the code anywhere in the process address space whilst still sharing the underlying physical pages.
+> To keep code (green) sharable, we define process private areas to which we can store the addresses of common variables. This allows us to load the code anywhere in the process address space whilst still sharing the underlying physical pages.
 
-----
 
 The GOT is private to each process, and the process must have write permissions to it. Conversely the library code is shared and the process should have only read and execute permissions on the code; it would be a serious security breach if the process could modify code.
 
 ### The GOT in action
 
-Example 9.6. Using the GOT
+> Example 9.6. Using the GOT
 
 ```
   1 
@@ -312,7 +311,7 @@ If we have a look at the readelf output we can see that the .got section starts 
 
 Working backwards through the disassembly, we can see that we store the value 100 into the memory address held in register r15. If we look back we can see that register 15 holds the value of the memory address stored in register 14. Going back one more step, we see we load this address is found by adding a small number to register 1. The GOT is simply a big long list of entries, one for each external variable. This means that the GOT entry for the external variable i is stored 24 bytes (that is 3 64 bit addresses).
 
-Example 9.7. Relocations against the GOT
+> Example 9.7. Relocations against the GOT
 
 ```
   1 
@@ -355,7 +354,7 @@ Things start to get a bit hairy here! If nothing else, you should begin to appre
 
 Let us consider the simple "hello World" application. This will only make one library call to printf to output the string to the user.
 
-Example 9.8. Hello World PLT example
+> Example 9.8. Hello World PLT example
 
 ```
   1 
@@ -389,7 +388,7 @@ We can see above that we have a R_IA64_IPLTLSB relocation for our printf symbol.
 
 Below we have a look at the disassembly of the main() function of the program.
 
-Example 9.9. Hello world main()
+> Example 9.9. Hello world main()
 
 ```
   1 
@@ -417,7 +416,7 @@ Example 9.9. Hello world main()
 
 The call to 0x4000000000000520 must be us calling the printf function. We can find out where this is by looking at the sections with readelf.
 
-Example 9.10. Hello world sections
+> Example 9.10. Hello world sections
 
 ```
   1 
@@ -497,7 +496,7 @@ Example 9.10. Hello world sections
 
 That address is (unsurprisingly) in the .plt section. So there we have our call into the PLT! But we're not satisfied with that, let's keep digging further to see what we can uncover. We disassemble the .plt section to see what that call actually does.
 
-Example 9.11. Hello world PLT
+> Example 9.11. Hello world PLT
 
 ```
   1 
@@ -548,7 +547,7 @@ In the previous chapter we discussed how functions are actually called through a
 
 But what exactly are we loading? We know that r1 will be pointing to the GOT. We go 80 bytes past the got (0x50)
 
-Example 9.12. Hello world GOT
+> Example 9.12. Hello world GOT
 
 ```
   1 
@@ -590,7 +589,7 @@ We can trace this code through too. Firstly we save the value of the global poin
 
 We need to delve into the ABI to understand exactly what is being loaded at this point. The ABI says two things -- dynamically linked programs must have a special section (called the DT_IA_64_PLT_RESERVE section) that can hold three 8 byte values. There is a pointer where this reserved area in the dynamic segment of the binary.
 
-Example 9.13. Dynamic Segment
+> Example 9.13. Dynamic Segment
 
 ```
   1 
@@ -629,7 +628,7 @@ Do you notice anything about it? Its the same value as the GOT. This means that 
 
 When the dynamic linker starts it is its duty to fill these values in. The ABI says that the first value will be filled in by the dynamic linker giving this module a unique ID. The second value is the global pointer value for the dynamic linker, and the third value is the address of the function that finds and fixes up the symbol.
 
-Example 9.14. Code in the dynamic linker for setting up special values (from libc sysdeps/ia64/dl-machine.h)
+> Example 9.14. Code in the dynamic linker for setting up special values (from libc sysdeps/ia64/dl-machine.h)
 
 ```
   1 
@@ -740,7 +739,7 @@ The final piece of the hierarchy is the compile name for the library. When you c
 
 The general process is illustrated below.
 
-Figure 9.2.  sonames
+> Figure 9.2.  sonames
 
 Describing the soname system
 
@@ -763,7 +762,7 @@ Each shared object library has a section, marked SHT_DYNSYM and called .dynsym w
 ### Dynamic Symbol Table
 In fact, there are three sections that all play a part in describing the dynamic symbols. Firstly, let us look at the definition of a symbol from the ELF specification
 
-Example 9.15. Symbol definition from ELF
+> Example 9.15. Symbol definition from ELF
 
 ```
   1 
@@ -778,7 +777,7 @@ Example 9.15. Symbol definition from ELF
  10 
 ```
 
-Table 9.2. ELF symbol fields
+> Table 9.2. ELF symbol fields
 
 Field	Value | st_name	An index to the string table
 ------------|------------------------------------
@@ -801,7 +800,7 @@ A weak reference is a special type of lower priority global reference. This mean
 
 Below we have an example C program which we analyse to inspect the symbol bindings.
 
-Example 9.16. Examples of symbol bindings
+> Example 9.16. Examples of symbol bindings
 
 ```
   1 
@@ -868,7 +867,7 @@ We mentioned that the order that libraries is searched is given by the order of 
 
 This is done via an environment variable called LD_PRELOAD which specifies libraries that the linker should load last.
 
-Example 9.17. Example of LD_PRELOAD
+> Example 9.17. Example of LD_PRELOAD
 
 ```
   1 
@@ -930,7 +929,7 @@ However, this loses a lot of granularity since the library is either flagged for
 ### Symbol Versioning
 That better system comes from symbol versioning. With symbol versioning we specify some extra input to the static linker to give it some more information about the symbols in our shared library.
 
-Example 9.18. Example of symbol versioning
+> Example 9.18. Example of symbol versioning
 
 ```
   1 

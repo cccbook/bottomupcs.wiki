@@ -51,7 +51,7 @@ It is probably not too much of a stretch to say abstraction is the primary conce
 
 Learning to navigate across abstractions gives one greater insight into how to use the abstractions in the best and most innovative ways. In this book, we are concerned with abstractions at the lowest layers; between applications and the operating system and the operating system and hardware. Many more layers lie above this, each worthy of their own books. As these chapters progress, you will hopefully gain some insight into the abstractions presented by a modern operating system.
 
-图1.1。抽象 (Figure 1.1. Abstraction)
+> 图1.1 - 抽象 (Abstraction)
 
 ![Figure 1.1. Abstraction](http://www.bottomupcs.com/chapter00/figures/abstraction.png)
 
@@ -76,9 +76,9 @@ Those familiar with object-oriented languages such as Java, Python or C++ would 
 
 A common method used in the Linux kernel and other large C code bases, which lack a built-in concept of object-orientation, is function pointers. Learning to read this idiom is key to navigating most large C code bases. By understanding how to read the abstractions provided within the code an understanding of internal API designs can be built.
 
-例1.1。带有函数指针的抽象
-
-Example 1.1. Abstraction with function pointers
+> 例1.1。带有函数指针的抽象
+> 
+> Example 1.1. Abstraction with function pointers
 
 ```c
 #include <stdio.h>
@@ -154,9 +154,9 @@ Finally we can call the API functions through the structure in main.
 
 You will see this idiom constantly when navigating the source code. The tiny example below is taken from include/linux/virtio.h in the Linux kernel source to illustrate:
 
-例 1.2。在 include/linux/virtio.h 的抽象定義
-
-Example 1.2. Abstraction in include/linux/virtio.h
+> 例 1.2。在 include/linux/virtio.h 的抽象定義
+> 
+> Example 1.2. Abstraction in include/linux/virtio.h
 
 ```c
 /**
@@ -232,8 +232,7 @@ UNIX程序员首先要了解的一件事是，每个运行的程序都从三个�
 
 One of the first things a UNIX programmer learns is that every running program starts with three files already opened:
 
-> 表1.1。Unix提供的标准文件
-> Table 1.1. Standard Files Provided by Unix
+> 表 1.1 - Unix提供的标准文件 (Standard Files Provided by Unix)
 
 描述性名称 Descriptive Name |	短名称 Short Name	| 文件号码 File Number	| 描述 Description
 -----------------|----------------------|---------------|-------------------
@@ -241,8 +240,7 @@ One of the first things a UNIX programmer learns is that every running program s
 标准輸出 Standard Out	 |	stdout	 |	1	 |	输出到控制台Output to the console
 标准錯誤 Standard Error	 |	stderr	 |	2	 | 错误输出到控制台 Error output to the console
 
-图1.2。默认的Unix文件
-Figure 1.2. Default Unix Files
+> 图1.2 - 默认的Unix文件 (Default Unix Files)
 
 ![Figure 1.2. Default Unix Files](http://www.bottomupcs.com/chapter00/figures/stdfds.png)
 
@@ -250,8 +248,7 @@ Figure 1.2. Default Unix Files
 
 This raises the question of what an open file represents. The value returned by an open call is termed a file descriptor and is essentially an index into an array of open files kept by the kernel.
 
-图1.3。抽象
-Figure 1.3. Abstraction
+> 图 1.3 - 抽象 (Abstraction)
 
 ![Figure 1.3. Abstraction](http://www.bottomupcs.com/chapter00/figures/file-descriptors.png)
 
@@ -273,8 +270,9 @@ Starting at the lowest level, the operating system requires a programmer to crea
 
 To provide the abstraction to user-space, the kernel provides a file-interface via what is generically termed a device layer. Physical devices on the host are represented by a file in a special file system such as /dev. In UNIX-like systems, so-called device-nodes have what are termed a major and a minor number, which allow the kernel to associate particular nodes with their underlying driver. These can be identified via ls as illustrated in Example 1.3, “Example of major and minor numbers”.
 
-例1.3。大数和小数的例子
-Example 1.3. Example of major and minor numbers
+> 例1.3。大数和小数的例子
+> 
+> Example 1.3. Example of major and minor numbers
 
 ```bash
 $ ls -l /dev/null /dev/zero /dev/tty
@@ -312,8 +310,9 @@ But shells do much more than allow you to simply execute a program. They have po
 
 Often we do not want the standard file descriptors mentioned in the section called “File Descriptors” to point to their default places. For example, you may wish to capture all the output of a program into a file on disk or, alternatively, have it read its commands from a file you prepared earlier. Another useful task might like to pass the output of one program to the input of another. With the operating system, the shell facilitates all this and more.
 
-表1.2。标准外壳重定向设备
-Table 1.2. Standard Shell Redirection Facilities
+> 表1.2。标准外壳重定向设备
+> 
+> Table 1.2. Standard Shell Redirection Facilities
 
 名稱 Name	| 命令 Command	| 描述	Description	| 示例 Example
 --------|---------------|-----------------------|------------------------------
@@ -328,8 +327,7 @@ ls | more的实现只是抽象能力的另一个例子。这里发生的基本�
 
 The implementation of ls | more is just another example of the power of abstraction. What fundamentally happens here is that instead of associating the file descriptor for the standard-output with some sort of underlying device (such as the console, for output to the terminal), the descriptor is pointed to an in-memory buffer provided by the kernel commonly termed a pipe. The trick here is that another process can associate its standard input with the other side of this same buffer and effectively consume the output of the other process. This is illustrated in Figure 1.4, “A pipe in action”.
 
-图1.4。正在使用的管道
-Figure 1.4. A pipe in action
+> 图1.4。正在使用的管道 (A pipe in action)
 
 ![](http://www.bottomupcs.com/chapter00/figures/pipe.png)
 
@@ -337,7 +335,6 @@ Figure 1.4. A pipe in action
 
 > The pipe is an in-memory buffer that connects two processes together. file descriptors point to the pipe object, which buffers data sent to it (via a write) to be drained (via a read).
 
-----
 
 内核存储对管道的写操作，直到另一端的相应读操作耗尽缓冲区为止。这是一个非常强大的概念，是类unix操作系统中进程间通信或IPC的基本形式之一。管道不仅允许数据传输;它可以作为一个信号通道。如果进程读取空管道，它将默认阻塞或进入休眠状态，直到有一些可用的数据(这在第5章“进程”中有更深入的讨论)。因此，两个进程可以使用管道来通信，通过写入一个字节的数据就可以执行某些操作;与实际数据重要不同的是，管道中任何数据的存在都可能发出一条消息。例如，一个进程请求另一个进程打印一个文件——这需要一些时间。两个进程可以在它们之间建立管道，请求进程在空管道上进行读取;由于为空，调用阻塞，进程不会继续。打印完成后，另一个进程可以向管道中写入消息，从而有效地唤醒请求进程并发出完成工作的信号。
 

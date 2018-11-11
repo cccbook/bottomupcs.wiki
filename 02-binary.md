@@ -1,6 +1,6 @@
-# 第 2 章。二进制和数字表示 (Binary and Number Representation)
+# 第 2 章 : 二进制和数字表示 (Binary and Number Representation)
 
-## 二进制——计算的基础 (Binary — the basis of computing)
+## 二进制 : 计算的基础 (Binary — the basis of computing)
 
 ### 二进制理论 (Binary Theory)
 
@@ -15,8 +15,9 @@ Binary is a base-2 number system that uses two mutually exclusive states to repr
 
 We build binary numbers the same way we build numbers in our traditional base 10 system. However, instead of a one's column, a 10's column, a 100's column (and so on) we have a one's column, a two's columns, a four's column, an eight's column, and so on, as illustrated below.
 
-表2.1。二进制
-Table 2.1. Binary
+> 表2.1。二进制
+> 
+> Table 2.1. Binary
 
 2... | 2<sup>6</sup> | 2<sup>5</sup> | 2<sup>4</sup> | 2<sup>3</sup> | 2<sup>2</sup> | 2<sup>1</sup> | 2<sup>0</sup>
 -----|----|----|----|----|----|----|----
@@ -26,8 +27,7 @@ Table 2.1. Binary
 
 For example, to represent the number 203 in base 10, we know we place a 3 in the 1's column, a 0 in the 10's column and a 2 in the 100's column. This is expressed with exponents in the table below.
 
-表2.2。203以10为底
-Table 2.2. 203 in base 10
+> 表2.2。203以10为底 (203 in base 10)
 
 10<sup>2</sup> |10<sup>1</sup> | 10<sup>0</sup>
 ----|----|----
@@ -37,8 +37,7 @@ Table 2.2. 203 in base 10
 
 Or, in other words, 2 × 10<sup>2</sup> + 3 × 10<sup>0</sup> = 200 + 3 = 203. To represent the same thing in binary, we would have the following table.
 
-表2.3。203以2为底
-Table 2.3. 203 in base 2
+> 表 2.3。 203以2为底 (203 in base 2)
 
 2<sup>7<sup> |2<sup>6<sup> |2<sup>5<sup> |2<sup>4<sup> |2<sup>3<sup> |2<sup>2<sup> |2<sup>1<sup> |2<sup>0<sup>
 --|--|--|--|--|--|--|--
@@ -88,14 +87,14 @@ If we have two bits, we can represent four possible unique combinations (00 01 1
 如果一个字节可以表示0到255的任何值，任何人都可以任意地在字符和数字之间建立映射。例如，显卡制造商可能会认为1代表a，所以当值1被发送到显卡时，它会在屏幕上显示一个大写的“a”。打印机制造商可能出于某种不明原因决定，1表示小写的“z”，这意味着显示和打印相同的东西需要复杂的转换。
 
 
-为了避免这种情况发生，发明了美国信息交换标准代码或ASCII。这是一个7位的代码，意味着有27或128个可用代码。
+为了避免这种情况发生，发明了美国信息交换标准代码或ASCII。这是一个7位的代码，意味着有2<sup>7</sup> 或128个可用代码。
 
 
 代码的范围分为两个主要部分;不可打印的和可打印的。可打印字符包括字符(大写和小写)、数字和标点符号。不可打印的代码是用于控制的，可以执行诸如回车、按下终端铃或根本不代表任何东西的特殊空代码之类的操作。
 
 127个独特的字符对于美式英语来说就足够了，但是当一个人想要表示其他语言中常见的字符时，尤其是亚洲语言中可能有成千上万个独特的字符时，就会变得非常严格。
 
-为了解决这个问题，现代系统正在从ASCII转换到Unicode, Unicode可以使用最多4个字节来表示一个字符，从而提供了更多的空间!
+为了解决这个问题，现代系统正在从 ASCII 转换到 Unicode, Unicode 可以使用最多 4 个字节来表示一个字符，从而提供了更多的空间 !
 
 Given that a byte can represent any of the values 0 through 255, anyone could arbitrarily make up a mapping between characters and numbers. For example, a video card manufacturer could decide that 1 represents A, so when value 1 is sent to the video card it displays a capital 'A' on the screen. A printer manufacturer might decide for some obscure reason that 1 represented a lower-case 'z', meaning that complex conversions would be required to display and print the same thing.
 
@@ -109,13 +108,13 @@ To alleviate this, modern systems are moving away from ASCII to Unicode, which c
 
 ## 奇偶校验 Parity
 
-ASCII是一个7位的代码，只留下一个字节的空闲。这可以用来实现奇偶校验，这是一种简单的错误检查形式。考虑使用打孔卡进行输入的计算机，其中一个孔表示1，没有孔表示0。任何不小心覆盖的洞将导致错误的值读取，导致未定义的行为。
+ASCII 是一个 7 位的代码，只留下一个字节的空闲。这可以用来实现奇偶校验，这是一种简单的错误检查形式。考虑使用打孔卡进行输入的计算机，其中一个孔表示 1，没有孔表示 0。任何不小心覆盖的洞将导致错误的值读取，导致未定义的行为。
 
 
 奇偶校验允许对字节位进行简单的检查，以确保它们被正确读取。我们可以通过使用额外的位作为奇偶校验位来实现奇偶校验位或偶校验位。
 
 
-在奇奇偶校验中，如果7位信息中的1的个数是奇数，奇偶校验位就被设置，否则就不被设置。如果1的个数是偶数奇偶校验位设为1。
+在奇奇偶校验中，如果 7 位信息中的1的个数是奇数，奇偶校验位就被设置，否则就不被设置。如果1的个数是偶数奇偶校验位设为1。
 
 
 通过这种方式，位的翻转会导致奇偶校验错误，这是可以检测到的。
@@ -135,23 +134,22 @@ XXX more about error correcting
 
 ## 16, 32和64位计算机 (16, 32 and 64 bit computers)
 
-数字不适合字节;希望您的银行余额美元将需要更多的范围可以容纳一个字节!现代架构至少是32位计算机。这意味着它们在处理和读写内存时一次处理4个字节。我们把4字节看作一个单词;这类似于一种语言，在这种语言中，字母(比特)组成了一个句子中的单词，但在计算中，每个单词都有相同的大小!C int变量的大小是32位。现代的体系结构是64位，这使处理器工作时的大小加倍到8字节。
+数字不适合字节; 希望您的银行余额美元将需要更多的范围可以容纳一个字节! 现代架构至少是 32 位计算机。这意味着它们在处理和读写内存时一次处理 4 个字节。我们把4字节看作一个单词; 这类似于一种语言，在这种语言中，字母(比特)组成了一个句子中的单词，但在计算中，每个单词都有相同的大小! C int变量的大小是32位。现代的体系结构是64位，这使处理器工作时的大小加倍到8字节。
 
 Numbers do not fit into bytes; hopefully your bank balance in dollars will need more range than can fit into one byte! Modern architectures are at least 32 bit computers. This means they work with 4 bytes at a time when processing and reading or writing to memory. We refer to 4 bytes as a word; this is analogous to language where letters (bits) make up words in a sentence, except in computing every word has the same size! The size of a C int variable is 32 bits. Modern architectures are 64 bits, which doubles the size the processor works with to 8 bytes.
 
 ## Kilo, Mega and Giga Bytes
 
-计算机处理大量字节;这就是他们强大的原因!我们需要一种谈论大量字节的方法，一种自然的方法是使用“国际单位制”(SI)前缀，就像大多数其他科学领域所使用的那样。例如，千克是指103或1000单位，千克是1000克。
+计算机处理大量字节; 这就是他们强大的原因! 我们需要一种谈论大量字节的方法，一种自然的方法是使用 “国际单位制”(SI) 前缀，就像大多数其他科学领域所使用的那样。 例如，千克是指10<sup>3</sup>或1000单位，千克是1000克。
 
 
-以10为基数的1000是一个不错的整数，但在二进制中它是1111101000，这不是一个特别的“整数”。然而，1024(或210)是一个整数——(10000000000)，恰好与“kilo”(1000，而不是1024)的基数10非常接近。因此，1024字节自然被称为千字节。下一个SI单元是“mega”，代表106个单位，前缀继续向上103个单位(相当于写大数时通常的三位数分组)。实际情况是，220再次接近以10为基数的SI对mega的定义;1048576而不是1000000。以10的幂来增加基数2的单位在功能上仍然接近SI基数10的值，尽管每个增加的因素都略微偏离SI基数的含义。因此，SI基-10单位是“足够接近”的，已经成为常用的以2为基数的值。
+以 10 为基数的 1000 是一个不错的整数，但在二进制中它是 1111101000 ，这不是一个特别的 “整数”。然而，1024 (或2<sup>10</sup>) 是一个整数 —— (10000000000)，恰好与“kilo” (1000，而不是1024) 的基数10非常接近。因此，1024 字节自然被称为千字节。下一个 SI 单元是 “mega”，代表10<sup>6</sup>个单位，前缀继续向上10<sup>3</sup>个单位(相当于写大数时通常的三位数分组)。实际情况是，2<sup>20</sup> 再次接近以10为基数的SI对mega的定义; 1048576 而不是1000000。以10的幂来增加基数2的单位在功能上仍然接近 SI 基数 10 的值，尽管每个增加的因素都略微偏离SI基数的含义。因此，SI 基-10单位是“足够接近”的，已经成为常用的以 2 为基数的值。
 
-Computers deal with a lot of bytes; that's what makes them so powerful! We need a way to talk about large numbers of bytes, and a natural way is to use the "International System of Units" (SI) prefixes as used in most other scientific areas. So for example, kilo refers to 103 or 1000 units, as in a kilogram has 1000 grams.
+Computers deal with a lot of bytes; that's what makes them so powerful! We need a way to talk about large numbers of bytes, and a natural way is to use the "International System of Units" (SI) prefixes as used in most other scientific areas. So for example, kilo refers to <sup>3</sup> or 1000 units, as in a kilogram has 1000 grams.
 
-1000 is a nice round number in base 10, but in binary it is 1111101000 which is not a particularly "round" number. However, 1024 (or 210) is a round number — (10000000000 — and happens to be quite close to the base 10 meaning value of "kilo" (1000 as opposed to 1024). Thus 1024 bytes naturally became known as a kilobyte. The next SI unit is "mega" for 106 and the prefixes continue upwards by 103 (corresponding to the usual grouping of three digits when writing large numbers). As it happens, 220 is again close to the SI base 10 definition for mega; 1048576 as opposed to 1000000. Increasing the base 2 units by powers of 10 remains functionally close to the SI base 10 value, although each increasing factor diverges slightly further from the base SI meaning. Thus the SI base-10 units are "close enough" and have become the commonly used for base 2 values.
+1000 is a nice round number in base 10, but in binary it is 1111101000 which is not a particularly "round" number. However, 1024 (or 2<sup>10</sup>) is a round number — (10000000000 — and happens to be quite close to the base 10 meaning value of "kilo" (1000 as opposed to 1024). Thus 1024 bytes naturally became known as a kilobyte. The next SI unit is "mega" for 10<sup>6</sup> and the prefixes continue upwards by 10<sup>3</sup> (corresponding to the usual grouping of three digits when writing large numbers). As it happens, 2<sup>20</sup> is again close to the SI base 10 definition for mega; 1048576 as opposed to 1000000. Increasing the base 2 units by powers of 10 remains functionally close to the SI base 10 value, although each increasing factor diverges slightly further from the base SI meaning. Thus the SI base-10 units are "close enough" and have become the commonly used for base 2 values.
 
-表2.4。基数2和10与字节相关的因数
-Table 2.4. Base 2 and 10 factors related to bytes
+> 表2.4。基数2和10与字节相关的因数 (Base 2 and 10 factors related to bytes)
 
 名字 Name |	二的次方 Base 2 Factor | Bytes |	接近的十進位 Close Base 10 Factor | Base 10 bytes
 -----|----------------|-------|----------------------|------------------
@@ -165,15 +163,15 @@ Table 2.4. Base 2 and 10 factors related to bytes
 > 以2为基数和以10为基数进行比较
 > SI units compared in base 2 and base 10
 
-将基本的2因素提交到内存中以帮助快速关联比特数和“人类”大小之间的关系，这是非常有用的。例如，我们可以通过记录22(4)+ 230的重新组合，快速计算出一台32位计算机最多可以处理4g内存。一个64位的值同样可以处理16艾字节(24 + 260);你可能会对计算出这个数有多大感兴趣。要想知道这个数字有多大，计算一下如果每秒递增一次，要数到264需要多长时间。
+将基本的2因素提交到内存中以帮助快速关联比特数和“人类”大小之间的关系，这是非常有用的。例如，我们可以通过记录2<sup>2</sup>(4)+ 230的重新组合，快速计算出一台32位计算机最多可以处理4g内存。一个64位的值同样可以处理16艾字节(2<sup>4</sup> + 2<sup>60</sup>);你可能会对计算出这个数有多大感兴趣。要想知道这个数字有多大，计算一下如果每秒递增一次，要数到 2<sup>64</sup> 需要多长时间。
 
-It can be very useful to commit the base 2 factors to memory as an aid to quickly correlate the relationship between number-of-bits and "human" sizes. For example, we can quickly calculate that a 32 bit computer can address up to four gigabytes of memory by noting the recombination of 22 (4) + 230. A 64-bit value could similarly address up to 16 exabytes (24 + 260); you might be interested in working out just how big a number this is. To get a feel for how big that number is, calculate how long it would take to count to 264 if you incremented once per second.
+It can be very useful to commit the base 2 factors to memory as an aid to quickly correlate the relationship between number-of-bits and "human" sizes. For example, we can quickly calculate that a 32 bit computer can address up to four gigabytes of memory by noting the recombination of 2<sup>2</sup> (4) + 2<sup>30</sup>. A 64-bit value could similarly address up to 16 exabytes (2<sup>4</sup> + 2<sup>60</sup>); you might be interested in working out just how big a number this is. To get a feel for how big that number is, calculate how long it would take to count to 2<sup>64</sup> if you incremented once per second.
 
 ## Kilo, Mega and Giga Bits
 
 除了与二进制和以10为基数的SI单位的重载有关的混淆之外，容量通常用位而不是字节来表示。通常这发生在谈论网络或存储设备时;您可能已经注意到您的ADSL连接被描述为大约1500千比特/秒。计算简单;乘以1000(千克)，除以8得到字节，然后是1024得到千字节(1500千比特/秒=183千字节每秒)。
 
-SI标准化主体已经识别了这些双重用途，并为二进制用法指定了唯一的前缀。在标准1024字节下是一个kibibyte，是千字节的简称(简称KiB)。其他前缀有相似的前缀(例如Mebibyte, MiB)。传统在很大程度上禁止使用这些术语，但你可能在某些文学作品中看到它们。
+SI标准化主体已经识别了这些双重用途，并为二进制用法指定了唯一的前缀。在标准 1024 字节下是一个 kibibyte，是千字节的简称(简称KiB)。其他前缀有相似的前缀(例如 Mebibyte, MiB)。传统在很大程度上禁止使用这些术语，但你可能在某些文学作品中看到它们。
 
 Apart from the confusion related to the overloading of SI units between binary and base 10, capacities will often be quoted in terms of bits rather than bytes. Generally this happens when talking about networking or storage devices; you may have noticed that your ADSL connection is described as something like 1500 kilobits/second. The calculation is simple; multiply by 1000 (for the kilo), divide by 8 to get bytes and then 1024 to get kilobytes (so 1500 kilobits/s=183 kilobytes per second).
 
@@ -183,14 +181,13 @@ The SI standardisation body has recognised these dual uses and has specified uni
 
 最简单的转换方式是使用电脑，毕竟，这是他们擅长的!但是，知道如何手工进行转换通常很有用。
 
-基之间最简单的转换方法是重复除法。要进行转换，要反复地把商除以基数，直到商为零，在每一步都要记下余数。然后，把余数反过来写，从下面开始，每次都在右边加上。举例说明;因为我们要转换成二进制，所以我们用2为底。
+基之间最简单的转换方法是重复除法。要进行转换，要反复地把商除以基数，直到商为零，在每一步都要记下余数。然后，把余数反过来写，从下面开始，每次都在右边加上。举例说明;因为我们要转换成二进制，所以我们用 2 为底。
 
 The easiest way to convert between bases is to use a computer, after all, that's what they're good at! However, it is often useful to know how to do conversions by hand.
 
 The easiest method to convert between bases is repeated division. To convert, repeatedly divide the quotient by the base, until the quotient is zero, making note of the remainders at each step. Then, write the remainders in reverse, starting at the bottom and appending to the right each time. An example should illustrate; since we are converting to binary we use a base of 2.
 
-表2.5。将203转换为二进制
-Table 2.5. Convert 203 to binary
+> 表2.5。将203转换为二进制 (Convert 203 to binary)
 
 Quotient | 　	  |	Remainder	 | 　
 ---------|--------|----------------------|-----------
@@ -211,7 +208,7 @@ Quotient | 　	  |	Remainder	 | 　
 布尔操作只是接受一个特定的输入并根据规则产生一个特定的输出。例如，最简单的布尔运算，并不是简单地反转输入操作数的值。其他操作数通常接受两个输入，并产生一个输出。
 
 
-计算机科学中使用的基本布尔运算很容易记住，下面列出。我们用真值表来表示它们;它们只是显示所有可能的输入和输出。真这个词简单地反映了二进制中的1。
+计算机科学中使用的基本布尔运算很容易记住，下面列出。我们用真值表来表示它们;它们只是显示所有可能的输入和输出。真这个词简单地反映了二进制中的 1。
 
 George Boole was a mathematician who discovered a whole area of mathematics called Boolean Algebra. Whilst he made his discoveries in the mid 1800's, his mathematics are the fundamentals of all computer science. Boolean algebra is a wide ranging topic, we present here only the bare minimum to get you started.
 
@@ -221,12 +218,11 @@ The fundamental Boolean operations used in computer science are easy to remember
 
 ### Not
 
-通常用!来表示，而不是简单地求倒数，所以0变成1,1变成0
+通常用!来表示，而不是简单地求倒数，所以 0 变成 1, 1 变成 0
 
 Usually represented by !, not simply inverts the value, so 0 becomes 1 and 1 becomes 0
 
-表2.6。 Not 的真值表
-Table 2.6. Truth table for not
+> 表2.6。 Not 的真值表
 
 Input|	Output
 ------|--------
@@ -239,8 +235,7 @@ Input|	Output
 
 To remember how the and operation works think of it as "if one input and the other are true, result is true
 
-表2.7。 AND 的真值表
-Table 2.7. Truth table for and
+> 表2.7。 AND 的真值表
 
 Input 1	| Input 2 | Output
 --------|---------|----------
@@ -251,12 +246,12 @@ Input 1	| Input 2 | Output
 
 ### Or
 
-要记住or操作是如何工作的，请将其视为“如果一个输入或另一个输入为真，则结果为真”
+要记住 or 操作是如何工作的，请将其视为 “如果一个输入或另一个输入为真，则结果为真”
 
 To remember how the or operation works think of it as "if one input or the other input is true, the result is true
 
-表2.8。 OR 的真值表
-Table 2.8. Truth table for or
+> 表2.8。 OR 的真值表
+
 
 Input 1 | Input 2 | Output
 --------|---------|----------
@@ -271,8 +266,7 @@ Input 1 | Input 2 | Output
 
 Exclusive or, written as xor is a special case of or where the output is true if one, and only one, of the inputs is true. This operation can surprisingly do many interesting tricks, but you will not see a lot of it in the kernel.
 
-表2.9。 Xor 的真值表
-Table 2.9. Truth table for xor
+> 表2.9。 Xor 的真值表
 
 Input 1 | Input 2 | Output
 --|---|--
@@ -297,8 +291,8 @@ Electronically, the boolean operations are implemented in gates made by transist
 在C语言中，我们有对所有上述操作的直接接口。下表描述了操作符
 In C we have a direct interface to all of the above operations. The following table describes the operators
 
-表2.10。C中的布尔运算
-Table 2.10. Boolean operations in C
+> 表2.10。C 中的布尔运算
+
 
 操作 Operation | C 的符號 Usage in C
 ----|----
@@ -319,10 +313,10 @@ We use these operations on variables to modify the bits within the variable. Bef
 为什么以16为底?最自然的选择是以10为基数，因为我们习惯于从我们每天的数字系统中以10为基数来思考。但是以10为底不能很好地表示二进制——要表示二进制中的10个不同的元素，我们需要4位。然而，4位，给了我们16种可能的组合。因此，我们可以采取非常棘手的方法，试图在10和二进制之间进行转换，或者采取简单的方法，构建一个16进制的数字系统——十六进制!
 
 
-十六进制使用的是以10为基数的标准数字，但加了一个B C D E F，表示10 11 12 13 14 15(注意，我们从0开始)。
+十六进制使用的是以10为基数的标准数字，但加了一个B C D E F，表示 10 11 12 13 14 15(注意，我们从0开始)。
 
 
-传统上，任何时候你看到一个以0x为前缀的数字，这将表示一个十六进制数。
+传统上，任何时候你看到一个以 0x 为前缀的数字，这将表示一个十六进制数。
 
 
 如前所述，要在二进制中表示16种不同的模式，我们需要4位。因此，每个十六进制数恰好代表4位。你应该把背下这张表当作一种练习。
@@ -337,7 +331,7 @@ Traditionally, any time you see a number prefixed by 0x this will denote a hexad
 
 As mentioned, to represent 16 different patterns in binary, we would need exactly four bits. Therefore, each hexadecimal numeral represents exactly four bits. You should consider it an exercise to learn the following table off by heart.
 
-Table 2.11. Hexadecimal, Binary and Decimal
+> 表 2.11. 十六进制, 二进制 and 十进制
 
 十六进制 Hexadecimal | 二进制 Binary | 十进制 Decimal
 --|----------|------- 
@@ -368,8 +362,7 @@ Of course there is no reason not to continue the pattern (say, assign G to the v
 
 We can also use the same repeated division scheme to change the base of a number. For example, to find 203 in hexadecimal
 
-表2.12。将203转换为十六进制
-Table 2.12. Convert 203 to hexadecimal
+> 表2.12。将 203 转换为十六进制 (Convert 203 to hexadecimal)
 
 商 Quotient     |     | 余数 Remainder | 
 -------------|-----|------------------ 
@@ -409,12 +402,10 @@ We can easily do this by the process of masking. Remembering the rules of the lo
 
 The process is illustrated in the figure below. We are interested in the lower four bits, so set our mask to have these bits set to 1. Since the logical and operation will only set the bit if both bits are 1, those bits of the mask set to 0 effectively hide the bits we are not interested in.
 
-图2.1。屏蔽
-Figure 2.1. Masking
+> 图2.1。屏蔽 (Masking)
 
 ![Figure 2.1. Masking](http://www.bottomupcs.com/chapter01/figures/masking.png)
 
-----
 
 为了得到顶部(蓝色)4位，我们将反转掩模。当我们真正想要0x09时，您会注意到这给出了0x90的结果。为了把比特放到正确的位置，我们使用了正确的移位操作。
 
@@ -434,8 +425,7 @@ Often a program will have a large number of variables that only exist as flags t
 
 Flags are a special case of masking, but each bit represents a particular boolean state (on or off). An n bit variable can hold n different flags. See the code example below for a typical example of using flags -- you will see variations on this basic code very often.
 
-例2.1。使用标志
-Example 2.1. Using flags
+> 例2.1。使用标志 (Using flags)
 
 ```c
 #include <stdio.h>
@@ -513,12 +503,10 @@ gcc can be directed to adhere strictly to the standard (the -std=c99 flag for ex
 
 As programmers, we are familiar with using variables to represent an area of memory to hold a value. In a typed language, such as C, every variable must be declared with a type. The type tells the compiler about what we expect to store in a variable; the compiler can then both allocate sufficient space for this usage and check that the programmer does not violate the rules of the type. In the example below, we see an example of the space allocated for some common types of variables.
 
-图2.2。类型
-Figure 2.2. Types
+> 图2.2。类型 (Types)
 
 ![](http://www.bottomupcs.com/chapter01/figures/types.png)
 
-----
 
 C99标准故意只提到为c定义的每个类型的最小可能大小，这是因为在不同的处理器体系结构和操作系统中，类型的最佳大小可能相差很大。
 
@@ -528,8 +516,9 @@ The C99 standard purposely only mentions the smallest possible size of each of t
 
 To be completely safe programmers need to never assume the size of any of their variables, however a functioning system obviously needs agreements on what sizes types are going to be used in the system. Each architecture and operating system conforms to an Application Binary Interface or ABI. The ABI for a system fills in the details between the C standard and the requirements of the underlying hardware and operating system. An ABI is written for a specific processor and operating system combination.
 
-表2.13。标准整数类型和大小
-Table 2.13. Standard Integer Types and Sizes
+> 表2.13。标准整数类型和大小
+> 
+> Table 2.13. Standard Integer Types and Sizes
 
 | C99最小尺寸(比特)|普通尺寸(32位架构)
 型態 Type | C99最小尺寸(比特) C99 minimum size (bits) | 普通尺寸(32位架构) Common size (32 bit architecture)
@@ -561,8 +550,9 @@ One area that causes confusion is the introduction of 64 bit computing. This mea
 
 This firstly means that all pointers are required to be a 64 bits wide so they can represent any possible address in the system. However, system implementers must then make decisions about the size of the other types. Two common models are widely used, as shown below.
 
-表2.14。标准标量类型和大小
-Table 2.14. Standard Scalar Types and Sizes
+> 表2.14。标准标量类型和大小
+> 
+> Table 2.14. Standard Scalar Types and Sizes
 
 型態 Type | C99最小尺寸(比特) C99 minimum size (bits) | 普通尺寸 Common size (LP64) | 普通尺寸 Common size (Windows)
 -----|---|---|---
@@ -628,7 +618,7 @@ C99意识到，所有这些规则、大小和可移植性问题都会很快变�
 
 通过将这些类型映射到目标系统上适当大小的类型，由实现C99标准的系统为您提供这些类型;在Linux上，这些头文件由系统库提供。
 
-C99 realises that all these rules, sizes and portability concerns can become very confusing very quickly. To help, it provides a series of special types which can specify the exact properties of a variable. These are defined in <stdint.h> and have the form qtypes_t where q is a qualifier, type is the base type, s is the width in bits and _t is an extension so you know you are using the C99 defined types.
+C99 realises that all these rules, sizes and portability concerns can become very confusing very quickly. To help, it provides a series of special types which can specify the exact properties of a variable. These are defined in `<stdint.h>` and have the form qtypes_t where q is a qualifier, type is the base type, s is the width in bits and _t is an extension so you know you are using the C99 defined types.
 
 So for example uint8_t is an unsigned integer exactly 8 bits wide. Many other types are defined; the complete list is detailed in C99 17.8 or (more cryptically) in the header file. [3]
 
@@ -641,8 +631,9 @@ It is up to the system implementing the C99 standard to provide these types for 
 
 Below in Example 2.2, “Example of warnings when types are not matched” we see an example of how types place restrictions on what operations are valid for a variable, and how the compiler can use this information to warn when variables are used in an incorrect fashion. In this code, we firstly assign an integer value into a char variable. Since the char variable is smaller, we loose the correct value of the integer. Further down, we attempt to assign a pointer to a char to memory we designated as an integer. This operation can be done; but it is not safe. The first example is run on a 32-bit Pentium machine, and the correct value is returned. However, as shown in the second example, on a 64-bit Itanium machine a pointer is 64 bits (8 bytes) long, but an integer is only 4 bytes long. Clearly, 8 bytes can not fit into 4! We can attempt to "fool" the compiler by casting the value before assigning it; note that in this case we have shot ourselves in the foot by doing this cast and ignoring the compiler warning since the smaller variable can not hold all the information from the pointer and we end up with an invalid address.
 
-例2.2。类型不匹配时的警告示例
-Example 2.2. Example of warnings when types are not matched
+> 例2.2。类型不匹配时的警告示例
+> 
+> Example 2.2. Example of warnings when types are not matched
 
 ```c
 /*
@@ -745,8 +736,9 @@ One's complement simply applies the not operation to the positive number to repr
 
 With this scheme the biggest advantage is that to add a negative number to a positive number no special logic is required, except that any additional carry left over must be added back to the final value. Consider
 
-表2.15。一補數的加法
-Table 2.15. One's Complement Addition
+> 表2.15。一補數的加法
+> 
+> Table 2.15. One's Complement Addition
 
 十进制 Decimal | 二进制 Binary | 運算 Op
 ----|------------|---------
@@ -840,8 +832,9 @@ The sign bit equates to either 1 or -1. Since we are working in binary, we alway
 
 There are differing widths for a floating point value -- we examine below at only a 32 bit value. More bits allows greater precision.
 
-表2.17。IEEE浮点
-Table 2.17. IEEE Floating Point
+> 表2.17。IEEE浮点
+> 
+> Table 2.17. IEEE Floating Point
 
 Sign | 	Exponent | Significand/Mantissa
 --|----------|--------------------------
@@ -856,8 +849,9 @@ The other important factor is bias of the exponent. The exponent needs to be abl
 
 Each bit of the significand adds a little more precision to the values we can represent. Consider the scientific notation representation of the value 198765. We could write this as 1.98765x106, which corresponds to a representation below
 
-表2.18。科学记数法 1.98765x10^6
-Table 2.18. Scientific Notation for 1.98765x10^6
+> 表2.18。科学记数法 1.98765x10^6
+> 
+> Table 2.18. Scientific Notation for 1.98765x10^6
 
 100 | 	. | 	10<sup>-1</sup> | 	10<sup>-2</sup> | 	10<sup>-3</sup> | 	10<sup>-4</sup> | 	10<sup>-5</sup>
 --|-------|-------|-------|-------|-------|----------
@@ -867,8 +861,9 @@ Table 2.18. Scientific Notation for 1.98765x10^6
 
 Each additional digit allows a greater range of decimal values we can represent. In base 10, each digit after the decimal place increases the precision of our number by 10 times. For example, we can represent 0.0 through 0.9 (10 values) with one digit of decimal place, 0.00 through 0.99 (100 values) with two digits, and so on. In binary, rather than each additional digit giving us 10 times the precision, we only get two times the precision, as illustrated in the table below. This means that our binary representation does not always map in a straight-forward manner to a decimal representation.
 
-表2.19。Significands以二进制
-Table 2.19. Significands in binary
+> 表2.19。Significands以二进制
+> 
+> Table 2.19. Significands in binary
 
 20 | 	. | 2<sup>-1</sup> | 2<sup>-2</sup> | 2<sup>-3</sup> | 2<sup>-4</sup> | 2<sup>-5</sup>
 --|-------|-------|-------|-------|-------|----------
@@ -889,8 +884,9 @@ Increasing the number of bits therefore allows us greater and greater precision.
 
 For example, if we only have two bits of precision and need to represent the value 0.3 we can only say that it is closest to 0.25; obviously this is insufficient for most any application. With 22 bits of significand we have a much finer resolution, but it is still not enough for most applications. A double value increases the number of significand bits to 52 (it also increases the range of exponent values too). Some hardware has an 84-bit float, with a full 64 bits of significand. 64 bits allows a tremendous precision and should be suitable for all but the most demanding of applications (XXX is this sufficient to represent a length to less than the size of an atom?)
 
-例2.3。單精度與雙精度浮點數
-Example 2.3. Floats versus Doubles
+> 例 2.3。單精度與雙精度浮點數
+> 
+> Example 2.3. Floats versus Doubles
 
 ```c
 $ cat float.c
@@ -938,8 +934,9 @@ A practical example is illustrated above. Notice that for the default 6 decimal 
 
 In scientific notation, we can represent a value in many different ways. For example, 10023x10<sup>0</sup> = 1002.3x10<sup>1</sup> = 100.23x10<sup>2</sup>. We thus define the normalised version as the one where 1/radix <= significand < 1. In binary this ensures that the leftmost bit of the significand is always one. Knowing this, we can gain an extra bit of precision by having the standard say that the leftmost bit being one is implied.
 
-表2.20。正規化0.375的例子
-Table 2.20. Example of normalising 0.375
+> 表2.20。正規化0.375的例子
+> 
+> Table 2.20. Example of normalising 0.375
 
 2<sup>0</sup> | . | 2<sup>-1</sup> | 2<sup>-2</sup> |2<sup>-3</sup> |2<sup>-4</sup> |2<sup>-5</sup> |Exponent | 	Calculation
 ---|------|-------|-------|-------|-------|-------|---------|------------------------
@@ -972,8 +969,9 @@ However, if this bitfield value were the signficand of a floating point number a
 
 The example program below illustrates two methods of finding the first set bit on an Itanium processor. The Itanium, like most server processors, has support for an 80-bit extended floating point type, with a 64-bit significand. This means a unsigned long neatly fits into the significand of a long double. When the value is loaded it is normalised, and and thus by reading the exponent value (minus the 16 bit bias) we can see how far it was shifted.
 
-例 2.4。程序找到第一个设置位
-Example 2.4. Program to find first set bit
+> 例 2.4。程序找到第一个设置位
+> 
+> Example 2.4. Program to find first set bit
 
 ```c
 #include <stdio.h>
@@ -1009,8 +1007,9 @@ int main(void)
 
 In the example code below we extract the components of a floating point number and print out the value it represents. This will only work for a 32 bit floating point value in the IEEE format; however this is common for most architectures with the float type.
 
-例2.5。检查浮點
-Example 2.5. Examining Floats
+> 例2.5。检查浮點
+> 
+> Example 2.5. Examining Floats
 
 ```c
 #include <stdio.h>
@@ -1044,8 +1043,9 @@ int main(void)
 
 Sample output of the value 8.45, which we previously examined, is shown below.
 
-例2.6。分析8.45
-Example 2.6. Analysis of 8.45
+> 例 2.6。分析8.45
+> 
+> Example 2.6. Analysis of 8.45
 
 ```
 $ ./float 8.45
