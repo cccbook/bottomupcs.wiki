@@ -1,24 +1,24 @@
-# 第1章。通用Unix和高級C語言
+# 第1章。通用Unix和高级C语言
 
 Chapter 1. General Unix and Advanced C
 
-## 所有東西都是文件! (Everything is a file!)
+## 所有东西都是文件! (Everything is a file!)
 
-類unix系統(如Linux或BSD)經常引用的一個原則是，一切都是文件。
+类unix系统(如Linux或BSD)经常引用的一个原则是，一切都是文件。
 
 An often-quoted tenet of UNIX-like systems such as Linux or BSD is everything is a file.
 
-想像一個文件在一個熟悉的環境中，比如一個文字處理器。對於這個虛構的字處理文件，我們可以使用兩種基本操作:
+想象一个文件在一个熟悉的环境中，比如一个文字处理器。对于这个虚构的字处理文件，我们可以使用两种基本操作:
 
-1。讀取它(從文字處理器中保存的現有數據)。
-2。寫入(來自用戶的新數據)。
+1. 读取它(从文字处理器中保存的现有数据)。
+2. 写入(来自用户的新数据)。
 
-考慮一些附加到計算機上的常見事物，以及它們如何與我們的基本文件操作相關聯:
+考虑一些附加到计算机上的常见事物，以及它们如何与我们的基本文件操作相关联:
 
-1。屏幕
-2。鍵盤
-3.一台打印機
-4所示。一個光盤
+1. 屏幕
+2. 键盘
+3. 一台打印机
+4. 一个光盘
 
 Imagine a file in the context of something familiar like a word processor. There are two fundamental operations we could use on this imaginary word processing file:
 
@@ -33,17 +33,17 @@ Consider some of the common things attached to a computer and how they relate to
 4. A CD-ROM
 
 
-屏幕和打印機都類似於只寫的文件，但是信息不是存儲在磁碟上，而是顯示在屏幕上的點或頁面上的行。鍵盤就像一個只讀文件，數據來自用戶提供的擊鍵。CD-ROM與此類似，但數據不是隨機從用戶那裡獲得的，而是直接存儲在磁碟上。
+屏幕和打印机都类似于只写的文件，但是信息不是存储在磁盘上，而是显示在屏幕上的点或页面上的行。键盘就像一个只读文件，数据来自用户提供的击键。CD-ROM与此类似，但数据不是随机从用户那里获得的，而是直接存储在磁盘上。
 
 The screen and printer are both like a write-only file, but instead of being stored as bits on a disk the information is displayed as dots on a screen or lines on a page. The keyboard is like a read only file, with the data coming from keystrokes provided by the user. The CD-ROM is similar, but rather than randomly coming from the user the data is stored directly on the disk.
 
-因此，文件的概念是對數據接收器或數據源的良好抽象。因此，它是對所有可能連接到計算機上的設備的完美抽象。這種認識是UNIX的強大功能，在整個平台的設計中都很明顯。向程序員提供硬件抽象是操作系統的基本角色之一。
+因此，文件的概念是对数据接收器或数据源的良好抽象。因此，它是对所有可能连接到计算机上的设备的完美抽象。这种认识是UNIX的强大功能，在整个平台的设计中都很明显。向程序员提供硬件抽象是操作系统的基本角色之一。
 
 
-說抽象是支撐所有現代計算的主要概念，這可能並不過分。沒有人能夠理解從設計現代用戶界面到現代CPU的內部工作原理的一切，更不用說自己構建它了。對於程序員來說，抽象是允許我們合作和發明的通用語言。
+说抽象是支撑所有现代计算的主要概念，这可能并不过分。没有人能够理解从设计现代用户界面到现代CPU的内部工作原理的一切，更不用说自己构建它了。对于程序员来说，抽象是允许我们合作和发明的通用语言。
 
 
-學習在抽象中導航可以讓你更深入地瞭解如何以最好和最創新的方式使用抽象。在這本書中，我們關注的是底層的抽象;應用程序和操作系統之間，操作系統和硬件之間。在這之上還有更多的層次，每一層都配得上自己的書。隨著這些章節的進展，您將有望深入瞭解現代操作系統所呈現的抽象。
+学习在抽象中导航可以让你更深入地了解如何以最好和最创新的方式使用抽象。在这本书中，我们关注的是底层的抽象;应用程序和操作系统之间，操作系统和硬件之间。在这之上还有更多的层次，每一层都配得上自己的书。随着这些章节的进展，您将有望深入了解现代操作系统所呈现的抽象。
 
 Thus the concept of a file is a good abstraction of either a sink for, or source of, data. As such it is an excellent abstraction of all the devices one might attach to the computer. This realisation is the great power of UNIX and is evident across the design of the entire platform. It is one of the fundamental roles of the operating system to provide this abstraction of the hardware to the programmer.
 
@@ -51,17 +51,17 @@ It is probably not too much of a stretch to say abstraction is the primary conce
 
 Learning to navigate across abstractions gives one greater insight into how to use the abstractions in the best and most innovative ways. In this book, we are concerned with abstractions at the lowest layers; between applications and the operating system and the operating system and hardware. Many more layers lie above this, each worthy of their own books. As these chapters progress, you will hopefully gain some insight into the abstractions presented by a modern operating system.
 
-> 圖1.1 - 抽象 (Abstraction)
+> 图1.1 - 抽象 (Abstraction)
 
 ![Figure 1.1. Abstraction](http://www.bottomupcs.com/chapter00/figures/abstraction.png)
 
-## 實現抽象 (Implementing abstraction)
+## 实现抽象 (Implementing abstraction)
 
-通常，抽象是由通常稱為應用程序編程接口(API)的東西實現的。API是一個有點模糊的術語，在各種編程工作的上下文中意味著不同的東西。從根本上說，程序員設計一組函數並記錄它們的接口和功能，其原則是提供API的實際實現是不透明的。
+通常，抽象是由通常称为应用程序编程接口(API)的东西实现的。API是一个有点模糊的术语，在各种编程工作的上下文中意味着不同的东西。从根本上说，程序员设计一组函数并记录它们的接口和功能，其原则是提供API的实际实现是不透明的。
 
-例如，許多大型web應用程序提供了通過HTTP訪問的API。通過這種方法訪問數據肯定會觸發許多複雜的遠程過程調用、數據庫查詢和數據傳輸，所有這些對只接收契約數據的最終用戶來說都是不透明的。
+例如，许多大型web应用程序提供了通过HTTP访问的API。通过这种方法访问数据肯定会触发许多复杂的远程过程调用、数据库查询和数据传输，所有这些对只接收契约数据的最终用户来说都是不透明的。
 
-熟悉面向對象語言(如Java、Python或c++)的人應該熟悉類提供的抽象。方法為類提供接口，但抽象實現。
+熟悉面向对象语言(如Java、Python或c++)的人应该熟悉类提供的抽象。方法为类提供接口，但抽象实现。
 
 
 In general, abstraction is implemented by what is generically termed an Application Programming Interface (API). API is a somewhat nebulous term that means different things in the context of various programming endeavours. Fundamentally, a programmer designs a set of functions and documents their interface and functionality with the principle that the actual implementation providing the API is opaque.
@@ -70,13 +70,13 @@ For example, many large web applications provide an API accessible via HTTP. Acc
 
 Those familiar with object-oriented languages such as Java, Python or C++ would be familiar with the abstraction provided by classes. Methods provide the interface to the class, but abstract the implementation.
 
-## 用C實現抽象 (Implementing abstraction with C)
+## 用C实现抽象 (Implementing abstraction with C)
 
-在Linux內核和其他大型C代碼庫中，缺少面向對象的內置概念的一種常用方法是函數指針。學習閲讀這個習慣用法是瀏覽大多數大型C代碼庫的關鍵。通過理解如何閲讀代碼中提供的抽象，可以理解內部API設計。
+在Linux内核和其他大型C代码库中，缺少面向对象的内置概念的一种常用方法是函数指针。学习阅读这个习惯用法是浏览大多数大型C代码库的关键。通过理解如何阅读代码中提供的抽象，可以理解内部API设计。
 
 A common method used in the Linux kernel and other large C code bases, which lack a built-in concept of object-orientation, is function pointers. Learning to read this idiom is key to navigating most large C code bases. By understanding how to read the abstractions provided within the code an understanding of internal API designs can be built.
 
-> 例1.1。帶有函數指針的抽象
+> 例1.1。带有函数指针的抽象
 > 
 > Example 1.1. Abstraction with function pointers
 
@@ -125,21 +125,21 @@ int main(int argc, char *argv[])
 
 ```
 
-上面的代碼是在Linux內核和其他C程序中反覆使用的最簡單的構造示例。讓我們來看看一些具體的元素。
+上面的代码是在Linux内核和其他C程序中反复使用的最简单的构造示例。让我们来看看一些具体的元素。
 
 
-我們從定義API (struct greet_api)的結構開始。名稱用指針標記括在括弧中的函數描述了一個函數指針[1]。函數指針描述它必須指向的函數的原型;將其指向沒有正確返回類型或參數的函數至少會生成編譯器警告;如果留在代碼中，可能會導致錯誤的操作或崩潰。
+我们从定义API (struct greet_api)的结构开始。名称用指针标记括在括号中的函数描述了一个函数指针[1]。函数指针描述它必须指向的函数的原型;将其指向没有正确返回类型或参数的函数至少会生成编译器警告;如果留在代码中，可能会导致错误的操作或崩溃。
 
 
-然後是API的實現。通常，對於更複雜的功能，您會看到一個習語，其中API實現函數將僅作為其他函數的包裝器，這些函數通常由一個或兩個下劃線構成(即say_hello_fn()將調用另一個函數_say_hello_function())。這有幾個用途;一般來說，它涉及到將更簡單和更小的部分(例如，編組或檢查參數)與更複雜的實現分離，這通常會簡化內部工作中發生重大變化的路徑，同時確保API保持不變。然而，我們的實現非常簡單，甚至不需要它自己的支持功能。在各種項目中，單下劃線、雙下劃線甚至三下劃線的函數首碼意味著不同的含義，但通常它是一個直觀的警告，即函數不應該直接從“超越”API調用。
+然后是API的实现。通常，对于更复杂的功能，您会看到一个习语，其中API实现函数将仅作为其他函数的包装器，这些函数通常由一个或两个下划线构成(即say_hello_fn()将调用另一个函数_say_hello_function())。这有几个用途;一般来说，它涉及到将更简单和更小的部分(例如，编组或检查参数)与更复杂的实现分离，这通常会简化内部工作中发生重大变化的路径，同时确保API保持不变。然而，我们的实现非常简单，甚至不需要它自己的支持功能。在各种项目中，单下划线、双下划线甚至三下划线的函数前缀意味着不同的含义，但通常它是一个直观的警告，即函数不应该直接从“超越”API调用。
 
-其次，我們在struct greet_api greet_api中填寫函數指針。函數的名稱是指針;因此，不需要獲取函數的地址(即&say_hello_fn)。
-
-
-最後，我們可以通過main結構調用API函數。
+其次，我们在struct greet_api greet_api中填写函数指针。函数的名称是指针;因此，不需要获取函数的地址(即&say_hello_fn)。
 
 
-在瀏覽原代碼時，您會經常看到這個習慣用法。下面的小例子來自include/linux/virtio.h 在Linux內核源碼中說明:
+最后，我们可以通过main结构调用API函数。
+
+
+在浏览源代码时，您会经常看到这个习惯用法。下面的小例子来自include/linux/virtio.h 在Linux内核源码中说明:
 
 
 Code such as the above is the simplest example of constructs used repeatedly throughout the Linux Kernel and other C programs. Let's have a look at some specific elements.
@@ -186,32 +186,32 @@ struct virtio_driver {
 };
 ```
 
-只需要模糊地理解這個結構就是虛擬I/O設備的描述。我們可以看到，這個API的用戶(設備驅動程序的作者)期望提供一些功能，這些功能將在系統運行期間(探測新硬件時，當硬件被刪除時，等等)在各種條件下被調用。它還包含一系列數據;結構中應填入相關數據。
+只需要模糊地理解这个结构就是虚拟I/O设备的描述。我们可以看到，这个API的用户(设备驱动程序的作者)期望提供一些功能，这些功能将在系统运行期间(探测新硬件时，当硬件被删除时，等等)在各种条件下被调用。它还包含一系列数据;结构中应填入相关数据。
 
-從這樣的描述符開始通常是理解各種內核代碼層的最簡單方法。
+从这样的描述符开始通常是理解各种内核代码层的最简单方法。
 
 It's only necessary to vaguely understand that this structure is a description of a virtual I/O device. We can see the user of this API (the device driver author) is expected to provide a number of functions that will be called under various conditions during system operation (when probing for new hardware, when hardware is removed, etc.). It also contains a range of data; structures which should be filled with relevant data.
 
 Starting with descriptors like this is usually the easiest way to begin understanding the various layers of kernel code.
 
-## 庫 (Libraries)
+## 库 (Libraries)
 
-庫有兩個角色來說明抽象。
+库有两个角色来说明抽象。
 
-允許程序員重用通常訪問的代碼。
+允许程序员重用通常访问的代码。
 
-* 充當一個黑盒子，為程序員實現功能。
+* 充当一个黑盒子，为程序员实现功能。
 
-例如,圖書館在JPEG文件中實現訪問原始數據的優勢,許多程序要訪問圖象文件都可以使用相同的庫和程序員構建這些程序不需要擔心JPEG文件格式的具體細節,但可以集中他們的努力在他們的程序想要做什麼形象。
-
-
-UNIX平台的標準庫一般稱為libc。它提供了系統的基本接口:基本調用，如read()、write()和printf()。這個API由一個叫做POSIX的規範完整地描述。它可以在線免費獲得，並描述了構成標準UNIX API的許多調用。
+例如,图书馆在JPEG文件中实现访问原始数据的优势,许多程序要访问图像文件都可以使用相同的库和程序员构建这些程序不需要担心JPEG文件格式的具体细节,但可以集中他们的努力在他们的程序想要做什么形象。
 
 
-大多數UNIX平台廣泛地遵循POSIX標準，儘管它們之間的差別很小，但有時很重要(因此各種GNU autotools的複雜性，它們常常試圖為您抽象這些差異)。Linux有許多POSIX沒有指定的接口;編寫專門使用它們的應用程序會降低應用程序的可移植性。
+UNIX平台的标准库一般称为libc。它提供了系统的基本接口:基本调用，如read()、write()和printf()。这个API由一个叫做POSIX的规范完整地描述。它可以在线免费获得，并描述了构成标准UNIX API的许多调用。
 
 
-庫是具有許多細節的基本抽象。後面的章節將更詳細地描述庫是如何工作的。
+大多数UNIX平台广泛地遵循POSIX标准，尽管它们之间的差别很小，但有时很重要(因此各种GNU autotools的复杂性，它们常常试图为您抽象这些差异)。Linux有许多POSIX没有指定的接口;编写专门使用它们的应用程序会降低应用程序的可移植性。
+
+
+库是具有许多细节的基本抽象。后面的章节将更详细地描述库是如何工作的。
 
 Libraries have two roles which illustrate abstraction.
 
@@ -228,39 +228,39 @@ Libraries are a fundamental abstraction with many details. Later chapters will d
 
 ## 文件描述符 (File Descriptors)
 
-UNIX程序員首先要瞭解的一件事是，每個運行的程序都從三個已經打開的文件開始:
+UNIX程序员首先要了解的一件事是，每个运行的程序都从三个已经打开的文件开始:
 
 One of the first things a UNIX programmer learns is that every running program starts with three files already opened:
 
-> 表 1.1 - Unix提供的標準文件 (Standard Files Provided by Unix)
+> 表 1.1 - Unix提供的标准文件 (Standard Files Provided by Unix)
 
-描述性名稱 Descriptive Name |	短名稱 Short Name	| 文件號碼 File Number	| 描述 Description
+描述性名称 Descriptive Name |	短名称 Short Name	| 文件号码 File Number	| 描述 Description
 -----------------|----------------------|---------------|-------------------
-標準輸入 Standard In	 |	stdin	 |	0	 |	從鍵盤輸入 Input from the keyboard
-標準輸出 Standard Out	 |	stdout	 |	1	 |	輸出到控制台Output to the console
-標準錯誤 Standard Error	 |	stderr	 |	2	 | 錯誤輸出到控制台 Error output to the console
+标准輸入 Standard In	 |	stdin	 |	0	 |	从键盘输入 Input from the keyboard
+标准輸出 Standard Out	 |	stdout	 |	1	 |	输出到控制台Output to the console
+标准錯誤 Standard Error	 |	stderr	 |	2	 | 错误输出到控制台 Error output to the console
 
-> 圖1.2 - 默認的Unix文件 (Default Unix Files)
+> 图1.2 - 默认的Unix文件 (Default Unix Files)
 
 ![Figure 1.2. Default Unix Files](http://www.bottomupcs.com/chapter00/figures/stdfds.png)
 
-這就提出了一個問題:一個打開的文件代表什麼?打開調用返回的值稱為文件描述符，本質上是內核保存的打開文件數組的索引。
+这就提出了一个问题:一个打开的文件代表什么?打开调用返回的值称为文件描述符，本质上是内核保存的打开文件数组的索引。
 
 This raises the question of what an open file represents. The value returned by an open call is termed a file descriptor and is essentially an index into an array of open files kept by the kernel.
 
-> 圖 1.3 - 抽象 (Abstraction)
+> 图 1.3 - 抽象 (Abstraction)
 
 ![Figure 1.3. Abstraction](http://www.bottomupcs.com/chapter00/figures/file-descriptors.png)
 
->文件描述符是內核存儲的文件描述符表的索引。內核創建一個文件描述符以響應一個打開的調用，並將文件描述符與底層類文件對象的抽象相關聯，這些對象是實際的硬件設備、文件系統或其他東西。因此，進程的讀寫調用引用文件描述符被內核路由到正確的位置，從而最終完成一些有用的工作。
+>文件描述符是内核存储的文件描述符表的索引。内核创建一个文件描述符以响应一个打开的调用，并将文件描述符与底层类文件对象的抽象相关联，这些对象是实际的硬件设备、文件系统或其他东西。因此，进程的读写调用引用文件描述符被内核路由到正确的位置，从而最终完成一些有用的工作。
 
-簡而言之，文件描述符是進入內核底層硬件抽象的網關。物理設備抽象的總體視圖如圖1.3“抽象”所示。
-
-
-從最低級別開始，操作系統要求程序員創建一個設備驅動程序，以便能夠與硬件設備通信。這個設備驅動程序被編寫到內核提供的API中，就像在示例1.2中一樣，“包含/linux/virtio.h中的抽象”;設備驅動程序將提供內核根據各種需求調用的一系列函數。在上面的簡化示例中，我們可以看到驅動程序提供了一個讀寫函數，該函數將被調用，以響應文件描述符上的類似操作。設備驅動程序知道如何將這些通用請求轉換為特定設備的特定請求或命令。
+简而言之，文件描述符是进入内核底层硬件抽象的网关。物理设备抽象的总体视图如图1.3“抽象”所示。
 
 
-為了向用戶空間提供抽象，內核通過設備層提供了一個文件接口。主機上的物理設備由特殊文件系統(如/dev)中的文件表示。在類unix系統中，所謂的設備節點具有所謂的主節點和次節點，這允許內核將特定的節點與其底層驅動程序關聯起來。這些可以通過ls識別，如示例1.3“主和次數字示例”所示。
+从最低级别开始，操作系统要求程序员创建一个设备驱动程序，以便能够与硬件设备通信。这个设备驱动程序被编写到内核提供的API中，就像在示例1.2中一样，“包含/linux/virtio.h中的抽象”;设备驱动程序将提供内核根据各种需求调用的一系列函数。在上面的简化示例中，我们可以看到驱动程序提供了一个读写函数，该函数将被调用，以响应文件描述符上的类似操作。设备驱动程序知道如何将这些通用请求转换为特定设备的特定请求或命令。
+
+
+为了向用户空间提供抽象，内核通过设备层提供了一个文件接口。主机上的物理设备由特殊文件系统(如/dev)中的文件表示。在类unix系统中，所谓的设备节点具有所谓的主节点和次节点，这允许内核将特定的节点与其底层驱动程序关联起来。这些可以通过ls识别，如示例1.3“主和次数字示例”所示。
 
 > File descriptors are an index into a file descriptor table stored by the kernel. The kernel creates a file descriptor in response to an open call and associates the file descriptor with some abstraction of an underlying file-like object, be that an actual hardware device, or a file system or something else entirely. Consequently a process's read or write calls that reference that file descriptor are routed to the correct place by the kernel to ultimately do something useful.
 
@@ -270,7 +270,7 @@ Starting at the lowest level, the operating system requires a programmer to crea
 
 To provide the abstraction to user-space, the kernel provides a file-interface via what is generically termed a device layer. Physical devices on the host are represented by a file in a special file system such as /dev. In UNIX-like systems, so-called device-nodes have what are termed a major and a minor number, which allow the kernel to associate particular nodes with their underlying driver. These can be identified via ls as illustrated in Example 1.3, “Example of major and minor numbers”.
 
-> 例1.3。大數和小數的例子
+> 例1.3。大数和小数的例子
 > 
 > Example 1.3. Example of major and minor numbers
 
@@ -281,11 +281,11 @@ crw-rw-rw- 1 root root 5, 0 Sep  2 15:06 /dev/tty
 crw-rw-rw- 1 root root 1, 5 Aug 26 13:12 /dev/zero
 ```
 
-這將我們帶到文件描述符，它是用戶空間用來與底層設備通信的句柄。從廣義上講，當文件被打開時，內核使用路徑信息將文件描述符映射到提供適當讀寫API等內容的對象。當此打開針對設備時(上面的/dev/sr0)，打開的設備節點的主節點和次節點提供了內核需要的信息，以找到正確的設備驅動程序並完成映射。然後，內核將知道如何將進一步調用路由到設備驅動程序提供的底層函數，比如read。
+这将我们带到文件描述符，它是用户空间用来与底层设备通信的句柄。从广义上讲，当文件被打开时，内核使用路径信息将文件描述符映射到提供适当读写API等内容的对象。当此打开针对设备时(上面的/dev/sr0)，打开的设备节点的主节点和次节点提供了内核需要的信息，以找到正确的设备驱动程序并完成映射。然后，内核将知道如何将进一步调用路由到设备驱动程序提供的底层函数，比如read。
 
-非設備文件的操作方式類似，不過中間有更多層。這裡的抽象是掛載點;掛載文件系統的雙重目的是設置映射，以便文件系統知道提供存儲的底層設備，而內核知道在掛載點下打開的文件應該定向到文件系統驅動程序。與設備驅動程序一樣，文件系統被寫入內核提供的特定通用文件系統API。
+非设备文件的操作方式类似，不过中间有更多层。这里的抽象是挂载点;挂载文件系统的双重目的是设置映射，以便文件系统知道提供存储的底层设备，而内核知道在挂载点下打开的文件应该定向到文件系统驱动程序。与设备驱动程序一样，文件系统被写入内核提供的特定通用文件系统API。
 
-在現實生活中，確實有許多其他層次使畫面複雜化。例如，內核將竭盡全力從磁碟中緩存儘可能多的數據，以便在其他情況下不受影響的內存中進行緩存;這提供了許多速度優勢。它還將嘗試以最有效的方式組織設備訪問;例如，嘗試命令磁碟訪問，以確保物理上存儲在一起的數據被檢索到一起，即使請求不是按順序到達。此外，許多設備屬於更通用的類，比如USB或SCSI設備，它們提供自己的抽象層供寫入。因此，文件系統不會直接寫到設備上，而是要經過這麼多層。理解內核就是理解這些api是如何相互聯繫和共存的。
+在现实生活中，确实有许多其他层次使画面复杂化。例如，内核将竭尽全力从磁盘中缓存尽可能多的数据，以便在其他情况下不受影响的内存中进行缓存;这提供了许多速度优势。它还将尝试以最有效的方式组织设备访问;例如，尝试命令磁盘访问，以确保物理上存储在一起的数据被检索到一起，即使请求不是按顺序到达。此外，许多设备属于更通用的类，比如USB或SCSI设备，它们提供自己的抽象层供写入。因此，文件系统不会直接写到设备上，而是要经过这么多层。理解内核就是理解这些api是如何相互联系和共存的。
 
 This brings us to the file descriptor, which is the handle user-space uses to talk to the underlying device. In a broad sense, what happens when a file is opened is that the kernel is using the path information to map the file descriptor with something that provides an appropriate read and write, etc., API. When this open is for a device (/dev/sr0 above), the major and minor number of the opened device node provides the information the kernel needs to find the correct device driver and complete the mapping. The kernel will then know how to route further calls such as read to the underlying functions provided by the device driver.
 
@@ -293,12 +293,12 @@ A non-device file operates similarly, although there are more layers in between.
 
 There are indeed many other layers that complicate the picture in real-life. For example, the kernel will go to great efforts to cache as much data from disks as possible in otherwise-free memory; this provides many speed advantages. It will also try to organise device access in the most efficient ways possible; for example trying to order disk-access to ensure data stored physically close together is retrieved together, even if the requests did not arrive in sequential order. Further, many devices are of a more generic class such as USB or SCSI devices which provide their own abstraction layers to write to. Thus, rather than writing directly to devices, file systems will go through these many layers. Understanding the kernel is to understand how these many APIs interrelate and coexist.
 
-## 外殼 (The Shell)
+## 外壳 (The Shell)
 
-shell是與操作系統交互的門戶。bash、zsh,csh或任何其他的貝殼,它們都從根本上只有一個主要任務——允許您執行程序(你將開始瞭解殻牌實際上這當我們談到的一些內部操作系統)。
+shell是与操作系统交互的门户。bash、zsh,csh或任何其他的贝壳,它们都从根本上只有一个主要任务——允许您执行程序(你将开始了解壳牌实际上这当我们谈到的一些内部操作系统)。
 
 
-但是shell不僅僅允許您簡單地執行一個程序。它們具有重定向文件、允許您同時執行多個程序和腳本完成程序的強大功能。這些都回到了“一切都是文件”的習慣用法。
+但是shell不仅仅允许您简单地执行一个程序。它们具有重定向文件、允许您同时执行多个程序和脚本完成程序的强大功能。这些都回到了“一切都是文件”的习惯用法。
 
 The shell is the gateway to interacting with the operating system. Be it bash, zsh, csh or any of the many other shells, they all fundamentally have only one major task — to allow you to execute programs (you will begin to understand how the shell actually does this when we talk about some of the internals of the operating system later).
 
@@ -306,39 +306,39 @@ But shells do much more than allow you to simply execute a program. They have po
 
 ## 重定向 (Redirection)
 
-通常，我們不希望在“文件描述符”一節中提到的標準文件描述符指向它們的默認位置。例如，您可能希望將程序的所有輸出捕獲到磁碟上的文件中，或者，讓它從先前準備的文件中讀取命令。另一個有用的任務可能是將一個程序的輸出傳遞給另一個程序的輸入。有了操作系統，shell使這一切變得更加容易。
+通常，我们不希望在“文件描述符”一节中提到的标准文件描述符指向它们的默认位置。例如，您可能希望将程序的所有输出捕获到磁盘上的文件中，或者，让它从先前准备的文件中读取命令。另一个有用的任务可能是将一个程序的输出传递给另一个程序的输入。有了操作系统，shell使这一切变得更加容易。
 
 Often we do not want the standard file descriptors mentioned in the section called “File Descriptors” to point to their default places. For example, you may wish to capture all the output of a program into a file on disk or, alternatively, have it read its commands from a file you prepared earlier. Another useful task might like to pass the output of one program to the input of another. With the operating system, the shell facilitates all this and more.
 
-> 表1.2。標準外殼重定向設備
+> 表1.2。标准外壳重定向设备
 > 
 > Table 1.2. Standard Shell Redirection Facilities
 
 名稱 Name	| 命令 Command	| 描述	Description	| 示例 Example
 --------|---------------|-----------------------|------------------------------
-重定向到文件 Redirect to a file	| 	> filename	| 文件名|從標準輸出所有輸出並將其放入文件名。注意，使用>>將附加到文件，而不是覆蓋它	Take all output from standard out and place it into filename. Note using >> will append to the file, rather than overwrite it.	| 	ls > filename
-從文件讀取 Read from a file	| 	< filename	| 將文件中的所有數據複製到程序| echo的標準輸入	Copy all data from the file to the standard input of the program		| echo < filename
-管道 Pipe	| 	program1 `|` program2	| 	從程序1的標準中取出所有東西，並將其傳遞給程序2 Take everything from standard out of program1 and pass it to standard input of program2	| 	ls `|` more
+重定向到文件 Redirect to a file	| 	> filename	| 文件名|从标准输出所有输出并将其放入文件名。注意，使用>>将附加到文件，而不是覆盖它	Take all output from standard out and place it into filename. Note using >> will append to the file, rather than overwrite it.	| 	ls > filename
+从文件读取 Read from a file	| 	< filename	| 将文件中的所有数据复制到程序| echo的标准输入	Copy all data from the file to the standard input of the program		| echo < filename
+管道 Pipe	| 	program1 `|` program2	| 	从程序1的标准中取出所有东西，并将其传递给程序2 Take everything from standard out of program1 and pass it to standard input of program2	| 	ls `|` more
 
-## 實作管道 Implementing pipe
+## 实作管道 Implementing pipe
 
-ls | more的實現只是抽象能力的另一個例子。這裡發生的基本情況是，與其將標準輸出的文件描述符與某種底層設備(例如控制台，用於輸出到終端)關聯起來，還不如將描述符指向內核提供的內存緩衝區(通常稱為管道)。這裡的技巧是，另一個進程可以將其標準輸入與相同緩衝區的另一端相關聯，並有效地消耗另一個進程的輸出。這在圖1.4“運行中的管道”中進行了說明。
+ls | more的实现只是抽象能力的另一个例子。这里发生的基本情况是，与其将标准输出的文件描述符与某种底层设备(例如控制台，用于输出到终端)关联起来，还不如将描述符指向内核提供的内存缓冲区(通常称为管道)。这里的技巧是，另一个进程可以将其标准输入与相同缓冲区的另一端相关联，并有效地消耗另一个进程的输出。这在图1.4“运行中的管道”中进行了说明。
 
 
 The implementation of ls | more is just another example of the power of abstraction. What fundamentally happens here is that instead of associating the file descriptor for the standard-output with some sort of underlying device (such as the console, for output to the terminal), the descriptor is pointed to an in-memory buffer provided by the kernel commonly termed a pipe. The trick here is that another process can associate its standard input with the other side of this same buffer and effectively consume the output of the other process. This is illustrated in Figure 1.4, “A pipe in action”.
 
-> 圖1.4。正在使用的管道 (A pipe in action)
+> 图1.4。正在使用的管道 (A pipe in action)
 
 ![](http://www.bottomupcs.com/chapter00/figures/pipe.png)
 
-> 管道是連接兩個進程的內存緩衝區。文件描述符指向管道對象，管道對象緩衝(通過寫入)發送給它的數據(通過讀取)。
+> 管道是连接两个进程的内存缓冲区。文件描述符指向管道对象，管道对象缓冲(通过写入)发送给它的数据(通过读取)。
 
 > The pipe is an in-memory buffer that connects two processes together. file descriptors point to the pipe object, which buffers data sent to it (via a write) to be drained (via a read).
 
 
-內核存儲對管道的寫操作，直到另一端的相應讀操作耗盡緩衝區為止。這是一個非常強大的概念，是類unix操作系統中進程間通信或IPC的基本形式之一。管道不僅允許數據傳輸;它可以作為一個信號通道。如果進程讀取空管道，它將默認阻塞或進入休眠狀態，直到有一些可用的數據(這在第5章“進程”中有更深入的討論)。因此，兩個進程可以使用管道來通信，通過寫入一個位元組的數據就可以執行某些操作;與實際數據重要不同的是，管道中任何數據的存在都可能發出一條消息。例如，一個進程請求另一個進程打印一個文件——這需要一些時間。兩個進程可以在它們之間建立管道，請求進程在空管道上進行讀取;由於為空，調用阻塞，進程不會繼續。打印完成後，另一個進程可以向管道中寫入消息，從而有效地喚醒請求進程並發出完成工作的信號。
+内核存储对管道的写操作，直到另一端的相应读操作耗尽缓冲区为止。这是一个非常强大的概念，是类unix操作系统中进程间通信或IPC的基本形式之一。管道不仅允许数据传输;它可以作为一个信号通道。如果进程读取空管道，它将默认阻塞或进入休眠状态，直到有一些可用的数据(这在第5章“进程”中有更深入的讨论)。因此，两个进程可以使用管道来通信，通过写入一个字节的数据就可以执行某些操作;与实际数据重要不同的是，管道中任何数据的存在都可能发出一条消息。例如，一个进程请求另一个进程打印一个文件——这需要一些时间。两个进程可以在它们之间建立管道，请求进程在空管道上进行读取;由于为空，调用阻塞，进程不会继续。打印完成后，另一个进程可以向管道中写入消息，从而有效地唤醒请求进程并发出完成工作的信号。
 
-允許進程像這樣在彼此之間傳遞數據，產生了另一種常見的UNIX小工具習慣，即執行某項特定任務。連結這些小工具可以提供單個整體工具無法提供的靈活性。
+允许进程像这样在彼此之间传递数据，产生了另一种常见的UNIX小工具习惯，即执行某项特定任务。链接这些小工具可以提供单个整体工具无法提供的灵活性。
 
 Writes to the pipe are stored by the kernel until a corresponding read from the other side drains the buffer. This is a very powerful concept and is one of the fundamental forms of inter-process communication or IPC in UNIX-like operating systems. The pipe allows more than just a data transfer; it can act as a signaling channel. If a process reads an empty pipe, it will by default block or be put into hibernation until there is some data available (this is discussed in much greater depth in Chapter 5, The Process). Thus two processes may use a pipe to communicate that some action has been taken just by writing a byte of data; rather than the actual data being important, the mere presence of any data in the pipe can signal a message. Say for example one process requests that another print a file — something that will take some time. The two processes may set up a pipe between themselves where the requesting process does a read on the empty pipe; being empty, that call blocks and the process does not continue. Once the print is done, the other process can write a message into the pipe, which effectively wakes up the requesting process and signals the work is done.
 
