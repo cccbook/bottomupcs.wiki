@@ -5,20 +5,19 @@
 
 ### 二進制理論 (Binary Theory)
 
-#### 介紹 (Introduction)
-
 二進制是一個基數為2的數字系統，它使用兩個相互排斥的狀態來表示信息。二進制數是由稱為位的元素組成的，每個位都可以處於兩種可能的狀態之一。通常，我們用數字1和0來表示它們。我們也討論了它們的真假。電性上，這兩種狀態可以用高電壓和低電壓或某種形式的開關來表示。
 
 
 我們構建二進制數的方式與我們在傳統的基數10系統中構建數字的方式相同。然而，與1的列、10的列、100的列(等等)不同的是，我們有1的列、2的列、4的列、8的列等等，如下圖所示。
 
+<!--
 Binary is a base-2 number system that uses two mutually exclusive states to represent information. A binary number is made up of elements called bits where each bit can be in one of the two possible states. Generally, we represent them with the numerals 1 and 0. We also talk about them being true and false. Electrically, the two states might be represented by high and low voltages or some form of switch turned on or off.
 
 We build binary numbers the same way we build numbers in our traditional base 10 system. However, instead of a one's column, a 10's column, a 100's column (and so on) we have a one's column, a two's columns, a four's column, an eight's column, and so on, as illustrated below.
 
-> 表2.1。二進制
-> 
-> Table 2.1. Binary
+-->
+
+> 表2.1。二進制 Binary
 
 2... | 2<sup>6</sup> | 2<sup>5</sup> | 2<sup>4</sup> | 2<sup>3</sup> | 2<sup>2</sup> | 2<sup>1</sup> | 2<sup>0</sup>
 -----|----|----|----|----|----|----|----
@@ -26,7 +25,10 @@ We build binary numbers the same way we build numbers in our traditional base 10
 
 例如，為了表示以10為底的數字203，我們知道我們把3放在1的列上，0放在10的列上，2放在100的列上。這是用下面表中的指數表示的。
 
+<!--
 For example, to represent the number 203 in base 10, we know we place a 3 in the 1's column, a 0 in the 10's column and a 2 in the 100's column. This is expressed with exponents in the table below.
+
+-->
 
 > 表2.2。203以10為底 (203 in base 10)
 
@@ -36,6 +38,7 @@ For example, to represent the number 203 in base 10, we know we place a 3 in the
 
 或者,換句話說, 2 × 10<sup>2</sup> + 3 × 10<sup>0</sup> = 200 + 3 = 203. 為了在二進制中表示相同的東西，我們會有下面的表格。
 
+<!--
 Or, in other words, 2 × 10<sup>2</sup> + 3 × 10<sup>0</sup> = 200 + 3 = 203. To represent the same thing in binary, we would have the following table.
 
 > 表 2.3。 203以2為底 (203 in base 2)
@@ -46,9 +49,12 @@ Or, in other words, 2 × 10<sup>2</sup> + 3 × 10<sup>0</sup> = 200 + 3 = 203. T
 
 這等於 2<sup>7</sup> + 2<sup>6</sup> + 2<sup>3</sup>+2<sup>1</sup> + 2<sup>0</sup> = 128 + 64 + 8 + 2 + 1 = 203.
 
+<!--
 That equates to 2<sup>7</sup> + 2<sup>6</sup> + 2<sup>3</sup>+2<sup>1</sup> + 2<sup>0</sup> = 128 + 64 + 8 + 2 + 1 = 203.
 
-## 計算的基礎 The basis of computing
+-->
+
+### 計算的基礎 The basis of computing
 
 你可能想知道，一個簡單的數字是計算機所能做的所有神奇事情的基礎。信不信由你，確實如此!處理器在您的計算機有一個複雜但最終有限的指令集,它可以執行等價值觀,乘法,等。從本質上講,這些指令被分配一個號碼,這樣整個程序(添加這個,乘以,除以這個等等)可以表示為一個只是一串數字。例如，如果處理器知道操作2是加法操作，那麼252可能意味著“添加5和2並將輸出存儲在某處”。當然，實際情況要複雜得多(參見第3章，計算機體系結構)，但簡言之，這就是計算機。
 
@@ -60,6 +66,7 @@ That equates to 2<sup>7</sup> + 2<sup>6</sup> + 2<sup>3</sup>+2<sup>1</sup> + 2<
 
 隨著你的閲讀，我們將建立整個現代計算環境從這個基本的建築塊;如果你願意，從下至上!
 
+<!--
 You may be wondering how a simple number is the basis of all the amazing things a computer can do. Believe it or not, it is! The processor in your computer has a complex but ultimately limited set of instructions it can perform on values such as addition, multiplication, etc. Essentially, each of these instructions is assigned a number so that an entire program (add this to that, multiply by that, divide by this and so on) can be represented by a just a stream of numbers. For example, if the processor knows operation 2 is addition, then 252 could mean "add 5 and 2 and store the output somewhere". The reality is of course much more complicated (see Chapter 3, Computer Architecture) but, in a nutshell, this is what a computer is.
 
 In the days of punch-cards, one could see with their eye the one's and zero's that make up the program stream by looking at the holes present on the card. Of course this moved to being stored via the polarity of small magnetic particles rather quickly (tapes, disks) and onto the point today that we can carry unimaginable amounts of data in our pocket.
@@ -68,7 +75,10 @@ Translating these numbers to something useful to humans is what makes a computer
 
 As you read on, we will build up the entire modern computing environment from this basic building block; from the bottom-up if you will!
 
-## 比特和位元組 Bits and Bytes
+-->
+
+
+### 比特和位元組 Bits and Bytes
 
 如上所述，我們基本上可以選擇用一個數字來表示任何東西，這個數字可以轉換成二進制並由計算機操作。例如，為了表示字母表中的所有字母，我們至少需要足夠多的不同組合來表示所有小寫字母、大寫字母、數字和標點符號，以及一些額外的元素。加起來意味著我們可能需要大約80種不同的組合。
 
@@ -77,13 +87,16 @@ As you read on, we will build up the entire modern computing environment from th
 
 8位給我們2<sup>8</sup> = 256的唯一表示，超過了我們的字母表組合。我們稱一組8位的位元組為一個位元組。猜猜 C char 變數有多大?一個位元組。
 
+<!--
 As discussed above, we can essentially choose to represent anything by a number, which can be converted to binary and operated on by the computer. For example, to represent all the letters of the alphabet we would need at least enough different combinations to represent all the lower case letters, the upper case letters, numbers and punctuation, plus a few extras. Adding this up means we need probably around 80 different combinations.
 
 If we have two bits, we can represent four possible unique combinations (00 01 10 11). If we have three bits, we can represent 8 different combinations. In general, with n bits we can represent  2<sup>n</sup> unique combinations.
 
 8 bits gives us 2<sup>8</sup> = 256 unique representations, more than enough for our alphabet combinations. We call a group of 8 bits a byte. Guess how big a C char variable is? One byte.
 
-## ASCII
+-->
+
+### ASCII
 
 如果一個位元組可以表示0到255的任何值，任何人都可以任意地在字元和數字之間建立映射。例如，顯卡製造商可能會認為1代表a，所以當值1被發送到顯卡時，它會在屏幕上顯示一個大寫的“a”。打印機製造商可能出於某種不明原因決定，1表示小寫的“z”，這意味著顯示和打印相同的東西需要複雜的轉換。
 
@@ -97,6 +110,7 @@ If we have two bits, we can represent four possible unique combinations (00 01 1
 
 為瞭解決這個問題，現代系統正在從 ASCII 轉換到 Unicode, Unicode 可以使用最多 4 個位元組來表示一個字元，從而提供了更多的空間 !
 
+<!--
 Given that a byte can represent any of the values 0 through 255, anyone could arbitrarily make up a mapping between characters and numbers. For example, a video card manufacturer could decide that 1 represents A, so when value 1 is sent to the video card it displays a capital 'A' on the screen. A printer manufacturer might decide for some obscure reason that 1 represented a lower-case 'z', meaning that complex conversions would be required to display and print the same thing.
 
 To avoid this happening, the American Standard Code for Information Interchange or ASCII was invented. This is a 7-bit code, meaning there are 27 or 128 available codes.
@@ -107,7 +121,9 @@ The range of codes is divided up into two major parts; the non-printable and the
 
 To alleviate this, modern systems are moving away from ASCII to Unicode, which can use up to 4 bytes to represent a character, giving much more room!
 
-## 奇偶校驗 Parity
+-->
+
+### 奇偶校驗 Parity
 
 ASCII 是一個 7 位的代碼，只留下一個位元組的空閒。這可以用來實現奇偶校驗，這是一種簡單的錯誤檢查形式。考慮使用打孔卡進行輸入的計算機，其中一個孔表示 1，沒有孔表示 0。任何不小心覆蓋的洞將導致錯誤的值讀取，導致未定義的行為。
 
@@ -121,6 +137,7 @@ ASCII 是一個 7 位的代碼，只留下一個位元組的空閒。這可以�
 通過這種方式，位的翻轉會導致奇偶校驗錯誤，這是可以檢測到的。
 
 
+<!--
 XXX更多關於錯誤糾正
 
 ASCII, being only a 7-bit code, leaves one bit of the byte spare. This can be used to implement parity which is a simple form of error checking. Consider a computer using punch-cards for input, where a hole represents 1 and no hole represents 0. Any inadvertent covering of a hole will cause an incorrect value to be read, causing undefined behaviour.
@@ -133,22 +150,30 @@ In this way, the flipping of one bit will case a parity error, which can be dete
 
 XXX more about error correcting
 
-## 16, 32和64位計算機 (16, 32 and 64 bit computers)
+-->
+
+### 16, 32和64位計算機 (16, 32 and 64 bit computers)
 
 數字不適合位元組; 希望您的銀行餘額美元將需要更多的範圍可以容納一個位元組! 現代架構至少是 32 位計算機。這意味著它們在處理和讀寫內存時一次處理 4 個位元組。我們把4位元組看作一個單詞; 這類似於一種語言，在這種語言中，字母(比特)組成了一個句子中的單詞，但在計算中，每個單詞都有相同的大小! C int變數的大小是32位。現代的體系結構是64位，這使處理器工作時的大小加倍到8位元組。
 
+<!--
 Numbers do not fit into bytes; hopefully your bank balance in dollars will need more range than can fit into one byte! Modern architectures are at least 32 bit computers. This means they work with 4 bytes at a time when processing and reading or writing to memory. We refer to 4 bytes as a word; this is analogous to language where letters (bits) make up words in a sentence, except in computing every word has the same size! The size of a C int variable is 32 bits. Modern architectures are 64 bits, which doubles the size the processor works with to 8 bytes.
 
-## Kilo, Mega and Giga Bytes
+-->
+
+### Kilo, Mega and Giga Bytes
 
 計算機處理大量位元組; 這就是他們強大的原因! 我們需要一種談論大量位元組的方法，一種自然的方法是使用 “國際單位制”(SI) 首碼，就像大多數其他科學領域所使用的那樣。 例如，千克是指10<sup>3</sup>或1000單位，千克是1000克。
 
 
 以 10 為基數的 1000 是一個不錯的整數，但在二進制中它是 1111101000 ，這不是一個特別的 “整數”。然而，1024 (或2<sup>10</sup>) 是一個整數 —— (10000000000)，恰好與“kilo” (1000，而不是1024) 的基數10非常接近。因此，1024 位元組自然被稱為千位元組。下一個 SI 單元是 “mega”，代表10<sup>6</sup>個單位，首碼繼續向上10<sup>3</sup>個單位(相當於寫大數時通常的三位數分組)。實際情況是，2<sup>20</sup> 再次接近以10為基數的SI對mega的定義; 1048576 而不是1000000。以10的冪來增加基數2的單位在功能上仍然接近 SI 基數 10 的值，儘管每個增加的因素都略微偏離SI基數的含義。因此，SI 基-10單位是“足夠接近”的，已經成為常用的以 2 為基數的值。
 
+<!--
 Computers deal with a lot of bytes; that's what makes them so powerful! We need a way to talk about large numbers of bytes, and a natural way is to use the "International System of Units" (SI) prefixes as used in most other scientific areas. So for example, kilo refers to <sup>3</sup> or 1000 units, as in a kilogram has 1000 grams.
 
 1000 is a nice round number in base 10, but in binary it is 1111101000 which is not a particularly "round" number. However, 1024 (or 2<sup>10</sup>) is a round number — (10000000000 — and happens to be quite close to the base 10 meaning value of "kilo" (1000 as opposed to 1024). Thus 1024 bytes naturally became known as a kilobyte. The next SI unit is "mega" for 10<sup>6</sup> and the prefixes continue upwards by 10<sup>3</sup> (corresponding to the usual grouping of three digits when writing large numbers). As it happens, 2<sup>20</sup> is again close to the SI base 10 definition for mega; 1048576 as opposed to 1000000. Increasing the base 2 units by powers of 10 remains functionally close to the SI base 10 value, although each increasing factor diverges slightly further from the base SI meaning. Thus the SI base-10 units are "close enough" and have become the commonly used for base 2 values.
+
+-->
 
 > 表2.4。基數2和10與位元組相關的因數 (Base 2 and 10 factors related to bytes)
 
@@ -166,27 +191,36 @@ Computers deal with a lot of bytes; that's what makes them so powerful! We need 
 
 將基本的2因素提交到內存中以幫助快速關聯比特數和“人類”大小之間的關係，這是非常有用的。例如，我們可以通過記錄2<sup>2</sup>(4)+ 230的重新組合，快速計算出一台32位計算機最多可以處理4g內存。一個64位的值同樣可以處理16艾位元組(2<sup>4</sup> + 2<sup>60</sup>);你可能會對計算出這個數有多大感興趣。要想知道這個數字有多大，計算一下如果每秒遞增一次，要數到 2<sup>64</sup> 需要多長時間。
 
+<!--
 It can be very useful to commit the base 2 factors to memory as an aid to quickly correlate the relationship between number-of-bits and "human" sizes. For example, we can quickly calculate that a 32 bit computer can address up to four gigabytes of memory by noting the recombination of 2<sup>2</sup> (4) + 2<sup>30</sup>. A 64-bit value could similarly address up to 16 exabytes (2<sup>4</sup> + 2<sup>60</sup>); you might be interested in working out just how big a number this is. To get a feel for how big that number is, calculate how long it would take to count to 2<sup>64</sup> if you incremented once per second.
 
-## Kilo, Mega and Giga Bits
+-->
+
+### Kilo, Mega and Giga Bits
 
 除了與二進制和以10為基數的SI單位的重載有關的混淆之外，容量通常用位而不是位元組來表示。通常這發生在談論網絡或存儲設備時;您可能已經注意到您的ADSL連接被描述為大約1500千比特/秒。計算簡單;乘以1000(千克)，除以8得到位元組，然後是1024得到千位元組(1500千比特/秒=183千位元組每秒)。
 
 SI標準化主體已經識別了這些雙重用途，併為二進制用法指定了唯一的首碼。在標準 1024 位元組下是一個 kibibyte，是千位元組的簡稱(簡稱KiB)。其他首碼有相似的首碼(例如 Mebibyte, MiB)。傳統在很大程度上禁止使用這些術語，但你可能在某些文學作品中看到它們。
 
+<!--
 Apart from the confusion related to the overloading of SI units between binary and base 10, capacities will often be quoted in terms of bits rather than bytes. Generally this happens when talking about networking or storage devices; you may have noticed that your ADSL connection is described as something like 1500 kilobits/second. The calculation is simple; multiply by 1000 (for the kilo), divide by 8 to get bytes and then 1024 to get kilobytes (so 1500 kilobits/s=183 kilobytes per second).
 
 The SI standardisation body has recognised these dual uses and has specified unique prefixes for binary usage. Under the standard 1024 bytes is a kibibyte, short for kilo binary byte (shortened to KiB). The other prefixes have a similar prefix (Mebibyte, MiB, for example). Tradition largely prevents use of these terms, but you may seem them in some literature.
 
-## 轉化 Conversion
+-->
+
+### 轉化 Conversion
 
 最簡單的轉換方式是使用電腦，畢竟，這是他們擅長的!但是，知道如何手工進行轉換通常很有用。
 
 基之間最簡單的轉換方法是重複除法。要進行轉換，要反覆地把商除以基數，直到商為零，在每一步都要記下餘數。然後，把餘數反過來寫，從下面開始，每次都在右邊加上。舉例說明;因為我們要轉換成二進制，所以我們用 2 為底。
 
+<!--
 The easiest way to convert between bases is to use a computer, after all, that's what they're good at! However, it is often useful to know how to do conversions by hand.
 
 The easiest method to convert between bases is repeated division. To convert, repeatedly divide the quotient by the base, until the quotient is zero, making note of the remainders at each step. Then, write the remainders in reverse, starting at the bottom and appending to the right each time. An example should illustrate; since we are converting to binary we use a base of 2.
+
+-->
 
 > 表2.5。將203轉換為二進制 (Convert 203 to binary)
 
@@ -201,7 +235,7 @@ Quotient | 　	  |	Remainder	 | 　
 3<sub>10</sub> ÷ 2 = |	1 |	1 |	↑ |
 1<sub>10</sub> ÷ 2 = |	0 |	1 |	↑ |
 
-## 布爾操作 Boolean Operations
+### 布爾操作 Boolean Operations
 
 喬治·布爾是一位數學家，他發現了一門叫做布爾代數的數學領域。當他在19世紀中期做出發現時，他的數學是所有計算機科學的基礎。布爾代數是一個範圍很廣的話題，我們在這裡只給出最基本的開始。
 
@@ -211,17 +245,23 @@ Quotient | 　	  |	Remainder	 | 　
 
 計算機科學中使用的基本布爾運算很容易記住，下面列出。我們用真值表來表示它們;它們只是顯示所有可能的輸入和輸出。真這個詞簡單地反映了二進制中的 1。
 
+<!--
 George Boole was a mathematician who discovered a whole area of mathematics called Boolean Algebra. Whilst he made his discoveries in the mid 1800's, his mathematics are the fundamentals of all computer science. Boolean algebra is a wide ranging topic, we present here only the bare minimum to get you started.
 
 Boolean operations simply take a particular input and produce a particular output following a rule. For example, the simplest boolean operation, not simply inverts the value of the input operand. Other operands usually take two inputs, and produce a single output.
 
 The fundamental Boolean operations used in computer science are easy to remember and listed below. We represent them below with truth tables; they simply show all possible inputs and outputs. The term true simply reflects 1 in binary.
 
+-->
+
 ### Not
 
 通常用!來表示，而不是簡單地求倒數，所以 0 變成 1, 1 變成 0
 
+<!--
 Usually represented by !, not simply inverts the value, so 0 becomes 1 and 1 becomes 0
+
+-->
 
 > 表2.6。 Not 的真值表
 
@@ -234,7 +274,10 @@ Input|	Output
 
 要記住和運算是如何工作的，可以把它想像成“如果一個輸入和另一個輸入是正確的，那麼結果就是正確的。
 
+<!--
 To remember how the and operation works think of it as "if one input and the other are true, result is true
+
+-->
 
 > 表2.7。 AND 的真值表
 
@@ -249,7 +292,10 @@ Input 1	| Input 2 | Output
 
 要記住 or 操作是如何工作的，請將其視為 “如果一個輸入或另一個輸入為真，則結果為真”
 
+<!--
 To remember how the or operation works think of it as "if one input or the other input is true, the result is true
+
+-->
 
 > 表2.8。 OR 的真值表
 
@@ -265,6 +311,7 @@ Input 1 | Input 2 | Output
 
 如果輸入中的一個(且僅一個)為真，則用Exclusive or(異或)表示，它是輸出為真或為真的特殊情況。這個操作可以令人驚訝地執行許多有趣的技巧，但是在內核中不會看到很多。
 
+<!--
 Exclusive or, written as xor is a special case of or where the output is true if one, and only one, of the inputs is true. This operation can surprisingly do many interesting tricks, but you will not see a lot of it in the kernel.
 
 > 表2.9。 Xor 的真值表
@@ -283,14 +330,21 @@ Input 1 | Input 2 | Output
 
 在電子技術上，布爾運算是在晶體管製造的門中實現的。這就是為什麼你可能聽說過晶體管計數和摩爾定律。晶體管越多，門越多，可以加在一起的東西就越多。為了創造現代計算機，有很多門，很多晶體管。一些最新的安騰處理器擁有大約4.6億個晶體管。
 
+<!--
 Believe it or not, essentially everything your computer does comes back to the above operations. For example, the half adder is a type of circuit made up from boolean operations that can add bits together (it is called a half adder because it does not handle carry bits). Put more half adders together, and you will start to build something that can add together long binary numbers. Add some external memory, and you have a computer.
 
 Electronically, the boolean operations are implemented in gates made by transistors. This is why you might have heard about transistor counts and things like Moore's Law. The more transistors, the more gates, the more things you can add together. To create the modern computer, there are an awful lot of gates, and an awful lot of transistors. Some of the latest Itanium processors have around 460 million transistors.
 
-## 在C語言中使用二進制 Working with binary in C
+-->
+
+### 在C語言中使用二進制 Working with binary in C
 
 在C語言中，我們有對所有上述操作的直接接口。下表描述了操作符
+
+<!--
 In C we have a direct interface to all of the above operations. The following table describes the operators
+
+-->
 
 > 表2.10。C 中的布爾運算
 
@@ -304,9 +358,12 @@ xor | ^
 
 我們對變數使用這些操作來修改變數中的位。在我們看到這個例子之前，首先我們必須轉移到描述十六進製表示法。
 
+<!--
 We use these operations on variables to modify the bits within the variable. Before we see examples of this, first we must divert to describe hexadecimal notation.
 
-## 十六進制 Hexadecimal
+-->
+
+### 十六進制 Hexadecimal
 
 十六進制是指以16為基數的數字系統。我們在計算機科學中使用這個只有一個原因，它使人們更容易思考二進制數字。計算機只能處理二進制和十六進制的數據，這對我們人類使用計算機來說是一條捷徑。
 
@@ -322,6 +379,7 @@ We use these operations on variables to modify the bits within the variable. Bef
 
 如前所述，要在二進制中表示16種不同的模式，我們需要4位。因此，每個十六進制數恰好代表4位。你應該把背下這張表當作一種練習。
 
+<!--
 Hexadecimal refers to a base 16 number system. We use this in computer science for only one reason, it makes it easy for humans to think about binary numbers. Computers only ever deal in binary and hexadecimal is simply a shortcut for us humans trying to work with the computer.
 
 So why base 16? Well, the most natural choice is base 10, since we are used to thinking in base 10 from our every day number system. But base 10 does not work well with binary -- to represent 10 different elements in binary, we need four bits. Four bits, however, gives us sixteen possible combinations. So we can either take the very tricky road of trying to convert between base 10 and binary, or take the easy road and make up a base 16 number system -- hexadecimal!
@@ -331,6 +389,8 @@ Hexadecimal uses the standard base 10 numerals, but adds A B C D E F which refer
 Traditionally, any time you see a number prefixed by 0x this will denote a hexadecimal number.
 
 As mentioned, to represent 16 different patterns in binary, we would need exactly four bits. Therefore, each hexadecimal numeral represents exactly four bits. You should consider it an exercise to learn the following table off by heart.
+
+-->
 
 > 表 2.11. 十六進制, 二進制 and 十進制
 
@@ -358,10 +418,12 @@ F | 	1111 | 	15
 
 我們也可以使用相同的重複除法方案來改變一個數字的基數。例如，在十六進制中找到203
 
-
+<!--
 Of course there is no reason not to continue the pattern (say, assign G to the value 16), but 16 values is an excellent trade off between the vagaries of human memory and the number of bits used by a computer (occasionally you will also see base 8 used, for example for file permissions under UNIX). We simply represent larger numbers of bits with more numerals. For example, a sixteen bit variable can be represented by 0xAB12, and to find it in binary simply take each individual numeral, convert it as per the table and join them all together (so 0xAB12 ends up as the 16-bit binary number 1010101100010010). We can use the reverse to convert from binary back to hexadecimal.
 
 We can also use the same repeated division scheme to change the base of a number. For example, to find 203 in hexadecimal
+
+-->
 
 > 表2.12。將 203 轉換為十六進制 (Convert 203 to hexadecimal)
 
@@ -372,17 +434,23 @@ We can also use the same repeated division scheme to change the base of a number
 
 因此，十六進制中的203是0xCB。
 
+<!--
 Hence 203 in hexadecimal is 0xCB.
 
-## 實際意義 Practical Implications
+-->
+
+### 實際意義 Practical Implications
 
 ### 在代碼中使用二進制代碼 Use of binary in code
 
 雖然二進制是每台計算機的基礎語言，但是用高級語言編寫計算機程序而不知道它的第一件事是完全實用的。然而，對於低級代碼，我們感興趣的是一些基本的二進制原則被反覆使用。
 
+<!--
 Whilst binary is the underlying language of every computer, it is entirely practical to program a computer in high level languages without knowing the first thing about it. However, for the low level code we are interested in a few fundamental binary principles are used repeatedly.
 
-## 屏蔽和旗幟 Masking and Flags
+-->
+
+### 屏蔽和旗幟 Masking and Flags
 
 ### 屏蔽 Masking
 
@@ -395,6 +463,7 @@ Whilst binary is the underlying language of every computer, it is entirely pract
 
 這個過程如下圖所示。我們感興趣的是下面的4位，因此將蒙版設置為這些位設置為1。由於邏輯和操作只會在兩個位都為1的情況下設置位，因此掩碼的這些位設置為0實際上會隱藏我們不感興趣的位。
 
+<!--
 In low level code, it is often important to keep your structures and variables as space efficient as possible. In some cases, this can involve effectively packing two (generally related) variables into one.
 
 Remember each bit represents two states, so if we know a variable only has, say, 16 possible states it can be represented by 4 bits (i.e. 24=16 unique values). But the smallest type we can declare in C is 8 bits (a char), so we can either waste four bits, or find some way to use those left over bits.
@@ -402,6 +471,8 @@ Remember each bit represents two states, so if we know a variable only has, say,
 We can easily do this by the process of masking. Remembering the rules of the logical operations, it should become clear how the values are extracted.
 
 The process is illustrated in the figure below. We are interested in the lower four bits, so set our mask to have these bits set to 1. Since the logical and operation will only set the bit if both bits are 1, those bits of the mask set to 0 effectively hide the bits we are not interested in.
+
+-->
 
 > 圖2.1。屏蔽 (Masking)
 
@@ -412,9 +483,12 @@ The process is illustrated in the figure below. We are interested in the lower f
 
 設置位需要邏輯或操作。但是，我們使用的不是1，而是0。您應該繪製一個類似於上面圖的圖表，並使用邏輯或操作來設置位。
 
+<!--
 To get the top (blue) four bits, we would invert the mask. You will note this gives a result of 0x90 when really we want a value of 0x09. To get the bits into the right position we use the right shift operation.
 
 Setting the bits requires the logical or operation. However, rather than using 1's as the mask, we use 0's. You should draw a diagram similar to the above figure and work through setting bits with the logical or operation.
+
+-->
 
 ### 旗幟 Flags
 
@@ -422,9 +496,12 @@ Setting the bits requires the logical or operation. However, rather than using 1
 
 標誌是掩蔽的一種特殊情況，但是每個位代表一個特定的布爾狀態(打開或關閉)。一個n位變數可以容納n個不同的標誌。關於使用標誌的典型示例，請參閱下面的代碼示例——您將經常看到這種基本代碼的變體。
 
+<!--
 Often a program will have a large number of variables that only exist as flags to some condition. For example, a state machine is an algorithm that transitions through a number of different states but may only be in one at a time. Say it has 8 different states; we could easily declare 8 different variables, one for each state. But in many cases it is better to declare one 8 bit variable and assign each bit to flag flag a particular state.
 
 Flags are a special case of masking, but each bit represents a particular boolean state (on or off). An n bit variable can hold n different flags. See the code example below for a typical example of using flags -- you will see variations on this basic code very often.
+
+-->
 
 > 例2.1。使用標誌 (Using flags)
 
@@ -480,6 +557,7 @@ C是系統編程世界的通用語言。每個操作系統及其相關的常用�
 
 同樣重要的是要注意C標準沒有定義什麼。最重要的是，標準需要適合當前和未來的所有體系結構。因此，它不需要定義依賴於體系結構的領域。C標準和底層架構之間的“粘合劑”是應用程序二進制接口(或ABI)，我們將在下面討論。在一些地方，標準會提到一個特定的操作或構造有一個不確定的或依賴於實現的結果。顯然，如果程序員要編寫可移植的代碼，就不能依賴於這些結果。
 
+<!--
 Although a slight divergence, it is important to understand a bit of history about the C language.
 
 C is the common languge of the systems programming world. Every operating system and its associated system libraries in common use is written in C, and every system provides a C compiler. To stop the language diverging across each of these systems where each would be sure to make numerous incompatible changes, a strict standard has been written for the language.
@@ -488,21 +566,29 @@ Officially this standard is known as ISO/IEC 9899:1999(E), but is more commonly 
 
 It is also important to note what the C standards does not define. Most importantly the standard needs to be appropriate for every architecture, both present and future. Consequently it takes care not to define areas that are architecture dependent. The "glue" between the C standard and the underlying architecture is the Application Binary Interface (or ABI) which we discuss below. In several places the standard will mention that a particular operation or construct has an unspecified or implementation dependent result. Obviously the programmer can not depend on these outcomes if they are to write portable code.
 
+-->
+
 ### GNU C
 
 GNU C編譯器(通常稱為gcc)幾乎完全實現了C99標準。然而，它也實現了對標準的一系列擴展，程序員通常會使用這些擴展來獲得額外的功能，而代價是犧牲了對另一個編譯器的可移植性。這些擴展通常與非常低級的代碼相關，在系統編程領域更為常見;在這個領域中最常用的擴展是內聯彙編代碼。程序員應該閲讀gcc文檔，並瞭解何時使用與標準不同的特性。
 
 可以指示gcc嚴格遵守標準(例如-std=c99標誌)，並在執行某些不屬於標準的任務時發出警告或創建錯誤。如果您需要確保您的代碼可以輕鬆地移動到另一個編譯器，那麼這顯然是合適的。
 
+<!--
 The GNU C Compiler, more commonly referred to as gcc, almost completely implements the C99 standard. However it also implements a range of extensions to the standard which programmers will often use to gain extra functionality, at the expense of portability to another compiler. These extensions are usually related to very low level code and are much more common in the system programming field; the most common extension being used in this area being inline assembly code. Programmers should read the gcc documentation and understand when they may be using features that diverge from the standard.
 
 gcc can be directed to adhere strictly to the standard (the -std=c99 flag for example) and warn or create an error when certain things are done that are not in the standard. This is obviously appropriate if you need to ensure that you can move your code easily to another compiler.
+
+-->
 
 ### 類型 Types
 
 作為程序員，我們熟悉使用變數來表示存儲值的內存區域。在類型化語言(如C)中，每個變數都必須用類型聲明。類型告訴編譯器我們希望在變數中存儲什麼;然後，編譯器可以為這種用法分配足夠的空間，並檢查程序員是否違反類型規則。在下面的示例中，我們將看到為某些常見類型的變數分配的空間示例。
 
+<!--
 As programmers, we are familiar with using variables to represent an area of memory to hold a value. In a typed language, such as C, every variable must be declared with a type. The type tells the compiler about what we expect to store in a variable; the compiler can then both allocate sufficient space for this usage and check that the programmer does not violate the rules of the type. In the example below, we see an example of the space allocated for some common types of variables.
+
+-->
 
 > 圖2.2。類型 (Types)
 
@@ -513,13 +599,14 @@ C99標準故意只提到為c定義的每個類型的最小可能大小，這是�
 
 為了完全安全，程序員永遠不需要假設任何變數的大小，然而一個正常運行的系統顯然需要就系統中將要使用的大小類型達成一致。每個體系結構和操作系統都符合應用程序二進制接口或ABI。系統的ABI填補了C標準與底層硬件和操作系統需求之間的細節。ABI是為特定處理器和操作系統的組合而編寫的。
 
+<!--
 The C99 standard purposely only mentions the smallest possible size of each of the types defined for C. This is because across different processor architectures and operating systems the best size for types can be wildly different.
 
 To be completely safe programmers need to never assume the size of any of their variables, however a functioning system obviously needs agreements on what sizes types are going to be used in the system. Each architecture and operating system conforms to an Application Binary Interface or ABI. The ABI for a system fills in the details between the C standard and the requirements of the underlying hardware and operating system. An ABI is written for a specific processor and operating system combination.
 
-> 表2.13。標準整數類型和大小
-> 
-> Table 2.13. Standard Integer Types and Sizes
+-->
+
+> 表2.13。標準整數類型和大小 (Standard Integer Types and Sizes)
 
 | C99最小尺寸(比特)|普通尺寸(32位架構)
 型態 Type | C99最小尺寸(比特) C99 minimum size (bits) | 普通尺寸(32位架構) Common size (32 bit architecture)
@@ -536,9 +623,12 @@ Pointers | 依賴於實現的 Implementation dependent | 32
 
 指針實際上只是一個地址(也就是說，它們的值是一個地址，因此“點”在內存中的其他地方)，因此指針需要足夠大的空間來處理系統中的任何內存。
 
+<!--
 Above we can see the only divergence from the standard is that int is commonly a 32 bit quantity, which is twice the strict minimum 16 bit size that the C99 requires.
 
 Pointers are really just an address (i.e. their value is an address and thus "points" somewhere else in memory) therefore a pointer needs to be sufficient in size to be able to address any memory in the system.
+
+-->
 
 ### 64 bit
 
@@ -547,13 +637,14 @@ Pointers are really just an address (i.e. their value is an address and thus "po
 
 這首先意味著所有指針都必須是64位寬的，這樣它們就可以表示系統中任何可能的地址。然而，系統實現者必須決定其他類型的大小。兩種常見的模型被廣泛使用，如下所示。
 
+<!--
 One area that causes confusion is the introduction of 64 bit computing. This means that the processor can handle addresses 64 bits in length (specifically the registers are 64 bits wide; a topic we discuss in Chapter 3, Computer Architecture).
 
 This firstly means that all pointers are required to be a 64 bits wide so they can represent any possible address in the system. However, system implementers must then make decisions about the size of the other types. Two common models are widely used, as shown below.
 
-> 表2.14。標準標量類型和大小
-> 
-> Table 2.14. Standard Scalar Types and Sizes
+-->
+
+> 表2.14。標準標量類型和大小 (Standard Scalar Types and Sizes)
 
 型態 Type | C99最小尺寸(比特) C99 minimum size (bits) | 普通尺寸 Common size (LP64) | 普通尺寸 Common size (Windows)
 -----|---|---|---
@@ -581,6 +672,7 @@ Pointers | Implementation dependent | 64 | 64
 
 通過讓程序員在知道需要時請求更大的變數，可以在考慮可移植性和浪費二進制文件空間方面取得平衡。
 
+<!--
 You can see that in the LP64 (long-pointer 64) model long values are defined to be 64 bits wide. This is different to the 32 bit model we showed previously. The LP64 model is widely used on UNIX systems.
 
 In the other model, long remains a 32 bit value. This maintains maximum compatibility with 32 code. This model is in use with 64 bit Windows.
@@ -593,6 +685,8 @@ If we consider the proposed alternative where short was redefined to be a 32 bit
 
 By making a programmer request larger variables when they know they will be needed strikes a balance with respect to portability concerns and wasting space in binaries.
 
+-->
+
 ### 類型限定符 Type qualifiers
 
 C標準還討論了一些變數類型的限定符。例如，const意味著變數永遠不會從其原始值修改，volatile向編譯器表明這個值可能會在程序執行流之外更改，因此編譯器必須小心，不要以任何方式重新排序對它的訪問。
@@ -603,11 +697,14 @@ C標準還討論了一些變數類型的限定符。例如，const意味著變�
 
 限定符都是為了向編譯器傳遞關於變數如何使用的額外信息。這意味著兩件事;編譯器可以檢查你是否違反了你自己的規則(例如，寫一個常量值)，並且它可以根據額外的知識進行優化(在後面的章節中討論)。
 
+<!--
 The C standard also talks about some qualifiers for variable types. For example const means that a variable will never be modified from its original value and volatile suggests to the compiler that this value might change outside program execution flow so the compiler must be careful not to re-order access to it in any way.
 
 signed and unsigned are probably the two most important qualifiers; and they say if a variable can take on a negative value or not. We examine this in more detail below.
 
 Qualifiers are all intended to pass extra information about how the variable will be used to the compiler. This means two things; the compiler can check if you are violating your own rules (e.g. writing to a const value) and it can make optimisations based upon the extra knowledge (examined in later chapters).
+
+-->
 
 ### 標準類型 Standard Types
 
@@ -619,22 +716,25 @@ C99意識到，所有這些規則、大小和可移植性問題都會很快變�
 
 通過將這些類型映射到目標系統上適當大小的類型，由實現C99標準的系統為您提供這些類型;在Linux上，這些頭文件由系統庫提供。
 
+<!--
 C99 realises that all these rules, sizes and portability concerns can become very confusing very quickly. To help, it provides a series of special types which can specify the exact properties of a variable. These are defined in `<stdint.h>` and have the form qtypes_t where q is a qualifier, type is the base type, s is the width in bits and _t is an extension so you know you are using the C99 defined types.
 
 So for example uint8_t is an unsigned integer exactly 8 bits wide. Many other types are defined; the complete list is detailed in C99 17.8 or (more cryptically) in the header file. [3]
 
 It is up to the system implementing the C99 standard to provide these types for you by mapping them to appropriate sized types on the target system; on Linux these headers are provided by the system libraries.
 
+-->
+
 ### 類型的作用 Types in action
 
 下面的示例2.2“類型不匹配時的警告示例”中，我們將看到一個示例，它說明了類型如何對變數的有效操作施加限制，以及當變數以不正確的方式使用時，編譯器如何使用此信息來警告。在這段代碼中，我們首先給char變數賦一個整數值。因為char變數更小，所以我們釋放了整數的正確值。再往下，我們嘗試將一個指向char類型的指針分配給指定為整數的內存。這個操作可以完成;但這並不安全。第一個示例在32位的奔騰計算機上運行，並返回正確的值。然而，正如第二個示例所示，在64位的安騰計算機上，指針是64位(8位元組)長，而整數隻有4位元組長。顯然，8個位元組不能容納4個位元組!我們可以嘗試通過在賦值前轉換值來“愚弄”編譯器;注意，在本例中，我們通過執行這種強制轉換而忽略編譯器警告，這是對我們自己的一種打擊，因為較小的變數不能保存指針的所有信息，我們最終會得到一個無效的地址。
 
-
+<!--
 Below in Example 2.2, “Example of warnings when types are not matched” we see an example of how types place restrictions on what operations are valid for a variable, and how the compiler can use this information to warn when variables are used in an incorrect fashion. In this code, we firstly assign an integer value into a char variable. Since the char variable is smaller, we loose the correct value of the integer. Further down, we attempt to assign a pointer to a char to memory we designated as an integer. This operation can be done; but it is not safe. The first example is run on a 32-bit Pentium machine, and the correct value is returned. However, as shown in the second example, on a 64-bit Itanium machine a pointer is 64 bits (8 bytes) long, but an integer is only 4 bytes long. Clearly, 8 bytes can not fit into 4! We can attempt to "fool" the compiler by casting the value before assigning it; note that in this case we have shot ourselves in the foot by doing this cast and ignoring the compiler warning since the smaller variable can not hold all the information from the pointer and we end up with an invalid address.
 
-> 例2.2。類型不匹配時的警告示例
-> 
-> Example 2.2. Example of warnings when types are not matched
+-->
+
+> 例2.2。類型不匹配時的警告示例 (Example of warnings when types are not matched)
 
 ```c
 /*
@@ -698,7 +798,7 @@ p is 0x9e0
 
 ```
 
-## 數字表示法 Number Representation
+### 數字表示法 Number Representation
 
 ### 負值 Negative Values
 
@@ -706,9 +806,12 @@ p is 0x9e0
 
 在現代硬件上只有一種常用方案，但C99為負值表示定義了三種可接受的方法。
 
+<!--
 With our modern base 10 numeral system we indicate a negative number by placing a minus (-) sign in front of it. When using binary we need to use a different system to indicate negative numbers.
 
 There is only one scheme in common use on modern hardware, but C99 defines three acceptable methods for negative value representation.
+
+-->
 
 ### 符號位 Sign Bit
 
@@ -720,11 +823,14 @@ There is only one scheme in common use on modern hardware, but C99 defines three
 
 但是，注意0現在有兩個等價的值;一個有符號位集，一個沒有符號位集。有時這些值分別稱為+0和-0。
 
+<!--
 The most straight forward method is to simply say that one bit of the number indicates either a negative or positive value depending on it being set or not.
 
 This is analogous to mathematical approach of having a + and -. This is fairly logical, and some of the original computers did represent negative numbers in this way. But using binary numbers opens up some other possibilities which make the life of hardware designers easier.
 
 However, notice that the value 0 now has two equivalent values; one with the sign bit set and one without. Sometimes these values are referred to as +0 and -0 respectively.
+
+-->
 
 ### 1 補數 One's Complement
 
@@ -733,9 +839,12 @@ However, notice that the value 0 now has two equivalent values; one with the sig
 
 使用這種方案的最大優點是，在正數和負數之間添加一個負數並不需要特殊的邏輯，只需要將剩餘的任何進位加回最終值即可。考慮
 
+<!--
 One's complement simply applies the not operation to the positive number to represent the negative number. So, for example the value -90 (-0x5A) is represented by ~01011010 = 10100101[4]
 
 With this scheme the biggest advantage is that to add a negative number to a positive number no special logic is required, except that any additional carry left over must be added back to the final value. Consider
+
+-->
 
 > 表2.15。一補數的加法
 > 
@@ -754,9 +863,12 @@ With this scheme the biggest advantage is that to add a negative number to a pos
 
 我們仍然有兩個0被表示的問題。再一次，現代計算機沒有使用一個人的補充，主要是因為有一個更好的方案。
 
+<!--
 If you add the bits one by one, you find you end up with a carry bit at the end (highlighted above). By adding this back to the original we end up with the correct value, 10
 
 Again we still have the problem with two zeros being represented. Again no modern computer uses one's complement, mostly because there is a better scheme.
+
+-->
 
 ### 2 捕數 (Two's Complement)
 
@@ -775,6 +887,7 @@ Again we still have the problem with two zeros being represented. Again no moder
 
 所有現代計算機都使用二進制補碼表示。
 
+<!--
 Two's complement is just like one's complement, except the negative representation has one added to it and we discard any left over carry bit. So to continue with the example from before, -90 would be ~01011010+1=10100101+1 = 10100110.
 
 This means there is a slightly odd symmetry in the numbers that can be represented; for example with an 8 bit integer we have 2^8 = 256 possible values; with our sign bit representation we could represent -127 thru 127 but with two's complement we can represent -127 thru 128. This is because we have removed the problem of having two zeros; consider that "negative zero" is (~00000000 +1)=(11111111+1)=00000000 (note discarded carry bit).
@@ -786,6 +899,8 @@ Similarly you could implement multiplication with repeated addition and division
 
 All modern computers use two's complement representation.
 
+-->
+
 ### 符號擴展 Sign-extension
 
 由於2的補碼格式，當增加有符號值的大小時，重要的是附加的位是符號擴展的;也就是說，從現有值的頂部複製。
@@ -796,11 +911,14 @@ All modern computers use two's complement representation.
 
 由於有了two的補碼，將現有值的頂部位替換為這個值就足夠了。這個過程被稱為符號擴展，通常由編譯器在語言標準定義的情況下處理，處理器通常提供特殊的指令來獲取一個值並將其擴展到某個更大的值。
 
+<!--
 Because of two's complement format, when increasing the size of signed value, it is important that the additional bits be sign-extended; that is, copied from the top-bit of the existing value.
 
 For example, the value of an 32-bit int -10 would be represented in two's complement binary as 11111111111111111111111111110110. If one were to cast this to a 64-bit long long int, we would need to ensure that the additional 32-bits were set to 1 to maintain the same sign as the original.
 
 Thanks to two's complement, it is sufficient to take the top bit of the exiting value and replace all the added bits with this value. This processes is referred to as sign-extension and is usually handled by the compiler in situations as defined by the language standard, with the processor generally providing special instructions to take a value and sign-extended it to some larger value.
+
+-->
 
 ### 浮點數 Floating Point
 
@@ -821,6 +939,7 @@ Thanks to two's complement, it is sufficient to take the top bit of the exiting 
 
 對於浮點值有不同的寬度——我們在下面只檢查32位值。更多的位允許更大的精度。
 
+<!--
 So far we have only discussed integer or whole numbers; the class of numbers that can represent decimal values is called floating point.
 
 To create a decimal number, we require some way to represent the concept of the decimal place in binary. The most common scheme for this is known as the IEEE-754 floating point standard because the standard is published by the Institute of Electric and Electronics Engineers. The scheme is conceptually quite simple and is somewhat analogous to "scientific notation".
@@ -832,6 +951,8 @@ In the IEEE floating point model, we break up the available bits to represent th
 The sign bit equates to either 1 or -1. Since we are working in binary, we always have the implied radix of 2.
 
 There are differing widths for a floating point value -- we examine below at only a 32 bit value. More bits allows greater precision.
+
+-->
 
 > 表2.17。IEEE浮點
 > 
@@ -846,9 +967,12 @@ S | EEEEEEEE | MMMMMMMMMMMMMMMMMMMMMMM
 
 每一點意義，並增加一點精度的價值，我們可以表示。考慮一下198765值的科學表示法表示。我們可以寫成1。98765x106，對應於下面的表示
 
+<!--
 The other important factor is bias of the exponent. The exponent needs to be able to represent both positive and negative values, thus an implied value of 127 is subtracted from the exponent. For example, an exponent of 0 has an exponent field of 127, 128 would represent 1 and 126 would represent -1.
 
 Each bit of the significand adds a little more precision to the values we can represent. Consider the scientific notation representation of the value 198765. We could write this as 1.98765x106, which corresponds to a representation below
+
+-->
 
 > 表2.18。科學記數法 1.98765x10^6
 > 
@@ -860,11 +984,12 @@ Each bit of the significand adds a little more precision to the values we can re
 
 每一個額外的數字允許我們可以表示更大範圍的十進制值。在以10為基數的情況下，小數點後每一位數字的精度都要提高10倍。例如，我們可以用一位小數表示0.0到0.9(10個值)，用兩位數字表示0.00到0.99(100個值)，以此類推。在二進制中，不是每一個額外的數字給我們10倍的精度，我們只得到2倍的精度，如下表所示。這意味著二進製表示並不總是直接映射到十進製表示。
 
+<!--
 Each additional digit allows a greater range of decimal values we can represent. In base 10, each digit after the decimal place increases the precision of our number by 10 times. For example, we can represent 0.0 through 0.9 (10 values) with one digit of decimal place, 0.00 through 0.99 (100 values) with two digits, and so on. In binary, rather than each additional digit giving us 10 times the precision, we only get two times the precision, as illustrated in the table below. This means that our binary representation does not always map in a straight-forward manner to a decimal representation.
 
-> 表2.19。Significands以二進制
-> 
-> Table 2.19. Significands in binary
+-->
+
+> 表2.19。Significands以二進制 (Significands in binary)
 
 20 | 	. | 2<sup>-1</sup> | 2<sup>-2</sup> | 2<sup>-3</sup> | 2<sup>-4</sup> | 2<sup>-5</sup>
 --|-------|-------|-------|-------|-------|----------
@@ -877,17 +1002,18 @@ Each additional digit allows a greater range of decimal values we can represent.
 因此，增加比特數可以使我們的精度越來越高。然而，由於可能的數字的範圍是無限的，我們永遠不會有足夠的位來表示任何可能的值。
 
 
-例如，如果我們只有兩位精度並且需要表示值0。3我們只能說它最接近0。25;顯然，這對於大多數應用程序來說都是不夠的。有22位的意義，我們有一個更好的分辨率，但它仍然是不夠的大多數應用。雙值將有效位的數量增加到52(它也增加了指數值的範圍)。有些硬件有一個84位浮點數，有整整64位的意義。64位允許極高的精度，並且應該適用於除最苛刻的應用程序之外的所有應用程序(XXX是否足以表示長度小於一個原子的大小?)
+例如，如果我們只有兩位精度並且需要表示值0。3我們只能說它最接近0。25;顯然，這對於大多數應用程序來說都是不夠的。有22位的意義，我們有一個更好的分辨率，但它仍然是不夠的大多數應用。雙值將有效位的數量增加到52(它也增加了指數值的範圍)。有些硬件有一個84位浮點數，有整整64位的意義。64位允許極高的精度，並且應該適用於除最苛刻的應用程序之外的所有應用程序 (XXX是否足以表示長度小於一個原子的大小?)
 
+<!--
 With only one bit of precision, our fractional precision is not very big; we can only say that the fraction is either 0 or 0.5. If we add another bit of precision, we can now say that the decimal value is one of either 0,0.25,0.5,0.75. With another bit of precision we can now represent the values 0,0.125,0.25,0.375,0.5,0.625,0.75,0.875.
 
 Increasing the number of bits therefore allows us greater and greater precision. However, since the range of possible numbers is infinite we will never have enough bits to represent any possible value.
 
 For example, if we only have two bits of precision and need to represent the value 0.3 we can only say that it is closest to 0.25; obviously this is insufficient for most any application. With 22 bits of significand we have a much finer resolution, but it is still not enough for most applications. A double value increases the number of significand bits to 52 (it also increases the range of exponent values too). Some hardware has an 84-bit float, with a full 64 bits of significand. 64 bits allows a tremendous precision and should be suitable for all but the most demanding of applications (XXX is this sufficient to represent a length to less than the size of an atom?)
 
-> 例 2.3。單精度與雙精度浮點數
-> 
-> Example 2.3. Floats versus Doubles
+-->
+
+> 例 2.3。單精度與雙精度浮點數 (Floats versus Doubles)
 
 ```c
 $ cat float.c
@@ -927,17 +1053,21 @@ Type "help", "copyright", "credits" or "license" for more information.
 
 上面舉例說明了一個實際的例子。注意，對於printf給出的默認6位小數精度，兩個答案都是相同的，因為它們都是四捨五入的。然而，當要求以更大的精度給出結果時，在這種情況下是20位小數，我們可以看到結果開始出現分歧。使用double的代碼有更精確的結果，但仍然不是完全正確的。我們還可以看到，沒有明確處理浮點值的程序員仍然存在變數精度問題!
 
+<!--
 A practical example is illustrated above. Notice that for the default 6 decimal places of precision given by printf both answers are the same, since they are rounded up correctly. However, when asked to give the results to a larger precision, in this case 20 decimal places, we can see the results start to diverge. The code using doubles has a more accurate result, but it is still not exactly correct. We can also see that programmers not explicitly dealing with float values still have problems with precision of variables!
+
+-->
 
 ### 正規化 Normalised Values
 
 在科學符號中，我們可以用許多不同的方式表示一個值。例如，10023x10<sup>0</sup> = 1002.3x10<sup>1</sup> = 100.23x10<sup>2</sup>。因此，我們將規範化的版本定義為1/基數<= significant < 1。在二進制中，這確保了最左邊的意義總是1。知道了這一點，我們可以獲得額外的精度，通過讓標準說，最左邊的位是1是隱含的。
 
+<!--
 In scientific notation, we can represent a value in many different ways. For example, 10023x10<sup>0</sup> = 1002.3x10<sup>1</sup> = 100.23x10<sup>2</sup>. We thus define the normalised version as the one where 1/radix <= significand < 1. In binary this ensures that the leftmost bit of the significand is always one. Knowing this, we can gain an extra bit of precision by having the standard say that the leftmost bit being one is implied.
 
-> 表2.20。正規化0.375的例子
-> 
-> Table 2.20. Example of normalising 0.375
+-->
+
+> 表2.20。正規化0.375的例子 (Example of normalising 0.375)
 
 2<sup>0</sup> | . | 2<sup>-1</sup> | 2<sup>-2</sup> |2<sup>-3</sup> |2<sup>-4</sup> |2<sup>-5</sup> |Exponent | 	Calculation
 ---|------|-------|-------|-------|-------|-------|---------|------------------------
@@ -947,7 +1077,10 @@ In scientific notation, we can represent a value in many different ways. For exa
 
 正如您在上面看到的，我們可以通過向上移動位使值標準化，只要我們通過增加指數來補償。
 
+<!--
 As you can see above, we can make the value normalised by moving the bits upwards as long as we compensate by increasing the exponent.
+
+-->
 
 ### 正常化技巧 Normalisation Tricks
 
@@ -962,6 +1095,7 @@ As you can see above, we can make the value normalised by moving the bits upward
 
 下面的示常式序演示了在Itanium處理器上查找第一個設置位的兩種方法。與大多數服務器處理器一樣，Itanium支持80位擴展浮點類型，具有64位的含義。這意味著一個未簽名的長符合長的雙重含義。當該值被加載時，它被規範化，因此通過讀取指數值(減去16位偏差)，我們可以看到它移動了多遠。
 
+<!--
 A common problem programmers face is finding the first set bit in a bitfield. Consider the bitfield 0100; from the right the first set bit would be bit 2 (starting from zero, as is conventional).
 
 The standard way to find this value is to shift right, check if the uppermost bit is a 1 and either terminate or repeat. This is a slow process; if the bitfield is 64 bits long and only the very last bit is set, you must go through all the preceding 63 bits!
@@ -970,9 +1104,9 @@ However, if this bitfield value were the signficand of a floating point number a
 
 The example program below illustrates two methods of finding the first set bit on an Itanium processor. The Itanium, like most server processors, has support for an 80-bit extended floating point type, with a 64-bit significand. This means a unsigned long neatly fits into the significand of a long double. When the value is loaded it is normalised, and and thus by reading the exponent value (minus the 16 bit bias) we can see how far it was shifted.
 
-> 例 2.4。程序找到第一個設置位
-> 
-> Example 2.4. Program to find first set bit
+-->
+
+> 例 2.4。程序找到第一個設置位 (Program to find first set bit)
 
 ```c
 #include <stdio.h>
@@ -1006,11 +1140,12 @@ int main(void)
 
 在下面的示例代碼中，我們提取浮點數的組件並輸出它所表示的值。這只適用於IEEE格式的32位浮點值;然而，對於大多數具有浮點類型的體系結構來說，這是很常見的。
 
+<!--
 In the example code below we extract the components of a floating point number and print out the value it represents. This will only work for a 32 bit floating point value in the IEEE format; however this is common for most architectures with the float type.
 
-> 例2.5。檢查浮點
-> 
-> Example 2.5. Examining Floats
+-->
+
+> 例2.5。檢查浮點 (Examining Floats)
 
 ```c
 #include <stdio.h>
@@ -1042,11 +1177,12 @@ int main(void)
 
 我們之前檢查過的值8.45的示例輸出如下所示。
 
+<!--
 Sample output of the value 8.45, which we previously examined, is shown below.
 
-> 例 2.6。分析8.45
-> 
-> Example 2.6. Analysis of 8.45
+-->
+
+> 例 2.6。 分析8.45 (Analysis of 8.45)
 
 ```
 $ ./float 8.45
@@ -1058,9 +1194,12 @@ $ ./float 8.45
 
 從這個例子中，我們瞭解了不精確是如何潛入到浮點數中的。
 
+<!--
 From this example, we get some idea of how the inaccuracies creep into our floating point numbers.
 
-## Note
+-->
+
+## 註釋 (Note)
 
 [1]經常會看到參數的名稱被省略，並且只指定參數的類型。這允許實現者指定自己的參數名，以避免編譯器發出警告。
 
@@ -1073,6 +1212,7 @@ From this example, we get some idea of how the inaccuracies creep into our float
 
 [4] ~運算符是C語言運算符，用於不應用於該值。它有時也被稱為補碼運算符，原因顯而易見!
 
+<!--
 [1] Often you will see that the names of the parameters are omitted, and only the type of the parameter is specified. This allows the implementer to specify their own parameter names avoiding warnings from the compiler.
 
 [2] A double-underscore function __foo may conversationally be referred to as "dunder foo".
@@ -1080,3 +1220,5 @@ From this example, we get some idea of how the inaccuracies creep into our float
 [3] Note that C99 also has portability helpers for printf. The PRI macros in `<inttypes.h>` can be used as specifiers for types of specified sizes. Again see the standard or pull apart the headers for full information.
 
 [4] The ~ operator is the C language operator to apply NOT to the value. It is also occasionally called the one's complement operator, for obvious reasons now!
+
+-->
