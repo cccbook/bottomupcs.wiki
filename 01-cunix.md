@@ -1,24 +1,24 @@
-# 第1章。通用Unix和高級C語言
+# 第 1 章 ： 通用Unix和高級C語言
 
 Chapter 1. General Unix and Advanced C
 
-## 所有東西都是文件! (Everything is a file!)
+## 所有東西都是文件 !  (Everything is a file ! )
 
-類unix系統(如Linux或BSD)經常引用的一個原則是，一切都是文件。
+類unix系統 (如Linux或BSD) 經常引用的一個原則是，一切都是文件。
 
 An often-quoted tenet of UNIX-like systems such as Linux or BSD is everything is a file.
 
 想像一個文件在一個熟悉的環境中，比如一個文字處理器。對於這個虛構的字處理文件，我們可以使用兩種基本操作:
 
-1。讀取它(從文字處理器中保存的現有數據)。
-2。寫入(來自用戶的新數據)。
+1. 讀取它(從文字處理器中保存的現有數據)。
+2. 寫入(來自用戶的新數據)。
 
 考慮一些附加到計算機上的常見事物，以及它們如何與我們的基本文件操作相關聯:
 
-1。屏幕
-2。鍵盤
-3.一台打印機
-4所示。一個光盤
+1. 屏幕
+2. 鍵盤
+3. 一台打印機
+4. 一個光盤
 
 Imagine a file in the context of something familiar like a word processor. There are two fundamental operations we could use on this imaginary word processing file:
 
@@ -61,7 +61,7 @@ Learning to navigate across abstractions gives one greater insight into how to u
 
 例如，許多大型web應用程序提供了通過HTTP訪問的API。通過這種方法訪問數據肯定會觸發許多複雜的遠程過程調用、數據庫查詢和數據傳輸，所有這些對只接收契約數據的最終用戶來說都是不透明的。
 
-熟悉面向對象語言(如Java、Python或c++)的人應該熟悉類提供的抽象。方法為類提供接口，但抽象實現。
+熟悉面向對象語言 (如Java、Python或c++) 的人應該熟悉類提供的抽象。方法為類提供接口，但抽象實現。
 
 
 In general, abstraction is implemented by what is generically termed an Application Programming Interface (API). API is a somewhat nebulous term that means different things in the context of various programming endeavours. Fundamentally, a programmer designs a set of functions and documents their interface and functionality with the principle that the actual implementation providing the API is opaque.
@@ -72,7 +72,7 @@ Those familiar with object-oriented languages such as Java, Python or C++ would 
 
 ## 用C實現抽象 (Implementing abstraction with C)
 
-在Linux內核和其他大型C代碼庫中，缺少面向對象的內置概念的一種常用方法是函數指針。學習閲讀這個習慣用法是瀏覽大多數大型C代碼庫的關鍵。通過理解如何閲讀代碼中提供的抽象，可以理解內部API設計。
+在 Linux 內核和其他大型 C 代碼庫中，缺少面向對象的內置概念的一種常用方法是函數指針。學習閲讀這個習慣用法是瀏覽大多數大型 C 代碼庫的關鍵。通過理解如何閲讀代碼中提供的抽象，可以理解內部 API 設計。
 
 A common method used in the Linux kernel and other large C code bases, which lack a built-in concept of object-orientation, is function pointers. Learning to read this idiom is key to navigating most large C code bases. By understanding how to read the abstractions provided within the code an understanding of internal API designs can be built.
 
@@ -125,18 +125,18 @@ int main(int argc, char *argv[])
 
 ```
 
-上面的代碼是在Linux內核和其他C程序中反覆使用的最簡單的構造示例。讓我們來看看一些具體的元素。
+上面的代碼是在 Linux 內核和其他 C 程序中反覆使用的最簡單的構造示例。讓我們來看看一些具體的元素。
 
 
-我們從定義API (struct greet_api)的結構開始。名稱用指針標記括在括弧中的函數描述了一個函數指針[1]。函數指針描述它必須指向的函數的原型;將其指向沒有正確返回類型或參數的函數至少會生成編譯器警告;如果留在代碼中，可能會導致錯誤的操作或崩潰。
+我們從定義API (struct greet_api)的結構開始。名稱用指針標記括在括弧中的函數描述了一個函數指針 [1]。函數指針描述它必須指向的函數的原型;將其指向沒有正確返回類型或參數的函數至少會生成編譯器警告;如果留在代碼中，可能會導致錯誤的操作或崩潰。
 
 
-然後是API的實現。通常，對於更複雜的功能，您會看到一個習語，其中API實現函數將僅作為其他函數的包裝器，這些函數通常由一個或兩個下劃線構成(即say_hello_fn()將調用另一個函數_say_hello_function())。這有幾個用途;一般來說，它涉及到將更簡單和更小的部分(例如，編組或檢查參數)與更複雜的實現分離，這通常會簡化內部工作中發生重大變化的路徑，同時確保API保持不變。然而，我們的實現非常簡單，甚至不需要它自己的支持功能。在各種項目中，單下劃線、雙下劃線甚至三下劃線的函數首碼意味著不同的含義，但通常它是一個直觀的警告，即函數不應該直接從“超越”API調用。
+然後是 API 的實現。通常，對於更複雜的功能，您會看到一個習語，其中API實現函數將僅作為其他函數的包裝器，這些函數通常由一個或兩個下劃線構成(即say_hello_fn()將調用另一個函數_say_hello_function())。這有幾個用途;一般來說，它涉及到將更簡單和更小的部分(例如，編組或檢查參數)與更複雜的實現分離，這通常會簡化內部工作中發生重大變化的路徑，同時確保API保持不變。然而，我們的實現非常簡單，甚至不需要它自己的支持功能。在各種項目中，單下劃線、雙下劃線甚至三下劃線的函數首碼意味著不同的含義，但通常它是一個直觀的警告，即函數不應該直接從“超越”API調用。
 
 其次，我們在struct greet_api greet_api中填寫函數指針。函數的名稱是指針;因此，不需要獲取函數的地址(即&say_hello_fn)。
 
 
-最後，我們可以通過main結構調用API函數。
+最後，我們可以通過 main 結構調用 API 函數。
 
 
 在瀏覽原代碼時，您會經常看到這個習慣用法。下面的小例子來自include/linux/virtio.h 在Linux內核源碼中說明:
@@ -198,8 +198,7 @@ Starting with descriptors like this is usually the easiest way to begin understa
 
 庫有兩個角色來說明抽象。
 
-允許程序員重用通常訪問的代碼。
-
+* 允許程序員重用通常訪問的代碼。
 * 充當一個黑盒子，為程序員實現功能。
 
 例如,圖書館在JPEG文件中實現訪問原始數據的優勢,許多程序要訪問圖象文件都可以使用相同的庫和程序員構建這些程序不需要擔心JPEG文件格式的具體細節,但可以集中他們的努力在他們的程序想要做什麼形象。
