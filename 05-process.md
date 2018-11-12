@@ -446,7 +446,7 @@ While fork copies all of the attributes we mentioned above, imagine if everythin
 因此，shell在啟動新程序時所遵循的進程是:首先派生、創建新進程，然後執行(即加載到內存中並執行)它應該運行的程序二進制文件。
 
 
-Linux如何處理fork和exec
+### Linux如何處理fork和exec
 
 
 #### 克隆
