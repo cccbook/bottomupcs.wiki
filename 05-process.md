@@ -677,7 +677,7 @@ Previous incarnations of the Linux scheduler used the concept of goodness to det
 > [16]“zombie”的“z”周圍的方括弧是一個從ps輸出中刪除grep進程本身的小技巧。grep將方括弧之間的所有內容都解釋為一個字元類，但是由於進程名將是“grep [z]ombie”(帶有方括弧)，因此將不匹配!
 
 
-##上下文切換
+## 上下文切換
 
 
 上下文切換是指內核從一個進程切換到另一個進程的過程。XXX嗎?
@@ -711,7 +711,7 @@ Previous incarnations of the Linux scheduler used the concept of goodness to det
 這是所有現代操作系統使用的調度類型。
 
 
-###實時
+### 實時
 
 有些進程需要確切地知道它們的時間片會有多長，以及在它們得到另一個時間片運行之前會有多長。假設你有一個運行心肺機的系統;您不希望下一個脈衝因為其他東西決定在系統中運行而被延遲!
 

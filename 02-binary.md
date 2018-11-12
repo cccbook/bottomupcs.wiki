@@ -1002,7 +1002,9 @@ Each additional digit allows a greater range of decimal values we can represent.
 因此，增加比特數可以使我們的精度越來越高。然而，由於可能的數字的範圍是無限的，我們永遠不會有足夠的位來表示任何可能的值。
 
 
-例如，如果我們只有兩位精度並且需要表示值0。3我們只能說它最接近0。25;顯然，這對於大多數應用程序來說都是不夠的。有22位的意義，我們有一個更好的分辨率，但它仍然是不夠的大多數應用。雙值將有效位的數量增加到52(它也增加了指數值的範圍)。有些硬件有一個84位浮點數，有整整64位的意義。64位允許極高的精度，並且應該適用於除最苛刻的應用程序之外的所有應用程序 (XXX是否足以表示長度小於一個原子的大小?)
+例如，如果我們只有兩位精度並且需要表示值0。3我們只能說它最接近0。25;顯然，這對於大多數應用程序來說都是不夠的。有22位的意義，我們有一個更好的分辨率，但它仍然是不夠的大多數應用。雙值將有效位的數量增加到52(它也增加了指數值的範圍)。有些硬件有一個84位浮點數，有整整64位的意義。64位允許極高的精度，並且應該適用於除最苛刻的應用程序之外的所有應用程序 
+
+<!-- (XXX是否足以表示長度小於一個原子的大小?) -->
 
 <!--
 With only one bit of precision, our fractional precision is not very big; we can only say that the fraction is either 0 or 0.5. If we add another bit of precision, we can now say that the decimal value is one of either 0,0.25,0.5,0.75. With another bit of precision we can now represent the values 0,0.125,0.25,0.375,0.5,0.625,0.75,0.875.
