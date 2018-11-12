@@ -1,63 +1,84 @@
-# Chapter 8. Behind the process
+#第八章。后面的过程
 
-## Review of executable files
-We know that a program running in memory has two major components in code (also commonly known as a text for historical reasons) and data. We also know, however, an executable does not live its life in memory, but spends most of its life as a file on a disk waiting to be loaded an run. Since a file is, in essence, simply a contiguous array of bits, all systems come up with methods of organising code and data within files for on-demand execution. This file-format is generally referred to as a binary or an executable. The bits and bytes of the file are generally in a format ready to be placed in memory and interpreted directly by processor hardware.
 
-## Representing executable files
+##审查可执行文件
 
-### Three Standard Sections
-At a minimum, any executable file format will need to specify where the code and data are in the binary file. These are the two primary sections within an executable file.
+我们知道在内存中运行的程序在代码(由于历史原因也称为文本)和数据中有两个主要组件。然而，我们也知道，一个可执行文件的生命周期并不在内存中，而是在等待加载运行的磁盘上以文件的形式度过。由于文件本质上只是一个连续的位数组，所以所有系统都提出了在文件中组织代码和数据以按需执行的方法。这种文件格式通常称为二进制文件或可执行文件。文件的位和字节通常以一种可直接由处理器硬件解释的格式存储在内存中。
 
-One additional component we have not mentioned until now is storage space of uninitialised global variables. If we declare a variable and give it an initial value, this value needs to be stored in the executable file so that at program start it can be initalised to the correct value. However many variables are uninitialised (or zero) when the program is first executed. Making space for these in the executable and then simply storing zero or NULL values is a waste of space, needlessly bloating the executable file-size on disk. Thus most binary formats define the concept of a additional BSS section as a place-holder size for zeroed, uninitialised data. On program load the extra memory described by the BSS can be allocated (and set to zero!). BSS probably stands for Block Started by Symbol, an assembly command for a old IBM computer; the exact derivation is probably lost to history.
 
-### Binary Format
-The executable is created by the toolchain from the source code. This file needs to be in a format explicitly defined such that the compiler can create it and the operating system can identify it and load into memory, turning it into a running process that the operating system can manage. This executable file format can be specific to the operating system, as we would not normally expect that a program compiled for one system will execute on another (for example, you don't expect your Windows programs to run on Linux, or your Linux programs to run on OS X).
+##表示可执行文件
 
-However, the common thread between all executable file formats is that they include a predefined, standardised header which describes how program code and data are stored in the rest of the file. In words, it would generally describe "the program code starts 20 bytes into this file, and is 50 kilobytes long. The program data follows it and is 20 kilobytes long".
 
-In recent times one particular format has become the de facto standard for executable representation for modern UNIX type systems. It is called the Executable and Linker Format, or ELF for short; we'll be looking at it in more detail soon.
+三个标准段
 
-### Binary Format History
+至少，任何可执行文件格式都需要指定二进制文件中代码和数据的位置。这是可执行文件中的两个主要段。
 
-#### a.out
-ELF was not always the standard; original UNIX systems used a file format called a.out. We can see the vestiges of this if you compile a program without the -o option to specify an output file name; the executable will be created with a default name of a.out[23].
 
-a.out is a very simple header format that only allows a single data, code and BSS section. As you will come to see, this is insufficient for modern systems with dynamic libraries.
+我们到目前为止还没有提到的另一个组件是未初始化全局变量的存储空间。如果我们声明一个变量并给它一个初始值，这个值需要存储在可执行文件中，以便在程序启动时它可以初始化到正确的值。然而，当程序首次执行时，许多变量是未初始化的(或零)。在可执行文件中为这些文件腾出空间，然后简单地存储0或NULL值是浪费空间，不必要地在磁盘上膨胀可执行文件大小。因此，大多数二进制格式都将额外的BSS段定义为零初始化数据的占位符大小。在程序中加载BSS描述的额外内存可以被分配(并设置为零!)BSS可能表示由Symbol(旧IBM计算机的汇编命令)启动的块;确切的推导过程可能已经被遗忘了。
+
+
+### 二进制格式
+
+可执行文件是由源代码中的工具链创建的。这个文件需要显式定义的格式，以便编译器可以创建它，操作系统可以识别它并加载到内存中，将它转换为操作系统可以管理的正在运行的进程。这种可执行文件格式可以特定于操作系统，因为我们通常不会期望为一个系统编译的程序会在另一个系统上执行(例如，您不希望您的Windows程序在Linux上运行，或者您的Linux程序在OS X上运行)。
+
+
+然而，所有可执行文件格式之间的共同线程是，它们包含一个预定义的、标准化的头文件，描述程序代码和数据如何存储在文件的其余段。换句话说，它通常描述为“程序代码从20字节开始进入这个文件，长度为50千字节”。程序数据跟在它后面，长度为20千字节。
+
+
+最近，一种特定的格式已经成为现代UNIX类型系统可执行表示的实际标准。它被称为可执行和链接器格式，简称ELF;我们很快会更详细地研究它。
+
+### 二进制格式历史
+
+
+#### a.o ut
+
+ELF并不总是标准;最初的UNIX系统使用一种称为a.out的文件格式。如果您编译一个没有-o选项来指定输出文件名的程序，我们可以看到这一点的痕迹;可执行文件将以默认名称a.o out[23]创建。
+
+
+一个。out是一种非常简单的头文件格式，只允许一个数据、代码和BSS段。正如您将看到的，这对于具有动态库的现代系统来说是不够的。
+
 
 #### COFF
 
-The Common Object File Format, or COFF, was the precursor to ELF. Its header format was more flexible, allowing more (but limited) sections in the file.
 
-COFF also has difficulties with elegant support of shared libraries, and ELF was selected as an alternative implementation on Linux.
+普通对象文件格式(COFF)是ELF的前身。它的头格式更加灵活，允许文件中有更多(但有限)段。
 
-However, COFF lives on in Microsoft Windows as the Portable Executable or PE format. PE is to Windows as ELF is to Linux.
 
-----
+COFF对共享库的优雅支持也有困难，因此选择ELF作为Linux上的替代实现。
 
-[23] In fact, a.out is the default output filename from the linker. The compiler generally uses randomly generated file names as intermediate files for assembly and object code.
 
-----
+然而，COFF作为可移植的可执行文件或PE格式存在于Microsoft Windows中。PE对于Windows就像ELF对于Linux一样。
+
+
+实际上是>[23]。输出是链接器的默认输出文件名。编译器通常使用随机生成的文件名作为汇编和目标代码的中间文件。
 
 ## ELF
 
 
-ELF is an extremely flexible format for representing binary code in a system. By following the ELF standard you can represent a kernel binary just as easily as a normal executable or a system library. The same tools can be used to inspect and operate on all ELF files and developers who understand the ELF file format can translate their skills to most modern UNIX systems.
 
-ELF extends on COFF and gives the header sufficient flexibility to define an arbitrary number of sections, each with its own properties. This facilitates easier dynamic linking and debugging.
+ELF是一种在系统中表示二进制代码的非常灵活的格式。通过遵循ELF标准，您可以像普通可执行程序或系统库一样轻松地表示内核二进制文件。同样的工具可以用于检查和操作所有ELF文件，理解ELF文件格式的开发人员可以将他们的技能应用到大多数现代UNIX系统中。
 
-> Figure 8.1. ELF Overview
+
+ELF扩展了COFF，并提供了足够的灵活性来定义任意数量的分段，每个分段都有自己的属性。这有助于更容易的动态链接和调试。
+
+
+>图8.1。ELF的概述
+
 
 ![](http://www.bottomupcs.com/chapter07/figures/elf-overview.png)
 
-> ELF Overview
+
+>ELF概述
 
 
-### ELF File Header
 
-Overall, the file has a file header which describes the file in general and then has pointers to each of the individual sections that make up the file. Example 8.1, “The ELF Header” shows the description as given in the API documentation for ELF32 (the 32-bit form of ELF). This is the layout of the C structure which defines a ELF header.
+ELF文件头
 
-> Example 8.1. The ELF Header
 
+总的来说，文件有一个文件头，通常描述文件，然后有指向组成文件的各个段的指针。例8.1“ELF头”显示了ELF32(32位ELF形式)API文档中给出的描述。这是定义ELF头的C结构的布局。
+
+
+> 8.1的例子。ELF头
 ```
 typedef struct {
         unsigned char e_ident[EI_NIDENT];
@@ -106,12 +127,15 @@ ELF Header:
   [...]
 ```
 
-Example 8.2, “The ELF Header, as shown by readelf”
-shows a human readable form as present by the readelf program, which is part of GNU binutils.
+例8.2“ELF报头，如readelf所示”
 
-The e_ident array is the first thing at the start of any ELF file, and always starts with a few "magic" bytes. The first byte is 0x7F and then the next three bytes are "ELF". You can inspect an ELF binary to see this for yourself with something like the hexdump command.
+显示一个人类可读的表单，如readelf程序所示，该程序是GNU binutils的一部分。
 
-> Example 8.3. Inspecting the ELF magic number
+
+e_ident数组是任何ELF文件开头的第一个元素，并且总是以一些“神奇的”字节开始。第一个字节是0x7F，接下来的三个字节是“ELF”。您可以通过使用hexdump命令检查ELF二进制文件来亲自查看。
+
+
+> 8.3的例子。检查小ELF的魔法号码
 
 ```
   1 ianw@mingus:~$ hexdump -C /bin/ls | more
@@ -120,13 +144,16 @@ The e_ident array is the first thing at the start of any ELF file, and always st
   4 ... (rest of the program follows) ...
 ````
 
-Note the 0x7F to start, then the ASCII encoded "ELF" string. Have a look at the standard and see what the rest of the array defines and what the values are in a binary.
+注意开始是0x7F，然后是ASCII编码的“ELF”字符串。看看这个标准，看看数组的其余部分定义了什么，以及二进制中的值是什么。
 
-Next we have some flags for the type of machine this binary is created for. The first thing we can see is that ELF defines different type sized versions, one for 32 bit and one for 64 bit versions; here we inspect the 32 bit version. The difference is mostly that on 64 bit machines addresses obviously required to be held in 64 bit variables. We can see that the binary has been created for a big endian machine that uses 2's complement to represent negative numbers. Skipping down a bit we can see the Machine tells us this is a PowerPC binary.
 
-The apparently innocuous entry point address seems straight forward enough; this is the address in memory that the program code starts at. Beginning C programmers are told that main() is the first program called in your program. Using the entry point address we can actually verify that it isn't.
+接下来，我们为这个二进制文件创建的机器类型设置了一些标志。首先我们可以看到ELF定义了不同类型大小的版本，一个为32位版本，一个为64位版本;这里我们检查32位版本。区别主要在于64位机器上的地址显然需要保存在64位变量中。我们可以看到，二进制已经为一个使用2的补码来表示负数的大型endian机器创建好了。略过一点，我们可以看到机器告诉我们这是一个PowerPC二进制文件。
 
-> Example 8.4. Investigating the entry point
+
+看似无害的入口地址似乎足够直接;这是程序代码开始时内存中的地址。最初的C程序员被告知main()是程序中调用的第一个程序。使用入口点地址，我们可以验证它不是。
+
+
+> 8.4的例子。调查入口点
 
 ```
 $ cat test.c
@@ -151,28 +178,39 @@ $ objdump --disassemble ./test | grep 100002b0
 100002b0:       7c 29 0b 78     mr      r9,r1
 ```
 
-In Example 8.4, “Investigating the entry point” we can see that the entry point is actually a function called _start. Our program didn't define this at all, and the leading underscore suggests that it is in a separate namespace. We examine how a program starts up in detail in the section called “Starting the program”.
+在示例8.4中，“调查入口点”我们可以看到入口点实际上是一个名为_start的函数。我们的程序根本没有定义这个，最重要的下划线表明它在一个单独的命名空间中。我们将在“启动程序”一节中详细分析程序是如何启动的。
 
-After that the header contains pointers to where in the file other important parts of the ELF file start, like a table of contents.
 
-### Symbols and Relocations
+之后，头文件包含指向文件中ELF文件开始的其他重要部分的指针，比如目录表。
 
-The ELF specification provides for symbol tables which are simply mappings of strings (symbols) to locations in the file. Symbols are required for linking; for example assigning a value to a variable foo declared as extern int foo; would require the linker to find the address of foo, which would involve looking up "foo" in the symbol table and finding the address.
 
-Closely related to symbols are relocations. A relocation is simply a blank space left to be patched up later. In the previous example, until the address of foo is known it can not be used. However, on a 32-bit system, we know the address of foo must be a 4-byte value, so any time the compiler needs to use that address (to say, assign a value) it can simply leave 4-bytes of blank space and keep a relocation that essentially says to the linker "place the real value of "foo" into the 4 bytes at this address". As mentioned, this requires the symbol "foo" to be resolved. the section called “Relocations” contains further information on relocations.
+符号和重定位
 
-### Sections and Segments
 
-The ELF format specifies two "views" of an ELF file — that which is used for linking and that which is used for execution. This affords significant flexibility for systems designers.
+ELF规范提供了符号表，它只是将字符串(符号)映射到文件中的位置。连接需要符号;例如，为声明为extern int foo的变量赋值;将要求链接器查找foo的地址，这将涉及在符号表中查找“foo”并查找地址。
 
-We talk about sections in object code waiting to be linked into an executable. One or more sections map to a segment in the executable.
 
-### Segments
-As we have done before, it is sometimes easier to look at the higher level of abstraction (segments) before inspecting the lower layers.
+与符号密切相关的是重定位。重新安置只是留下一个空白的空间，以后再补上。在前面的示例中，在知道foo的地址之前，不能使用它。然而,在32位系统上,我们知道foo的地址必须是一个4字节的值,所以任何时候编译器需要使用这个地址(说,分配一个值),它可以简单地离开4个字节的空白空间,保持搬迁,本质上说链接器”的真正价值”foo”到4字节的地址”。如前所述，这需要解析符号“foo”。“重定位”段包含关于重定位的更多信息。
 
-As we mentioned the ELF file has an header that describes the overall layout of the file. The ELF header actually points to another group of headers called the program headers. These headers describe to the operating system anything that might be required for it to load the binary into memory and execute it. Segments are described by program headers, but so are some other things required to get the executable running.
 
-> Example 8.5. The Program Header
+### 段和段
+
+
+ELF格式指定了一个ELF文件的两个“视图”——一个用于链接，另一个用于执行。这为系统设计人员提供了很大的灵活性。
+
+
+我们将讨论目标代码中等待链接到可执行文件的部分。一个或多个部分映射到可执行文件中的一个段。
+
+
+### 段
+
+正如我们以前所做的那样，在检查较低的层之前，有时更容易查看较高层次的抽象(片段)。
+
+
+如前所述，ELF文件有一个描述文件总体布局的头文件。ELF报头实际上指向另一组名为程序报头的报头。这些标头向操作系统描述了它将二进制文件加载到内存并执行所需的任何内容。段是由程序头描述的，但是让可执行文件运行还需要一些其他的东西。
+
+
+> 8.5的例子。程序标题
 
 ```
 typedef struct {
@@ -188,20 +226,27 @@ typedef struct {
 ```
 
 
-The definition of the program header is seen in Example 8.5, “The Program Header”. You might have noticed from the ELF header definition above how there were fields e_phoff, e_phnum and e_phentsize; these are simply the offset in the file where the program headers start, how many program headers there are and how big each program header is. With these three bits of information you can easily find and read the program headers.
+程序头的定义见例8.5“程序头”。你可能已经从上面的ELF头定义中注意到了字段e_phoff, e_phnum和e_phentsize的存在;这些只是程序头开始的文件中的偏移量，有多少程序头，每个程序头有多大。有了这3位信息，您可以很容易地找到和读取程序头。
 
-Program headers more than just segments. The p_type field defines just what the program header is defining. For example, if this field is PT_INTERP the header is defined as meaning a string pointer to an interpreter for the binary file. We discussed compiled versus interpreted languages previously and made the distinction that a compiler builds a binary which can be run in a stand alone fashion. Why should it need an interpreter? As always, the true picture is a little more complicated. There are several reasons why a modern system wants flexibility when loading executable files, and to do this some information can only be adequately acquired at the actual time the program is set up to run. We see this in future chapters where we look into dynamic linking. Consequently some minor changes might need to be made to the binary to allow it to work properly at runtime. Thus the usual interpreter of a binary file is the dynamic loader, so called because it takes the final steps to complete loading of the executable and prepare the binary image for running.
 
-Segments are described with a value of PT_LOAD in the p_type field. Each segment is then described by the other fields in the program header. The p_offset field tells you how far into the file on disk the data for the segment is. The p_vaddr field tells you what address that data is to live at in virtual memory (p_addr describes the physical address, which is only really useful for small embedded systems that do not implement virtual memory). The two flags p_filesz and p_memsz work to tell you how big the segment is on disk and how big it should be in memory. If the memory size is greater than the disk size, then the overlap should be filled with zeros. In this way you can save considerable space in your binaries by not having to waste space for empty global variables. Finally p_flags indicates the permissions on the segment. Execute, read and write permissions can be specified in any combination; for example code segments should be marked as read and execute only, data sections as read and write with no execute.
+程序头不仅仅是段。p_type字段只定义程序头定义的内容。例如，如果这个字段是PT_INTERP，则头文件定义为指向二进制文件解释器的字符串指针。我们之前讨论过编译语言和解释语言，并指出编译器构建的二进制代码可以独立运行。为什么需要一个解释器?和往常一样，真实的情况要复杂一些。现代系统在加载可执行文件时需要灵活性有几个原因，要做到这一点，一些信息只能在程序设置为运行时获得。在以后的章节中，我们会看到动态链接。因此，可能需要对二进制文件进行一些小的修改，以使其在运行时正常工作。因此，二进制文件的通常解释器是动态加载器，之所以这么叫它是因为它需要完成可执行文件的加载并准备二进制映像以运行。
 
-There are a few other segment types defined in the program headers, they are described more fully in the standards specification.
 
-### Sections
-As we have mentioned, sections make up segments. Sections are a way to organise the binary into logical areas to communicate information between the compiler and the linker. In some special binaries, such as the Linux kernel, sections are used in more specific ways (see the section called “Custom sections”).
+在p_type字段中使用PT_LOAD值来描述段。然后，程序头中的其他字段描述每个段。p_offset字段告诉您段数据到磁盘上文件的深度。p_vaddr字段告诉您数据驻留在虚拟内存中的地址(p_addr描述物理地址，这只对不实现虚拟内存的小型嵌入式系统非常有用)。两个标志p_filesz和p_memsz用于告诉您磁盘上的段有多大以及内存中应该有多大。如果内存大小大于磁盘大小，那么重叠部分应该用零填充。通过这种方式，不必为空的全局变量浪费空间，就可以在二进制文件中节省大量空间。最后，p_flags表示段上的权限。可任意组合指定执行、读写权限;例如，代码段应该标记为只读和执行，数据段应该标记为读和写，而不是执行。
 
-We've seen how segments ultimately come down to a blob of data in a file on disk with some descriptions about where it should be loaded and what permissions it has. Sections have a similar header to segments, as shown in Example 8.6, “Sections ”.
 
-> Example 8.6. Sections
+在程序标头中定义了一些其他的段类型，它们在标准规范中有更完整的描述。
+
+
+###  段 Sectioon
+
+正如我们所提到的，分段构成分段。section是将二进制文件组织到逻辑区域的一种方法，用于在编译器和链接器之间通信信息。在一些特殊的二进制文件中，例如Linux内核，段以更特定的方式使用(请参阅“定制段”一节)。
+
+
+我们已经看到了段最终如何归结为磁盘上文件中的数据团，并描述了应该在哪里加载它以及它拥有哪些权限。section具有类似于segment的头信息，如例8.6所示，“Sections”。
+
+
+> 8.6的例子。段
 
 ```c
 typedef struct {
@@ -218,12 +263,13 @@ typedef struct {
 }
 ```
 
+段还有一些为sh_type字段定义的类型;例如，SH_PROGBITS类型的段定义为保存二进制数据供程序使用的部分。其他标志表示，如果这个段是一个符号表(例如链接器或调试器使用)，或者是动态加载器使用的东西。还有更多的属性，例如这个段需要为它分配内存的allocation属性。
 
-Sections have a few more types defined for the sh_type field; for example a section of type SH_PROGBITS is defined as a section that hold binary data for use by the program. Other flags say if this section is a symbol table (used by the linker or debugger for example) or maybe something for the dynamic loader. There are also more attributes, such as the allocate attribute which flags that this section will need memory allocated for it.
 
-Below we will examine the program listed in Example 8.7, “Sections ”.
+下面我们将检查示例8.7中列出的程序，“节”。
 
-> Example 8.7. Sections
+
+> 8.7的例子。段
 
 ```c
 #include <stdio.h>
@@ -243,9 +289,10 @@ int main(void)
 ```
 
 
-Example 8.8, “Sections readelf output ” shows the output of readelf with some parts stripped clarity. Using this output we can analyse each part of our simple program and see where it ends up in the final output binary.
+例8.8，“section readelf output”显示了readelf的输出，其中一些段的清晰度被剥离。使用这个输出，我们可以分析我们的简单程序的每个段，并看到它在最终的输出二进制文件中结束。
 
-> Example 8.8. Sections readelf output
+
+> 8.8的例子。段readelf输出
 
 ```
 $ readelf --all ./sections
@@ -314,72 +361,22 @@ Symbol table '.symtab' contains 201 entries:
    144: 10000430    96 FUNC    GLOBAL DEFAULT   11 main
 ```
 
-Firstly, let us look at the variable big_big_array, which as the name suggests is a fairly large global array. If we skip down to the symbol table we can see that the variable is at location 0x100109cc which we can correlate to the .bss section in the section listing, since it starts just below it at 0x100109c8. Note the size, and how it is quite large. We mentioned that BSS is a standard part of a binary image since it would be silly to require that binary on disk have 10 megabytes of space allocated to it, when all of that space is going to be zero. Note that this section has a type of NOBITS meaning that it does not have any bytes on disk.
-
-Thus the .bss section is defined for global variables whose value should be zero when the program starts. We have seen how the memory size can be different to the on disk size in our discussion of segments; variables being in the .bss section are an indication that they will be given zero value on program start.
-
-The a_string variable lives in the .sdata section, which stands for small data. Small data (and the corresponding .sbss section) are sections available on some architectures where data can be reached by an offset from some known pointer. This means a fixed-value can be added to the base-address, making it faster to get to data in the sections as there are no extra lookups and loading of addresses into memory required. Most architectures are limited to the size of immediate values you can add to a register (e.g. if performing the instruction r1 = add r2, 70;, 70 is an immediate value, as opposed to say, adding two values stored in registers r1 = add r2,r3) and can thus only offset a certain "small" distance from an address. We can also see that our a_var_with_value lives in the same place.
-
-main however lives in the .text section, as we expect (remember the name "text" and "code" are used interchangeably to refer to a program in memory.
-
-### Sections and Segments together
-
-> Example 8.9. Sections and Segments
-
-```
-$ readelf --segments /bin/ls
-
-Elf file type is EXEC (Executable file)
-Entry point 0x100026c0
-There are 8 program headers, starting at offset 52
-
-Program Headers:
-  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
-  PHDR           0x000034 0x10000034 0x10000034 0x00100 0x00100 R E 0x4
-  INTERP         0x000154 0x10000154 0x10000154 0x0000d 0x0000d R   0x1
-      [Requesting program interpreter: /lib/ld.so.1]
-  LOAD           0x000000 0x10000000 0x10000000 0x14d5c 0x14d5c R E 0x10000
-  LOAD           0x014d60 0x10024d60 0x10024d60 0x002b0 0x00b7c RWE 0x10000
-  DYNAMIC        0x014f00 0x10024f00 0x10024f00 0x000d8 0x000d8 RW  0x4
-  NOTE           0x000164 0x10000164 0x10000164 0x00020 0x00020 R   0x4
-  GNU_EH_FRAME   0x014d30 0x10014d30 0x10014d30 0x0002c 0x0002c R   0x4
-  GNU_STACK      0x000000 0x00000000 0x00000000 0x00000 0x00000 RWE 0x4
-
- Section to Segment mapping:
-  Segment Sections...
-   00
-   01     .interp
-   02     .interp .note.ABI-tag .hash .dynsym .dynstr .gnu.version .gnu.version_ r .rela.dyn .rela.plt .init .text .fini .rodata .eh_frame_hdr
-   03     .data .eh_frame .got2 .dynamic .ctors .dtors .jcr .got .sdata .sbss .p lt .bss
-   04     .dynamic
-   05     .note.ABI-tag
-   06     .eh_frame_hdr
-   07
-```
+首先，让我们看看变量big_big_array，顾名思义，它是一个相当大的全局数组。如果我们跳到symbol表，我们可以看到变量位于位置0x100109cc，我们可以将它与列表中的.bss段相关联，因为它从它下面的0x100109c8开始。注意它的大小，以及它有多大。我们提到过BSS是二进制图像的标准段，因为要求磁盘上的二进制文件分配10兆字节的空间是愚蠢的，而所有的空间都是0。注意，本节有一种NOBITS类型，这意味着它在磁盘上没有任何字节。
 
 
-Example 8.9, “Sections and Segments” shows how readelf shows us the segments and section mappings in the ELF file for the binary /bin/ls.
+因此，.bss段是为全局变量定义的，当程序启动时，这些变量的值应该为零。在我们讨论段时，我们已经看到内存大小如何与磁盘上的大小不同;位于.bss段的变量表示在程序启动时它们的值为零。
 
-Skipping to the bottom of the output, we can see what sections have been moved into what segments. So, for example the .interp section is placed into an INTERP flagged segment. Notice that readelf tells us it is requesting the interpreter /lib/ld.so.1; this is the dynamic linker which is run to prepare the binary for execution.
 
-Looking at the two LOAD segments we can see the distinction between text and data. Notice how the first one has only "read" and "execute" permissions, whilst the next one has read, write and execute permissions? These describe the code (r/w) and data (r/w/e) segments.
+a_string变量位于.sdata段，它表示小数据。小数据(以及相应的.sbss段)是一些体系结构上可用的部分，数据可以通过某个已知指针的偏移量到达。这意味着可以将固定值添加到基地址，这样就可以更快地获取段中的数据，因为不需要额外的查找和将地址加载到内存中。大多数架构仅限于直接值的大小可以添加到一个寄存器(例如,如果执行指令r1 =添加r2,70,,70是一个直接的价值,而不是说,添加两个值存储在寄存器r1 =添加r2,r3),因此只能抵消一定的“小”距离一个地址。我们还可以看到a_var_with_value位于同一个位置。
 
-But data should not need to be executable! Indeed, on most architectures (for example, the most common x86) the data section will not be marked as having the data section executable. However, the example output above was taken from a PowerPC machine which has a slightly different programming model (ABI, see below) requiring that the data section be executable [24]. Such is the life of a systems programmer, where rules were made to be broken!
 
-The other interesting thing to note is that the file size is the same as the memory size for the code segment, however memory size is greater than the file size for the data segment. This comes from the BSS section which holds zeroed global variables.
+然而main位于.text段，正如我们所期望的那样(记住“text”和“code”这两个名字可以互换使用来指代内存中的程序。
 
-----
 
-[24] For those that are curious, the PowerPC ABI calls stubs for functions in dynamic libraries directly in the GOT, rather than having them bounce through a separate PLT entry. Thus the processor needs execute permissions for the GOT section, which you can see is embedded in the data segment. This should make sense after reading the dynamic linking chapter!
+### 段和段在一起
 
-----
 
-## ELF Executables
-Executables are of course one of the primary uses of the ELF format. Contained within the binary is everything required for the operating system to execute the code as intended.
-
-Since an executable is designed to be run in a process with a unique address space (see Chapter 6, Virtual Memory) the code can make assumptions about where the various parts of the program will be loaded in memory. Example 8.10, “Segments of an executable file” shows an example using the readelf tool to examine the segments of an executable file. We can see the virtual addresses at which the LOAD segments are required to be placed at. We can further see that one segment is for code — it has read and execute permissions only — and one is for data, unsurprisingly with read and write permissions, but importantly no execute permissions (without execute permissions, even if a bug allowed an attacker to introduce arbitrary data the pages backing it would not be marked with execute permissions, and most processors will hence disallow any execution of code in those pages).
-
-> Example 8.10. Segments of an executable file
+> 8.9的例子。段和段
 
 ```
 $ readelf --segments /bin/ls
@@ -413,26 +410,95 @@ Program Headers:
 ```
 
 
-The program segments must be loaded at these addresses; the last step of the linker is to resolve most relocations (the section called “Symbols and Relocations”) and patch them with the assumed absolute addresses — the data describing the relocation is then discarded in the final binary and there is no longer a way to find this information.
+例8.9，“节和段”展示了readelf是如何在二进制/bin/ls文件中显示段和段映射的
 
-In reality, executables generally have external dependencies on shared libraries, or pieces of common code abstracted and shared among the entire system — almost all of the confusing parts of Example 8.10, “Segments of an executable file” relate to the use of shared libraries. Libraries are discussed in the section called “Libraries”, dynamic libraries in Chapter 9, Dynamic Linking.
 
-## Libraries
-Developers soon tired of having to write everything from scratch, so one of the first inventions of computer science was libraries.
+跳到输出的底部，我们可以看到哪些段被移到了哪些段。例如，. INTERP段被放置到INTERP标记的段中。请注意，readelf告诉我们它正在请求解释器/lib/ld.so.1;这是一个动态链接器，运行它是为了准备二进制文件以便执行。
 
-A library is simply a collection of functions which you can call from your program. Obviously a library has many advantages, not least of which is that you can save much time by reusing work someone else has already done and generally be more confident that it has fewer bugs (since probably many other people use the libraries too, and you benefit from having them finding and fixing bugs). A library is exactly like an executable, except instead of running directly the library functions are invoked with parameters from your executable.
 
-### Static Libraries
-The most straight forward way of using a library function is to have the object files from the library linked directly into your final executable, just as with those you have compiled yourself. When linked like this the library is called a static library, because the library will remain unchanged unless the program is recompiled.
+查看这两个加载段，我们可以看到文本和数据之间的区别。注意，第一个只有“读”和“执行”权限，而下一个只有“读”、“写”和“执行”权限。这些描述了代码(r/w)和数据(r/w/e)段。
 
-This is the most straight forward way of using a library as the final result is a simple executable with no dependencies.
 
-### Inside static libraries
-A static library is simply a group of object files. The object files are kept in an archive, which leads to their usual .a suffix extension. You can think of archives as similar to a zip file, but without compression.
+但是数据不应该是可执行的!实际上，在大多数体系结构(例如，最常见的x86)上，数据段不会被标记为具有可执行数据段。但是，上面的示例输出来自PowerPC机器，它的编程模型略有不同(ABI，见下文)，要求数据段是可执行的[24]。这就是系统程序员的生活，规则就是要被打破的!
 
-Below we show the creation of basic static library and introduce some common tools for working with libraries.
 
-> Example 8.11. Creating and using a static library
+另一件有趣的事情是文件大小与代码段的内存大小相同，但是内存大小大于数据段的文件大小。这来自BSS段，它包含0的全局变量。
+
+> [24] For those that are curious, the PowerPC ABI calls stubs for functions in dynamic libraries directly in the GOT, rather than having them bounce through a separate PLT entry. Thus the processor needs execute permissions for the GOT section, which you can see is embedded in the data segment. This should make sense after reading the dynamic linking chapter!
+
+## ELF可执行文件
+
+当然，可执行文件是ELF格式的主要用途之一。二进制文件中包含操作系统按照预期执行代码所需的所有内容。
+
+
+由于可执行文件被设计成在具有唯一地址空间的进程中运行(参见第6章，虚拟内存)，因此代码可以假设程序的各个段将被加载到内存中。示例8.10“可执行文件的段”显示了使用readelf工具检查可执行文件段的示例。我们可以看到需要放置加载段的虚拟地址。我们可以进一步看到,有一段是代码——它只读取和执行权限,一个是数据,不出所料,读和写权限,但重要的是没有执行权限(没有执行权限,即使缺陷允许攻击者引入任意数据页面支持它不会有执行权限,和大多数处理器会因此不允许任何执行的代码页)。
+
+
+> 8.10的例子。可执行文件的段
+
+```
+$ readelf --segments /bin/ls
+
+Elf file type is EXEC (Executable file)
+Entry point 0x100026c0
+There are 8 program headers, starting at offset 52
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  PHDR           0x000034 0x10000034 0x10000034 0x00100 0x00100 R E 0x4
+  INTERP         0x000154 0x10000154 0x10000154 0x0000d 0x0000d R   0x1
+      [Requesting program interpreter: /lib/ld.so.1]
+  LOAD           0x000000 0x10000000 0x10000000 0x14d5c 0x14d5c R E 0x10000
+  LOAD           0x014d60 0x10024d60 0x10024d60 0x002b0 0x00b7c RWE 0x10000
+  DYNAMIC        0x014f00 0x10024f00 0x10024f00 0x000d8 0x000d8 RW  0x4
+  NOTE           0x000164 0x10000164 0x10000164 0x00020 0x00020 R   0x4
+  GNU_EH_FRAME   0x014d30 0x10014d30 0x10014d30 0x0002c 0x0002c R   0x4
+  GNU_STACK      0x000000 0x00000000 0x00000000 0x00000 0x00000 RWE 0x4
+
+ Section to Segment mapping:
+  Segment Sections...
+   00
+   01     .interp
+   02     .interp .note.ABI-tag .hash .dynsym .dynstr .gnu.version .gnu.version_ r .rela.dyn .rela.plt .init .text .fini .rodata .eh_frame_hdr
+   03     .data .eh_frame .got2 .dynamic .ctors .dtors .jcr .got .sdata .sbss .p lt .bss
+   04     .dynamic
+   05     .note.ABI-tag
+   06     .eh_frame_hdr
+   07
+```
+
+
+程序段必须装载在这些地址;链接器的最后一步是解决大多数重定位(称为“符号和重定位”的段)，并用假定的绝对地址对它们进行修补——描述重定位的数据在最后的二进制文件中被丢弃，再也没有找到这些信息的方法。
+
+
+实际上，可执行程序通常对共享库或在整个系统中抽象和共享的公共代码片段具有外部依赖性——示例8.10“可执行文件的段”中几乎所有令人困惑的段都与共享库的使用有关。图书馆在第9章“动态链接”一节中被称为“图书馆”，即动态图书馆。
+
+
+## 库
+
+开发人员很快就厌倦了从头开始编写所有东西，因此计算机科学的第一个发明之一就是库。
+
+
+库仅仅是您可以从程序中调用的函数的集合。显然图书馆有许多优点,不仅仅是,你可以节省很多时间通过重用其他人已经做过的工作,通常更相信它有较少的错误(因为可能很多人使用的库,你受益于他们发现和修复bug)。库与可执行文件完全类似，只是库函数不是直接运行，而是使用可执行文件中的参数调用。
+
+
+### 静态库
+
+使用库函数最直接的方法是将库中的目标文件直接链接到最终的可执行文件中，就像您自己编译的那些文件一样。这样链接时，库被称为静态库，因为除非重新编译程序，否则库将保持不变。
+
+
+这是使用库的最直接的方式，因为最终的结果是一个没有依赖关系的简单可执行文件。
+
+
+在静态库中
+
+静态库只是一组对象文件。目标文件保存在存档中，这导致了它们通常的后缀扩展名。您可以将归档看作类似于zip文件，但不进行压缩。
+
+
+下面我们将介绍基本静态库的创建，并介绍一些使用库的常用工具。
+
+
+> 8.11的例子。创建和使用静态库
 
 ```
 $ cat library.c
@@ -475,47 +541,61 @@ $ ./program
 110
 ```
 
-Firstly we compile our library to an object file, just as we have seen in the previous chapter.
+首先，我们将库编译成一个对象文件，就像我们在前一章看到的那样。
 
-Notice that we define the library API in the header file. The API consists of function definitions for the functions in the library; this is so that the compiler knows what types the functions take when building object files that reference the library (e.g. program.c, which #includes the header file).
 
-We create the library ar (short for "archive") command. By convention static library file names are prefixed with lib and have the extension .a. The c argument tells the program to create the archive, and a tells archive to add the object files specified into the library file.[25]
+注意，我们在头文件中定义了库API。API由库中函数的函数定义组成;这是为了让编译器知道在构建引用库的对象文件(例如程序)时函数的类型。c，其中#包含头文件)。
 
-Next we use the ranlib application to make a header in the library with the symbols of the object file contents. This helps the compiler to quickly reference symbols; in the case where we just have one this step may seem a little redundant; however a large library may have thousands of symbols meaning an index can significantly speed up finding references. We inspect this new header with the nm application. We see the function symbol for the function() function at offset zero, as we expect.
 
-You then specify the library to the compiler with -lname where name is the filename of the library without the prefix lib. We also provide an extra search directory for libraries, namely the current directory (-L .), since by default the current directory is not searched for libraries.
+我们创建库ar(“archive”的缩写)命令。按照惯例，静态库文件名以lib为前缀，并具有扩展名a。c参数告诉程序创建归档文件，a告诉归档文件将指定的对象文件添加到库文件.[25]中
 
-The final result is a single executable with our new library included.
 
-### Static Linking Drawbacks
-Static linking is very straight forward, but has a number of drawbacks.
+接下来，我们使用ranlib应用程序在库中使用对象文件内容的符号创建一个头。这有助于编译器快速引用符号;在我们只有一个的情况下，这个步骤看起来有点多余;然而，大型库可能有数千个符号，这意味着索引可以显著加快查找引用的速度。我们使用nm应用程序检查这个新的标头。我们看到函数()函数在偏移为0处的函数符号，正如我们所期望的那样。
 
-There are two main disadvantages; firstly if the library code is updated (to fix a bug, say) you have to recompile your program into a new executable and secondly, every program in the system that uses that library contains a copy in its executable. This is very inefficient (and a pain if you find a bug and have to recompile, as per point one).
 
-For example, the C library (glibc) is included in all programs, and provides all the common functions such as printf.
+然后用-lname向编译器指定库，其中name是库的文件名，没有前缀lib，我们还为库提供了额外的搜索目录，即当前目录(-L .)，因为默认情况下，当前目录不会搜索库。
 
-### Shared Libraries
-Shared libraries are an elegant way around the problems posed by a static library. A shared library is a library that is loaded dynamically at runtime for each application that requires it.
 
-The application simply leaves pointers that it will require a certain library, and when the function call is made the library is loaded into memory and executed. If the library is already loaded for another application, the code can be shared between the two, saving considerable resources with commonly used libraries.
+最后的结果是一个包含新库的可执行文件。
 
-This process, called dynamic linking, is one of the more intricate parts of a modern operating system. As such, we dedicate the next chapter to investigating the dynamic linking process.
 
-----
+静态链接的缺点
 
-[25] Archives created with ar pop up in a few different places around Linux systems other than just creating static libraries. One widely used application is in the .deb packaging format used with Debian, Ubuntu and some other Linux systems is one example. debs use archives to keep all the application files together in the one package file. RedHat RPM packages use an alternate but similar format called cpio. Of course the canonical application for keeping files together is the tar file, which is a common format to distribute source code.
+静态链接非常直接，但是也有一些缺点。
 
-----
 
-## Extending ELF concepts
+主要有两个缺点;首先，如果库代码被更新(比如为了修复一个bug)，你必须将你的程序重新编译成一个新的可执行文件;其次，系统中使用该库的每个程序都在其可执行文件中包含一个副本。这是非常低效的(如果您发现一个bug，并且必须重新编译，就像第一点一样)。
 
-### Debugging
 
-Traditionally the primary method of post mortem debugging is referred to as the core dump. The term core comes from the original physical characteristics of magnetic core memory, which uses the orientation of small magnetic rings to store state.
+例如，C库(glibc)包含在所有程序中，并提供所有常见函数，比如printf。
 
-Thus a core dump is simply a complete snapshot of the program as it was running at a particular time. A debugger can then be used to examine this dump and reconstruct the program state. Example 8.12, “Example of creating a core dump and using it with gdb” shows a sample program that writes to a random memory location in order to force a crash. At this point the processes will be halted and a dump of the current state is recorded.
 
-> Example 8.12. Example of creating a core dump and using it with gdb
+### 共享库
+
+共享库是解决静态库带来的问题的一种优雅方法。共享库是在运行时为每个需要它的应用程序动态加载的库。
+
+
+应用程序只留下需要某个库的指针，当进行函数调用时，库被加载到内存中并执行。如果库已经加载到另一个应用程序中，那么可以在这两个应用程序之间共享代码，从而节省大量的资源。
+
+
+这个过程称为动态链接，是现代操作系统中最复杂的段之一。因此，我们将在下一章研究动态链接过程。
+
+使用ar创建的>[25]档案除了创建静态库外，还会在Linux系统周围的一些不同地方弹出。一个广泛使用的应用程序是deb打包格式，它与Debian、Ubuntu和其他一些Linux系统一起使用就是一个例子。debs使用归档文件将所有应用程序文件保存在一个包文件中。RedHat RPM包使用另一种类似的格式cpio。当然，将文件放在一起的规范应用程序是tar文件，它是分发源代码的通用格式。
+
+
+##扩展ELF概念
+
+
+### 调试
+
+
+传统上，事后调试的主要方法被称为核心转储。“磁芯”一词来源于磁芯存储器原有的物理特性，即利用小磁环的方向来存储状态。
+
+
+因此，核心转储只是程序在特定时间运行时的完整快照。然后，可以使用调试器检查这个转储并重构程序状态。例8.12“创建核心转储并与gdb一起使用的示例”显示了一个示例程序，该程序写入随机内存位置以强制崩溃。此时将停止进程，并记录当前状态的转储。
+
+
+> 8.12的例子。创建核心转储并与gdb一起使用的示例
 
 ```
 $ cat coredump.c
@@ -544,15 +624,18 @@ Program terminated with signal 11, Segmentation fault.
 3		*foo = 'a';
 (gdb)
 ```
+因此，核心转储只是另一个ELF文件，调试器可以理解它的各个段，以表示正在运行的程序的各个段。
 
-Thus a core-dump is just another ELF file with a range of sections understood to the debugger to represent parts of the running program.
 
-### Symbols and Debugging Information
-As Example 8.12, “Example of creating a core dump and using it with gdb” shows, the debugger gdb requires the original executable and the core dump to reconstruct the environment for the debugging session. Note that the original executable was built with the -g flag, which instructs the compiler to include all debugging information. This extra debugging information is kept in special sections of the ELF file. It describes in detail things like what register values currently hold which variables used in the code, size of variables, length of arrays, etc. It is generally in the standard DWARF format (a pun on the almost-synonym ELF).
+### 符号和调试信息
 
-Including debugging information can make executable files and libraries very large; although this data is not required resident in memory for actually running it can still take up considerable disk space. Thus the usual process is to strip this information from the ELF file. While it is possible to arrange for shipping of both stripped and unstripped files, most all current binary distribution methods provide the debugging information in separate files. The objcopy tool can be used to extract the debugging information (--only-keep-debug) and then add a link in the original executable to this stripped information (--add-gnu-debuglink). After this is done, a special section called .gnu_debuglink will be present in the original executable, which contains a hash so that when a debugging sessions starts the debugger can be sure it associates the right debugging information with the right executable.
+如示例8.12“创建核心转储并与gdb一起使用的示例”所示，调试器gdb需要原始可执行文件和核心转储来重新构造调试会话的环境。注意，最初的可执行文件是用-g标记构建的，它指示编译器包含所有调试信息。这些额外的调试信息保存在ELF文件的特殊段中。它详细描述了当前的寄存器值，代码中使用了哪些变量，变量的大小，数组的长度等等。它通常采用标准DWARF格式(几乎是同义词ELF的双关)。
 
-> Example 8.13. Example of stripping debugging information into separate files using objcopy
+
+包括调试信息可以使可执行文件和库非常大;虽然这些数据并不需要驻留在内存中以实际运行，但它仍然会占用相当大的磁盘空间。因此，通常的过程是从ELF文件中删除这些信息。虽然可以同时运送剥离文件和未剥离文件，但大多数当前的二进制分发方法都在单独的文件中提供调试信息。objcopy工具可以用来提取调试信息(——保持-调试)，然后在原始可执行文件中添加一个链接到这个剥离的信息(—add-gnu-debuglink)。完成此操作后，原始可执行文件中将出现一个名为.gnu_debuglink的特殊段，它包含一个散列，以便在调试会话启动时，调试器可以确保将正确的调试信息与正确的可执行文件关联起来。
+
+
+> 8.13的例子。使用objcopy将调试信息剥离到单独的文件中的示例
 
 ```
 $ gcc -g -shared -o libtest.so libtest.c
@@ -568,12 +651,15 @@ Contents of section .gnu_debuglink:
 ```
 
 
-Symbols take up much less space, but are also targets for removal from final output. Once the individual object files of an executable are linked into the single final image there is generally no need for most symbols to remain. As discussed in the section called “Symbols and Relocations” symbols are required to fix up relocation entries, but once this is done the symbols are not strictly necessary for running the final program. On Linux the GNU toolchain strip program provides options to remove symbols. Note that some symbols are required to be resolved at run-time (for dynamic linking, the focus of Chapter 9, Dynamic Linking) but these are put in separate dynamic symbol tables so they will not be removed and render the final output useless.
+符号占用的空间要小得多，但也是从最终输出中删除的目标。一旦可执行文件的单个目标文件链接到单个最终图像中，一般就不需要保留大多数符号。正如在“符号和重定位”一节中所讨论的那样，修复重定位条目需要使用符号，但是一旦完成，这些符号就不再是运行最终程序所必需的了。在Linux上，GNU工具链剥离程序提供了删除符号的选项。请注意，有些符号需要在运行时解析(对于动态链接，第9章的重点是动态链接)，但是这些符号被放在单独的动态符号表中，这样它们就不会被删除，最终的输出也就没有用了。
 
-### Inside coredumps
-A coredump is really just another ELF file; this illustrates the flexibility of ELF as a binary format.
 
-> Example 8.14. Example of using readelf and eu-readelf to examine a coredump.
+###  coredumps内部
+
+coredump实际上只是另一个ELF文件;这说明了ELF作为二进制格式的灵活性。
+
+
+> 8.14的例子。使用readelf和eu-readelf检查coredump的示例。
 
 ```
 $ readelf --all ./core
@@ -682,22 +768,30 @@ Note segment of 556 bytes at offset 0x214:
     index: 8, base: 0x00000000, limit: 0x00000000, flags: 0x00000028
 ```
 
-In Example 8.14, “Example of using readelf and eu-readelf to examine a coredump.” we can see an examination of the core file produced by Example 8.12, “Example of creating a core dump and using it with gdb” using firstly the readelf tool. There are no sections, relocations or other extraneous information in the file that may be required for loading an executable or library; it simply consists of a series of program headers describing LOAD segments. These segments are raw data dumps, created by the kernel, of the current memory allocations.
+在示例8.14中，“使用readelf和eu-readelf检查coredump的示例。我们可以看到示例8.12生成的核心文件，“使用readelf工具创建核心转储并与gdb一起使用的示例”。文件中没有任何段、重定位或其他无关信息可能需要加载可执行文件或库;它只是由一系列描述加载段的程序头组成。这些段是由内核创建的当前内存分配的原始数据转储。
 
-The other component of the core dump is the NOTE sections which contain data necessary for debugging but not necessarily captured in straight snapshot of the memory allocations. The eu-readelf program used in the second part of the figure provides a more complete view of the data by decoding it.
 
-The PRSTATUS note gives a range of interesting information about the process as it was running; for example we can see from cursig that the program received a signal 11, or segmentation fault, as we would expect. Along with process number information, it also includes a dump of all the current registers. Given the register values, the debugger can reconstruct the stack state and hence provide a backtrace; combined with the symbol and debugging information from the original binary the debugger can show exactly how you reached the current point of execution.
+核心转储的另一个组件是notes段，其中包含调试所需的数据，但不一定在内存分配的直接快照中捕获。图的第二部分中使用的eu-readelf程序通过对数据进行解码，提供了一个更完整的数据视图。
 
-Another interesting output is the current auxiliary vector (AUXV), discussed in the section called “Kernel communication to programs”. The 386_TLS describes global descriptor table entries used for the x86 implementation of thread-local storage (see the section called “Fast System Calls” for more information on use of segmentation, and the section called “Threads” for information on threads[26]).
 
-The kernel creates the core dump file within the bounds of the current ulimit settings — since a program using a lot of memory could result in a very large dump, potentially filling up disk and making problems even worse, generally the ulimit is set low or even at zero, since most non-developers have little use for a core dump file. However the core dump remains the single most useful way to debug an unexpected situation in a postmortem fashion.
+PRSTATUS记录提供了运行过程的一系列有趣信息;例如，我们可以从cursig中看到，程序收到了一个信号11，或分割错误，正如我们所期望的。除了进程号信息，它还包括所有当前寄存器的转储。给定寄存器值，调试器可以重构堆栈状态，从而提供回溯;结合来自原始二进制文件的符号和调试信息，调试器可以精确地显示您如何到达当前执行点。
 
-### Custom sections
-For the most part, organisation of code, data and symbols is something a programmer can leave up the toolchain defaults. However, there are times when it makes sense to extend or customise sections and their contents. One common example of this is with Linux kernel modules which are used to dynamically load drivers and other features into the running kernel. Because these modules are not portable, in so much as they only work with one fixed kernel build version, the interface between modules and the kernel can be flexible and is not bound to particular standards. This means the methods of storing things like license information, authorship, dependencies and paramaters for the moudule can be uniquely and wholly defined by the kernel.
 
-The modinfo tool can inspect this information within a module and present it to the user. Below we use the example of the FUSE Linux kernel module, which allows user-space libraries to provide file-system implementations to the kernel.
+另一个有趣的输出是当前辅助向量(AUXV)，在“内核到程序的通信”一节中讨论过。386_TLS描述用于线程本地存储x86实现的全局描述符表条目(有关分段使用的更多信息，请参阅“快速系统调用”一节，有关线程[26]的信息，请参阅“线程”一节)。
 
-> Example 8.15. Example of modinfo output
+
+内核创建核心转储文件的范围内当前ulimit设置——因为一个程序使用了大量的内存可能会导致一个非常大的垃圾场,可能填满磁盘,使问题更糟糕的是,通常ulimit设置低甚至为零,因为大多数非开发人员没有使用核心转储文件。但是，在事后分析的方式中，核心转储仍然是调试意外情况的最有效的方法。
+
+
+### 自定义部分
+
+在大多数情况下，代码、数据和符号的组织是程序员可以保留的工具链默认值。然而，有时候扩展或定制部分及其内容是有意义的。一个常见的例子是Linux内核模块，它用于将驱动程序和其他特性动态加载到正在运行的内核中。因为这些模块是不可移植的，因为它们只能在一个固定的内核构建版本中工作，所以模块和内核之间的接口可以是灵活的，不受特定标准的约束。这意味着为moudule存储许可信息、作者身份、依赖关系和参数等内容的方法可以由内核惟一和完全地定义。
+
+
+modinfo工具可以在模块中检查此信息并将其呈现给用户。下面我们使用FUSE Linux内核模块的示例，该模块允许用户空间库向内核提供文件系统实现。
+
+
+> 8.15的例子。modinfo输出示例
 
 ```
   1 $ cd /lib/modules/$(uname -r)
@@ -753,9 +847,10 @@ The modinfo tool can inspect this information within a module and present it to 
      01e0 6f6e7320 00                          ons .           
 ```
 
-As you can see above, modinfo is parsing the .modinfo section embedded within the module file to present the details of the module. Example 8.16, “Putting module info into sections” shows how one field, the "author" is put into the module. The code mostly comes from include/linux/module.h.
+如上所示，modinfo正在解析模块文件中嵌入的.modinfo段，以显示模块的详细信息。例8.16“将模块信息放入段”展示了如何将“author”字段放入模块中。代码主要来自include/linux/module.h。
 
-> Example 8.16. Putting module info into sections
+
+> 8.16的例子。将模块信息分成几个部分
 
 ```
   1 /*
@@ -796,14 +891,16 @@ As you can see above, modinfo is parsing the .modinfo section embedded within th
     MODULE_AUTHOR("Your Name <your@name.com>");
 ```
 
-At first, this looks like a macro nightmare, but it can be unravelled step by step. Starting at the bottom, we see that MODULE_AUTHOR is a wrapper around the more generic `__MODULE_INFO` macro, which is where most of the magic happens. There, we can see that we are building up a static const char [] variable to hold the string "author=Your Name `<your@name.com>`". The interesting thing to note is that the variable has an extra parameter `__attribute__((section(".modinfo")))` which is telling the compiler to not put this in the data section with all the other variables, but to stash it in its own ELF section called .modinfo. The other parameters stop the variable being optimised away because it looks unused and to ensure we pack the variables in next to each other by specifying the alignment.
+起初，这看起来像是一场宏观噩梦，但它可以逐步被解开。从底部开始，我们看到MODULE_AUTHOR是更通用的“__MODULE_INFO”宏的包装器，这是大多数魔术发生的地方。在这里，我们可以看到我们正在构建一个静态const char[]变量来保存字符串“author=Your Name ' '”。值得注意的是，这个变量有一个额外的参数`__attribute__((section(".modinfo")))`，它告诉编译器不要将它与所有其他变量一起放入数据部分，而是将其存储在名为.modinfo的ELF部分中。其他参数阻止了变量的优化，因为它看起来是未使用的，并且通过指定对齐方式确保我们将变量打包在一起。
 
-There is extensive use of stringification macros, which are rather arcane tricks used within the C pre-processor to ensure that strings and definitions can live together. The only other trick is the use of the `__COUNTER__` special define provided by gcc, which provides a unique, incrementing value each time it is called; this allows multiple MODULE_AUTHOR calls to in the one file and not end up with the same variable name.
 
-We can inspect the symbols placed in the final module to see the end result:
+大量使用了stringification宏，这是在C预处理器中使用的相当神秘的技巧，以确保字符串和定义可以共存。唯一的另一个技巧是使用gcc提供的`__COUNTER__` 特殊定义，它在每次调用时都提供一个惟一的递增值;这允许在一个文件中调用多个MODULE_AUTHOR，而不会以相同的变量名结束。
 
-> Example 8.17. Module symbols in .modinfo sections
 
+我们可以检查放置在最终模块中的符号，查看最终结果:
+
+
+> 8.17的例子。模块符号。modinfo部分
 ```
   1 $ objdump --syms ./fuse.ko | grep modinfo
     
@@ -825,12 +922,15 @@ We can inspect the symbols placed in the final module to see the end result:
     00000000000001e2 l     O .modinfo	000000000000002f __UNIQUE_ID_vermagic0
 ```
 
-### Linker Scripts
-In Example 8.7, “Sections ” we described how sections make up segments in the final output. It is the job of the linker to build these sections into segments; to achieve this it uses a linker script which describes where segments start, what sections go into them and various other parameters.
+### 链接器脚本
 
-Example 8.18, “The default linker script” shows an extract of the default linker script, which the linker will show when given its verbose flag via specifying -Wl,--verbose to gcc. The default script is built-in to the linker and is based on the standard API definitions to create working user-space programs for the building platform.
+在示例8.7中，我们描述了段如何在最终输出中组成部分。链接器的工作是将这些段构建成片段;为了实现这一点，它使用了一个链接器脚本，该脚本描述了段的起始位置、进入段的部分以及各种其他参数。
 
-> Example 8.18. The default linker script
+
+例8.18“默认链接器脚本”显示了默认链接器脚本的一个摘录，当链接器通过指定-Wl、-verbose到gcc来指定其详细标志时，将显示该脚本。默认脚本内置在链接器中，基于标准API定义为构建平台创建可用的用户空间程序。
+
+
+> 8.18的例子。默认链接器脚本
 
 ```
   1 $ gcc -Wl,--verbose -o test test.c
@@ -866,74 +966,99 @@ Example 8.18, “The default linker script” shows an extract of the default li
     ...
 ```
 
-You can roughly see how the linker script specifies things like starting locations and what sections to group into various segments. In the same way -Wl is used to pass the --verbose to the linker via gcc, customised linker scripts can be provided by flags. Regular user-space developers are unlikely to need to override the default linker script. However, often very customised applications such as kernel builds require customised linker scripts.
+您可以大致看到链接器脚本如何指定开始位置以及将哪些段分组到各个部分。与使用-Wl通过gcc将-verbose传递给链接器的方式相同，标记可以提供定制的链接器脚本。普通的用户空间开发人员不太可能需要覆盖默认的链接器脚本。然而，通常非常定制的应用程序(如内核构建)需要定制的链接器脚本。
 
-----
 
-[26] For a multi-threaded application, there would be duplicate entries for each thread running. The debugger will understand this, and it is how gdb implements the thread command to show and switch between threads.
+对于多线程应用程序，每个运行的线程都会有重复的条目。调试器会理解这一点，gdb就是这样实现线程命令来显示和在线程之间切换的。
 
-----
 
-## ABIs
-An ABI is a term you will hear a lot about when working with systems programming. We have talked extensively about API, which are interfaces the programmer sees to your code.
+## ABI
 
-ABI's refer to lower level interfaces which the compiler, operating system and, to some extent, processor, must agree on to communicate together. Below we introduce a number of concepts which are important to understanding ABI considerations.
+ABI是您在使用系统编程时经常听到的术语。我们已经详细讨论了API，它是程序员对代码的接口。
 
-### Byte Order
+
+ABI是指较低级别的接口，编译器、操作系统以及某种程度上的处理器必须同意这些接口进行通信。下面我们将介绍一些概念，这些概念对于理解ABI注意事项非常重要。
+
+
+### 字节顺序
+
 Endianess
 
-### Calling Conventions
 
-#### Passing parameters
+### 调用约定
 
-registers or stack?
 
-#### Function Descriptors
-On many architectures you must call a function through a function descriptor, rather than directly.
+###  #传递参数
 
-For example, on IA64 a function descriptor consists of two components; the address of the function (that being a 64 bit, or 8 byte value) and the address of the global pointer (gp). The ABI specifies that r1 should always contain the gp value for a function. This means that when you call a function, it is the callees job to save their gp value, set r1 to be the new value (from the function descriptor) and then call the function.
 
-This may seem like a strange way to do things, but it has very useful practical implications as you will see in the next chapter about global offset tables. On IA64 an add instruction can only take a maximum 22 bit immediate value[27]. An immediate value is one that is specified directly, rather than in a register (e.g. in add r1 + 100 100 is the immediate value).
+寄存器或堆栈?
 
-You might recognise 22 bits as being able to represent 4194304 bytes, or 4MB. Thus each function can directly offset into an area of memory 4MB big without having to take the penalty of loading any values into a register. If the compiler, linker and loader all agree on what the global pointer is pointing to (as specified in the ABI) performance can be improved by less loading.
 
-----
+###  #功能描述符
 
-[27] Technically this is because of the way IA64 bundles instructions. Three instructions are put into each bundle, and there is only enough room to keep a 22 bit value to keep the bundle together.
+在许多体系结构中，必须通过函数描述符调用函数，而不是直接调用函数。
 
-----
 
-## Starting a process
-We mentioned before that simply saying the program starts with the main() function is not quite true. Below we examine what happens to a typical dynamically linked program when it is loaded and run (statically linked programs are similar but different XXX should we go into this?).
+例如，在IA64上，函数描述符包含两个组件;函数的地址(64位或8字节值)和全局指针(gp)的地址。ABI指定r1应该总是包含一个函数的gp值。这意味着，当您调用一个函数时，调用函数的任务是保存它们的gp值，将r1设置为新值(来自函数描述符)，然后调用函数。
 
-Firstly, in response to an exec system call the kernel allocates the structures for a new process and reads the ELF file specified from disk.
 
-We mentioned that ELF has a program interpreter field, PT_INTERP, which can be set to 'interpret' the program. For dynamically linked applications that interpreter is the dynamic linker, namely ld.so, which allows some of the linking process to be done on the fly before the program starts.
+这看起来似乎是一种奇怪的方法，但它具有非常有用的实际意义，您将在下一章看到全局偏移表。在IA64上，添加指令只能接受最大的22位立即值[27]。立即值是直接指定的值，而不是在寄存器中指定的值(例如，在add r1 + 100100中是立即值)。
 
-In this case, the kernel also reads in the dynamic linker code, and starts the program from the entry point address as specified by it. We examine the role of the dynamic linker in depth in the next chapter, but suffice to say it does some setup like loading any libraries required by the application (as specified in the dynamic section of the binary) and then starts execution of the program binary at its entry point address (i.e. the _init function).
 
-### Kernel communication to programs
-The kernel needs to communicate some things to programs when they start up; namely the arguments to the program, the current environment variables and a special structure called the Auxiliary Vector or auxv (you can request the the dynamic linker show you some debugging output of the auxv by specifying the environment value LD_SHOW_AUXV=1).
+您可能认为22位可以表示4194304字节或4MB。因此，每个函数都可以直接偏移到4MB大的内存区域，而无需将任何值加载到寄存器中。如果编译器、链接器和加载器都同意全局指针指向什么(如ABI中指定的那样)，那么通过减少加载就可以提高性能。
 
-The arguments and environment at fairly straight forward, and the various incarnations of the exec system call allow you to specify these for the program.
 
-The kernel communicates this by putting all the required information on the stack for the newly created program to pick up. Thus when the program starts it can use its stack pointer to find the all the startup information required.
+从技术上讲，这是因为IA64捆绑指令的方式。在每个包中放入三个指令，并且只有足够的空间来保持一个22位的值来保持包在一起。
 
-The auxiliary vector is a special structure that is for passing information directly from the kernel to the newly running program. It contains system specific information that may be required, such as the default size of a virtual memory page on the system or hardware capabilities; that is specific features that the kernel has identified the underlying hardware has that userspace programs can take advantage of.
 
-### Kernel Library
-We mentioned previously that system calls are slow, and modern systems have mechanisms to avoid the overheads of calling a trap to the processor.
 
-In Linux, this is implemented by a neat trick between the dynamic loader and the kernel, all communicated with the AUXV structure. The kernel actually adds a small shared library into the address space of every newly created process which contains a function that makes system calls for you. The beauty of this system is that if the underlying hardware supports a fast system call mechanism the kernel (being the creator of the library) can use it, otherwise it can use the old scheme of generating a trap. This library is named linux-gate.so.1, so called because it is a gateway to the inner workings of the kernel.
+开始一个进程
 
-When the kernel starts the dynamic linker it adds an entry to the auxv called AT_SYSINFO_EHDR, which is the address in memory that the special kernel library lives in. When the dynamic linker starts it can look for the AT_SYSINFO_EHDR pointer, and if found load that library for the program. The program has no idea this library exists; this is a private arrangement between the dynamic linker and the kernel.
+我们之前提到过，简单地说程序从main()函数开始并不完全正确。下面我们将分析在加载和运行一个典型的动态链接程序时发生了什么(静态链接的程序是相似的，但是不同的XXX，我们应该对此进行讨论吗?)
 
-We mentioned that programmers make system calls indirectly through calling functions in the system libraries, namely libc. libc can check to see if the special kernel binary is loaded, and if so use the functions within that to make system calls. As we mentioned, if the kernel determines the hardware is capable, this will use the fast system call method.
 
-### Starting the program
-Once the kernel has loaded the interpreter it passes it to the entry point as given in the interpreter file (note will not examine how the dynamic linker starts at this stage; see Chapter 9, Dynamic Linking for a full discussion of dynamic linking). The dynamic linker will jump to the entry point address as given in the ELF binary.
+首先，为了响应exec系统调用，内核为新进程分配结构并从磁盘读取指定的ELF文件。
 
-> Example 8.19. Disassembley of program startup
+
+我们提到ELF有一个程序解释器字段PT_INTERP，它可以被设置为“解释”程序。对于动态链接的应用程序，解释器是动态链接器，也就是ld.so，它允许在程序启动之前动态地完成一些链接过程。
+
+
+在这种情况下，内核还读取动态链接器代码，并按照它指定的入口点地址启动程序。我们检查的作用深度动态链接器在下一章,但足以说等设置加载应用程序所需的任何库中指定(二进制)的动态部分,然后开始执行程序的二进制的入口点地址(即_init函数)。
+
+
+与程序的内核通信
+
+内核需要在程序启动时与程序进行通信;即程序的参数、当前环境变量和称为辅助向量或auxv的特殊结构(您可以通过指定环境值LD_SHOW_AUXV=1请求动态链接器显示auxv的一些调试输出)。
+
+
+参数和环境非常直接，exec系统调用的各种形式允许您为程序指定这些参数。
+
+
+内核通过将所有需要的信息放在堆栈上进行通信，以便新创建的程序接收这些信息。因此，当程序启动时，它可以使用它的堆栈指针来查找所需的所有启动信息。
+
+
+辅助向量是一种特殊的结构，用于将信息直接从内核传递到新运行的程序。它包含可能需要的系统特定信息，例如系统上虚拟内存页面的默认大小或硬件功能;这是内核识别的特定特性，用户空间程序可以利用底层硬件。
+
+### 内核库
+
+我们在前面提到过，系统调用很慢，现代系统具有避免调用处理器陷阱的开销的机制。
+
+
+在Linux中，这是通过动态加载器和内核之间的一个巧妙的技巧实现的，这些技巧都与AUXV结构通信。内核实际上是在每个新创建的进程的地址空间中添加了一个小的共享库，其中包含一个为您进行系统调用的函数。这个系统的美妙之处在于，如果底层硬件支持快速系统调用机制，内核(作为库的创建者)可以使用它，否则它可以使用生成陷阱的旧方案。这个库被命名为linux-gate。之所以叫它，是因为它是通向内核内部工作的通道。
+
+
+当内核启动动态链接器时，它向auxv添加一个名为AT_SYSINFO_EHDR的条目，这是内存中的地址，特殊的内核库就位于这个地址中。当动态链接器启动时，它可以查找AT_SYSINFO_EHDR指针，如果找到，则为程序加载该库。程序不知道这个库存在;这是动态链接器和内核之间的私有安排。
+
+
+我们提到程序员通过调用系统库中的函数间接地进行系统调用，即libc。libc可以检查是否加载了特殊的内核二进制文件，如果是，则使用其中的函数进行系统调用。如前所述，如果内核确定硬件的能力，这将使用快速系统调用方法。
+
+
+启动程序
+
+一旦内核加载了解释器，它就会把它传递到解释器文件中给出的入口点(注意，这里不会检查动态链接器是如何启动的;有关动态链接的完整讨论，请参阅第9章，动态链接)。动态链接器将跳转到ELF二进制文件中给出的入口地址。
+
+
+> 8.19的例子。反汇编程序启动
 
 ```
   1 $ cat test.c
@@ -1000,17 +1125,22 @@ Once the kernel has loaded the interpreter it passes it to the entry point as gi
      [...]
 ```
 
-Above we investigate the very simplest program. Using readelf we can see that the entry point is the _start function in the binary. At this point we can see in the disassembley some values are pushed onto the stack. The first value, 0x8048400 is the __libc_csu_fini function; 0x8048390 is the __libc_csu_init and then finally 0x8048368, the main() function. After this the value __libc_start_main function is called.
+上面我们研究了最简单的程序。使用readelf，我们可以看到入口点是二进制文件中的_start函数。此时，我们可以在反汇编层看到一些值被推到堆栈上。第一个值0x8048400是 `__libc_csu_fini` 函数;0x8048390是`__libc_csu_init`，最后是0x8048368, main()函数。然后调用`__libc_start_main`函数。
 
-__libc_start_main is defined in the glibc sources sysdeps/generic/libc-start.c. The file function is quite complicated and hidden between a large number of defines, as it needs to be portable across the very wide number of systems and architectures that glibc can run on. It does a number of specific things related to setting up the C library which the average programmer does not need to worry about. The next point where the library calls back into the program is to handle init code.
 
-init and fini are two special concepts that call parts of code in shared libraries that may need to be called before the library starts or if the library is unloaded respectively. You can see how this might be useful for library programmers to setup variables when the library is started, or to clean up at the end. Originally the functions _init and _fini were looked for in the library; however this became somewhat limiting as everything was required to be in these functions. Below we will examine just how the init/fini process works.
+`__libc_start_main`是在glibc源sysdeps/generic/libc-start.c中定义的。文件函数非常复杂，隐藏在大量定义之间，因为它需要在glibc可以运行的非常广泛的系统和体系结构之间进行移植。它做了许多与建立C库相关的具体事情，而这是一般程序员不需要担心的。库回调到程序中的下一个点是处理init代码。
 
-At this stage we can see that the __libc_start_main function will receive quite a few input paramaters on the stack. Firstly it will have access to the program arguments, environment variables and auxiliary vector from the kernel. Then the initalization function will have pushed onto the stack addresses for functions to handle init, fini, and finally the address of the main function itself.
 
-We need some way to indicate in the source code that a function should be called by init or fini. With gcc we use attributes to label two functions as constructors and destructors in our main program. These terms are more commonly used with object oriented languages to describe object life cycles.
+init和fini是两个特殊的概念，它们分别调用共享库中可能需要在库启动之前或库被卸载时调用的代码部分。您可以看到，对于库程序员来说，在库启动时设置变量或者在库结束时清理变量是非常有用的。最初在库中查找函数_init和_fini;然而，由于在这些函数中所有的东西都是必需的，这就有点限制了。下面我们将研究init/fini过程是如何工作的。
 
-> Example 8.20. Constructors and Destructors
+
+在这个阶段，我们可以看到`__libc_start_main`函数将在堆栈上接收到相当多的输入参数。首先，它可以访问内核中的程序参数、环境变量和辅助向量。然后，初始化函数将被推送到堆栈地址，以便函数处理init、fini，最后是主函数本身的地址。
+
+
+我们需要在源代码中指明函数应该由init或fini调用。在gcc中，我们使用属性在主程序中将两个函数标记为构造函数和析构函数。这些术语通常与面向对象语言一起用于描述对象生命周期。
+
+
+> 8.20的例子。构造函数和析构函数
 
 ```
   1 $ cat test.c
@@ -1132,12 +1262,16 @@ We need some way to indicate in the source code that a function should be called
      8049528 ffffffff 98830408 00000000           ............
 ```
 
-The last value pushed onto the stack for the __libc_start_main was the initialisation function __libc_csu_init. If we follow the call chain through from __libc_csu_init we can see it does some setup and then calls the _init function in the executable. The _init function eventually calls a function called __do_global_ctors_aux. Looking at the disassembley of this function we can see that it appears to start at address 0x804952c and loop along, reading an value and calling it. We can see that this starting address is in the .ctors section of the file; if we have a look inside this we see that it contains the first value -1, a function address (in big endian format) and the value zero.
+__libc_start_main的最后一个推入堆栈的值是初始化函数__libc_csu_init。如果我们沿着__libc_csu_init的调用链，我们可以看到它做了一些设置，然后在可执行文件中调用_init函数。_init函数最终调用一个名为__do_global_ctors_aux的函数。查看这个函数的反汇编层，我们可以看到它似乎从地址0x804952c开始循环，读取一个值并调用它。我们可以看到这个起始地址在文件的.ctors段;如果我们深入查看，我们会发现它包含第一个值-1，一个函数地址(大端字节格式)和值0。
 
-The address in big endian format is 0x08048398, or the address of program_init function! So the format of the .ctors section is firstly a -1, and then the address of functions to be called on initialisation, and finally a zero to indicate the list is complete. Each entry will be called (in this case we only have the one function).
 
-Once __libc_start_main has completed with the _init call it finally calls the main() function! Remember that it had the stack setup initially with the arguments and environment pointers from the kernel; this is how main gets its argc, argv[], envp[] arguments. The process now runs and the setup phase is complete.
+大endian格式的地址是0x08048398，也就是program_init函数的地址!因此，.ctors段的格式首先是-1，然后是初始化时要调用的函数地址，最后是一个0表示列表已经完成。每个条目都将被调用(在本例中，我们只有一个函数)。
 
-A similar process is enacted with the .dtors for destructors when the program exits. __libc_start_main calls these when the main() function completes.
 
-As you can see, a lot is done before the program gets to start, and even a little after you think it is finished!
+一旦__libc_start_main完成了_init调用，它最终会调用main()函数!请记住，它最初是使用内核的参数和环境指针进行堆栈设置的;这就是main获取argc, argv[]， envp[]参数的方式。现在运行这个过程，设置阶段就完成了。
+
+
+当程序退出时，用.dtors实现了一个类似的过程。__libc_start_main在main()函数完成时调用这些函数。
+
+
+正如您所看到的，在程序开始之前已经做了很多事情，甚至在您认为它已经完成之后也做了一点!

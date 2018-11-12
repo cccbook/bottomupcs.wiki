@@ -1,80 +1,118 @@
-# Chapter 7. The Toolchain
+# 第7章。工具链
 
-## Compiled v Interpreted Programs
 
-### Compiled Programs
-So far we have discussed how a program is loaded into virtual memory, started as a process kept track of by the operating system and interacts with via system calls.
+编译v解释程序
 
-A program that can be loaded directly into memory needs to be in a straight binary format. The process of converting source code, written in a language such as C, to a binary file ready to be executed is called compiling. Not surprisingly, the process is done by a compiler; the most widespread example being gcc.
 
-### Interpreted programs
-Compiled programs have some disadvantages for modern software development. Every time a developer makes a change, the compiler must be invoked to recreate the executable file. It is a logical extension to design a compiled program that can read another program listing and execute the code line by line.
+### 编译程序
 
-We call this type of compiled program a interpreter because it interprets each line of the input file and executes it as code. This way the program does not need to be compiled, and any changes will be seen the next time the interpreter runs the code.
+到目前为止，我们已经讨论了如何将程序加载到虚拟内存中，作为操作系统跟踪并通过系统调用与之交互的进程启动。
 
-For their convenience, interpreted programs usually run slower than a compiled counterpart. The overhead in the program reading and interpreting the code each time is only encountered once for a compiled program, whilst an interpreted program encounters it each time it is run.
 
-But interpreted languages have many positive aspects. Many interpreted languages actually run in a virtual machine that is abstracted from the underlying hardware. Python and Perl 6 are languages that implement a virtual machine that interpreted code runs on.
+可以直接加载到内存中的程序需要采用直接的二进制格式。将用C等语言编写的源代码转换为二进制文件以便执行的过程称为编译。毫不奇怪，这个过程是由编译器完成的;最普遍的例子是gcc。
 
-### Virtual Machines
-A compiled program is completely dependent on the hardware of the machine it is compiled for, since it must be able to simply be copied to memory and executed. A virtual machine is an abstraction of hardware into software.
 
-For example, Java is a hybrid language that is partly compiled and partly interpreted. Java code is complied into a program that runs inside a Java Virtual Machine or more commonly referred to as a JVM. This means that a compiled program can run on any hardware that has a JVM written for it; so called write one, run anywhere.
+### 解释程序
 
-## Building an executable
-When we talk about the compiler, there are actually three separate steps involved in creating the executable file.
+编译程序对于现代软件开发有一些缺点。每当开发人员进行更改时，必须调用编译器重新创建可执行文件。它是一个逻辑扩展，可以设计一个编译程序，它可以读取另一个程序列表并逐行执行代码。
 
-1. Compiling
-2. Assembling
-3. Linking
 
-The components involved in this process are collectively called the toolchain because the tools chain the output of one to the input of the other to create the final output.
+我们称这种类型的编译程序为解释器，因为它解释输入文件的每一行，并将其作为代码执行。这样，程序就不需要编译，并且在解释器下一次运行代码时将看到任何更改。
 
-Each link in the chain takes the source code progressively closer to being binary code suitable for execution.
 
-## Compiling
+为了方便起见，解释程序的运行速度通常比编译程序慢。程序每次读取和解释代码时的开销仅在编译程序中遇到一次，而解释程序每次运行时都遇到一次。
 
-### The process of compiling
 
-The first step of compiling a source file to an executable file is converting the code from the high level, human understandable language to assembly code. We know from previous chapters than assembly code works directly with the instructions and registers provided by the processor.
+但是解释语言有很多积极的方面。许多解释语言实际上是在从底层硬件抽象出来的虚拟机上运行的。Python和Perl 6是实现解释代码运行的虚拟机的语言。
 
-The compiler is the most complex step of process for a number of reasons. Firstly, humans are very unpredictable and have their source code in many different forms. The compiler is only interested the actual code, however humans need things like comments and whitespace (spaces, tabs, indents, etc) to understand code. The process that the compiler takes to convert the human-written source code to its internal representation is called parsing.
 
-### C code
-With C code, there is actually a step before parsing the source code called the pre-processor. The pre-processor is at its core a text replacement program. For example, any variable declared as #define variable text will have variable replaced with text. This preprocessed code is then passed into the compiler.
+### 虚拟机
 
-### Syntax
-Any computing language has a particular syntax that describes the rules of the language. Both you and the compiler know the syntax rules, and all going well you will understand each other. Humans, being as they are, often forget the rules or break them, leading the compiler to be unable to understand your intentions. For example, if you were to leave the closing bracket off a if condition, the compiler does not know where the actual conditional is.
+编译后的程序完全依赖于它所编译的机器的硬件，因为它必须能够简单地复制到内存中并执行。虚拟机是将硬件抽象为软件。
 
-Syntax is most often described in Backus-Naur Form (BNF)[21] which is a language with which you can describe languages!
 
-### Assembly Generation
-The job of the compiler is to translate the higher level language into assembly code suitable for the target being compiled for. Obviously each different architecture has a different instruction set, different numbers of registers and different rules for correct operation.
+例如，Java是一种混合语言，部分编译，部分解释。Java代码被编译成运行在Java虚拟机或更通常称为JVM中的程序。这意味着编译后的程序可以在任何为其编写JVM的硬件上运行;所谓写一个，到处跑。
 
-### Alignment
+## 构建可执行文件
 
-> Figure 7.1. Alignment
+当我们讨论编译器时，实际上涉及到创建可执行文件的三个独立步骤。
+
+
+1。编译
+
+2。组装
+
+3.链接
+
+
+这个过程中涉及的组件统称为工具链，因为工具将其中一个的输出链到另一个的输入，以创建最终的输出。
+
+
+链中的每个链接使源代码逐渐接近适合执行的二进制代码。
+
+
+## 编译
+
+
+编译过程
+
+
+将源文件编译为可执行文件的第一步是将代码从高级的、可理解的语言转换为汇编代码。从前几章我们知道汇编代码直接与处理器提供的指令和寄存器工作。
+
+
+由于许多原因，编译器是过程中最复杂的步骤。首先，人类是非常不可预测的，他们的源代码有很多不同的形式。编译器只对实际代码感兴趣，但是人们需要注释和空格(空格、制表符、缩进等)来理解代码。编译器将人工编写的源代码转换为其内部表示的过程称为解析。
+
+
+###  C代码
+
+对于C代码，在解析被称为预处理程序的源代码之前实际上有一个步骤。预处理程序的核心是文本替换程序。例如，任何声明为#define变量文本的变量都将被替换为文本。然后将这些经过预处理的代码传递给编译器。
+
+
+### 语法
+
+任何计算语言都有描述语言规则的特定语法。您和编译器都知道语法规则，一切顺利的话，您就会相互理解。人类，就像他们一样，经常忘记或打破规则，导致编译器无法理解你的意图。例如，如果要在if条件外保留右括号，编译器就不知道实际的条件在哪里。
+
+
+语法通常用Backus-Naur形式(BNF)[21]来描述，[21]是一种可以用来描述语言的语言!
+
+### 组装的一代
+
+编译器的工作是将高级语言转换成适合编译目标的汇编代码。显然，每个不同的体系结构都有不同的指令集、不同的寄存器数量和不同的正确操作规则。
+
+
+### 对齐
+
+
+> 图7.1。对齐
 
 ![](http://www.bottomupcs.com/chapter06/figures/alignment.png)
 
-> CPU's can generally only load values into registers from memory on specific alignments. Unaligned loads lead to, at best, performance degradation.
+> CPU通常只能在特定的对齐方式下将值从内存加载到寄存器中。未对齐的负载最多会导致性能下降。
 
 
-Alignment of variables in memory is an important consideration for the compiler. Systems programmers need to be aware of alignment constraints to help the compiler create the most efficient code it can.
 
-CPUs can generally not load a value into a register from an arbitrary memory location. It requires that variables be aligned on certain boundaries. In the example above, we can see how a 32 bit (4 byte) value is loaded into a register on a machine that requires 4 byte alignment of variables.
+内存中变量的对齐是编译器需要考虑的一个重要问题。系统程序员需要知道对齐约束，以帮助编译器创建它能创建的最高效的代码。
 
-The first variable can be directly loaded into a register, as it falls between 4 byte boundaries. The second variable, however, spans the 4 byte boundary. This means that at minimum two loads will be required to get the variable into a single register; firstly the lower half and then the upper half.
 
-Some architectures, such as x86, can handle unaligned loads in hardware and the only symptoms will be lower performance as the hardware does the extra work to get the value into the register. Others architectures can not have alignment rules violated and will raise an exception which is generally caught by the operating system which then has to manually load the register in parts, causing even more overheads.
+cpu通常不能从任意内存位置将值加载到寄存器中。它要求变量在一定的边界上对齐。在上面的示例中，我们可以看到如何将32位(4字节)的值加载到需要对变量进行4字节对齐的机器上的寄存器中。
 
-### Structure Padding
 
-Programmers need to consider alignment especially when creating structs. Whilst the compiler knows the alignment rules for the architecture it is building for, at times programmers can cause sub-optimal behaviour.
+第一个变量可以直接加载到寄存器中，因为它位于4字节边界之间。然而，第二个变量跨越了4字节边界。这意味着至少需要两次负载才能将变量放入一个寄存器中;首先是下半部分，然后是上半部分。
 
-The C99 standard only says that structures will be ordered in memory in the same order as they are specified in the declaration, and that in an array of structures all elements will be the same size.
 
-> Example 7.1. Struct padding example
+有些体系结构，比如x86，可以在硬件中处理未对齐的负载，唯一的症状是性能降低，因为硬件要做额外的工作才能将值放入寄存器。其他体系结构不能违反对齐规则，并且会引发一个异常，操作系统通常会捕获该异常，然后不得不手动加载部分寄存器，从而导致更多的开销。
+
+
+### 结构填充
+
+
+程序员需要考虑对齐，尤其是在创建结构时。虽然编译器知道它所构建的体系结构的对齐规则，但有时程序员会导致次优行为。
+
+
+C99标准只是说，结构在内存中按照声明中指定的顺序排列，而在结构数组中，所有元素的大小都相同。
+
+
+> 7.1的例子。结构体填充例子
 
 ```
 $ cat struct.c
@@ -116,35 +154,48 @@ $ ./struct-packed
 ```
 
 
-In the example above, we contrive a structure that has two bytes (chars followed by a 4 byte integer. The compiler pads the structure as below.
+在上面的例子中，我们设计了一个有两个字节(字符后面跟着一个4字节整数)的结构。编译器对结构进行如下填充。
 
-> Figure 7.2. Alignment
+
+> 图7.2。对齐
 
 ![](http://www.bottomupcs.com/chapter06/figures/padding.png)
 
-> The compiler pads the structure to align the integer on a 4 byte boundary.
+编译器对结构进行填充，使其在4字节边界上对齐整数。
 
 
-In the other example we direct the compiler not to pad structures and correspondingly we can see that the integer starts directly after the two chars.
 
-### Cache line alignment
-We talked previously about aliasing in the cache, and how several addresses may map to the same cache line. Programmers need to be sure that when they write their programs they do not cause bouncing of cache lines.
+在另一个示例中，我们指示编译器不要填充结构，相应地，我们可以看到整数在两个字符之后直接开始。
 
-This situation occurs when a program constantly accesses two areas of memory that map to the same cache line. This effectively wastes the cache line, as it gets loaded in, used for a short time and then must be kicked out and the other cache line loaded into the same place in the cache.
 
-Obviously if this situation repeats the performance will be significantly reduced. The situation would be relieved if the conflicting data was organised in slightly different ways to avoid the cache line conflict.
+### 高速缓存线对齐
 
-One possible way to detect this sort of situation is profiling. When you profile your code you "watch" it to analyse what code paths are taken and how long they take to execute. With profile guided optimisation (PGO) the compiler can put special extra bits of code in the first binary it builds, which runs and makes a record of the branches taken, etc. You can then recompile the binary with the extra information to possibly create a better performing binary. Otherwise the programmer can look at the output of the profile and possibly detect situations such as cache line bouncing. (XXX somewhere else?)
+我们之前讨论过缓存中的混叠，以及几个地址如何映射到同一个缓存线。程序员需要确保在编写程序时不会导致缓存线路的反弹。
 
-### Space - Speed Trade off
-What the compiler has done above is traded off using some extra memory to gain a speed improvement in running our code. The compiler knows the rules of the architecture and can make decisions about the best way to align data, possibly by trading off small amounts of wasted memory for increased (or perhaps even just correct) performance.
 
-Consequently as a programmer you should never make assumptions about the way variables and data will be laid out by the compiler. To do so is not portable, as a different architecture may have different rules and the compiler may make different decisions based on explicit commands or optimisation levels.
+当程序不断访问映射到同一高速缓存线路的两个内存区域时，就会出现这种情况。这有效地浪费了高速缓存线，因为它被加载，在短时间内使用，然后必须被踢出，而另一条高速缓存线加载到缓存中的相同位置。
 
-### Making Assumptions
-Thus, as a C programmer you need to be familiar with what you can assume about what the compiler will do and what may be variable. What exactly you can assume and can not assume is detailed in the C99 standard; if you are programming in C it is certainly worth the investment in becoming familiar with the rules to avoid writing non-portable or buggy code.
 
-> Example 7.2. Stack alignment example
+显然，如果这种情况重复发生，性能将显著降低。如果以稍微不同的方式组织冲突的数据以避免缓存线冲突，情况将会得到缓解。
+
+
+检测这种情况的一种可能的方法是剖析。当您分析您的代码时，您要“观察”它，以分析需要哪些代码路径以及它们需要多长时间才能执行。使用配置文件引导优化(PGO)，编译器可以在它构建的第一个二进制文件中添加特殊的额外代码，该二进制文件运行并记录所获取的分支，等等。然后，您可以使用额外的信息重新编译二进制文件，以创建性能更好的二进制文件。否则，程序员可以查看概要文件的输出，并可能检测到诸如缓存线反弹之类的情况。(XXX其他地方?)
+
+
+### 空间-速度交换
+
+编译器在上面所做的工作是通过使用一些额外的内存来获得运行代码的速度改进。编译器知道体系结构的规则，并且能够决定最佳的数据对齐方式，可能通过牺牲少量的内存浪费来提高(或者甚至只是纠正)性能。
+
+
+因此，作为一名程序员，您永远不应该对编译器布局变量和数据的方式做出假设。这样做是不可移植的，因为不同的体系结构可能有不同的规则，编译器可能根据显式命令或优化级别做出不同的决策。
+
+
+### 做出假设
+
+因此，作为一名C程序员，您需要熟悉关于编译器将要做什么以及什么是变量的假设。C99标准中详细列出了您可以假设和不能假设的具体内容;如果您正在用C编程，那么为了避免编写不可移植的或有bug的代码，熟悉规则当然是值得的。
+
+
+> 7.2的例子。堆栈对齐的例子
 
 ```
 $ cat stack.c
@@ -176,16 +227,21 @@ $ ./stack-4.0
 diff 4
 ```
 
-In the example above, taken from an Itanium machine, we can see that the padding and alignment of the stack has changed considerably between gcc versions. This type of thing is to be expected and must be considered by the programmer.
+在上面的示例中，我们从一台安腾计算机中看到，在gcc版本之间，堆栈的填充和对齐方式发生了很大的变化。这种类型的事情是预期的，并且必须由程序员考虑。
 
-Generally you should ensure that you do not make assumptions about the size of types or alignment rules.
 
-### C Idioms with alignment
-There are a few common sequences of code that deal with alignment; generally most programs will consider it in some ways. You may see these "code idioms" in many places outside the kernel when dealing with programs that deal with chunks of data in some form or another, so it is worth investigating.
+通常，您应该确保不对类型的大小或对齐规则进行假设。
 
-We can take some examples from the Linux kernel, which often has to deal with alignment of pages of memory within the system.
 
-> Example 7.3. Page alignment manipulations
+### 带对齐的习惯用法
+
+有一些处理对齐的普通代码序列;一般来说，大多数程序会在某些方面考虑它。在处理以某种形式处理数据块的程序时，您可能会在内核之外的许多地方看到这些“代码习惯用法”，因此值得研究。
+
+
+我们可以从Linux内核中获得一些例子，Linux内核经常需要处理系统内内存页面的对齐问题。
+
+
+> 7.3的例子。页面对齐操作
 
 ```c
 [ include/asm-ia64/page.h ]
@@ -211,95 +267,145 @@ We can take some examples from the Linux kernel, which often has to deal with al
 ```
 
 
-Above we can see that there are a number of different options for page sizes within the kernel, ranging from 4KB through 64KB.
+在上面的示例中，我们从一台安腾计算机中看到，在gcc版本之间，堆栈的填充和对齐方式发生了很大的变化。这种类型的事情是预期的，并且必须由程序员考虑。
 
-The PAGE_SIZE macro is fairly self explanatory, giving the current page size selected within the system by shifting a value of 1 by the shift number given (remember, this is the equivalent of saying 2n where n is the PAGE_SHIFT).
 
-Next we have a definition for PAGE_MASK. The PAGE_MASK allows us to find just those bits that are within the current page, that is the offset of an address within its page.
+通常，您应该确保不对类型的大小或对齐规则进行假设。
 
-XXX continue short discussion
 
-### Optimisation
-Once the compiler has an internal representation of the code, the really interesting part of the compiler starts. The compiler wants to find the most optimised assembly language output for the given input code. This is a large and varied problem and requires knowledge of everything from efficient algorithms based in computer science to deep knowledge about the particular processor the code is to be run on.
+### 带对齐的习惯用法
 
-There are some common optimisations the compiler can look at when generating output. There are many, many more strategies for generating the best code, and it is always an active research area.
+有一些处理对齐的普通代码序列;一般来说，大多数程序会在某些方面考虑它。在处理以某种形式处理数据块的程序时，您可能会在内核之外的许多地方看到这些“代码习惯用法”，因此值得研究。
 
-### General Optimising
-The compiler can often see that a particular piece of code can not be used and so leave it out optimise a particular language construct into something smaller with the same outcome.
 
-### Unrolling loops
-If code contains a loop, such as a for or while loop and the compiler has some idea how many times it will execute, it may be more efficient to unroll the loop so that it executes sequentially. This means that instead of doing the inside of the loop and then branching back to the start to do repeat the process, the inner loop code is duplicated to be executed again.
+我们可以从Linux内核中获得一些例子，Linux内核经常需要处理系统内内存页面的对齐问题。
 
-Whilst this increases the size of the code, it may allow the processor to work through the instructions more efficiently as branches can cause inefficiencies in the pipeline of instructions coming into the processor.
 
-### Inlining functions
-Similar to unrolling loops, it is possible to put embed called functions within the callee. The programmer can specify that the compiler should try to do this by specifying the function as inline in the function definition. Once again, you may trade code size for sequentially in the code by doing this.
+在上面，我们可以看到内核中有许多不同的页面大小选项，范围从4KB到64KB不等。
 
-### Branch Prediction
-Any time the computer comes across an if statement there are two possible outcomes; true or false. The processor wants to keep its incoming pipes as full as possible, so it can not wait for the outcome of the test before putting code into the pipeline.
 
-Thus the compiler can make a prediction about what way the test is likely to go. There are some simple rules the compiler can use to guess things like this, for example if (val == -1) is probably not likely to be true, since -1 usually indicates an error code and hopefully that will not be triggered too often.
+PAGE_SIZE宏很容易解释，通过将值1转换为给定的移位数(记住，这相当于说2n，其中n是PAGE_SHIFT)，给出系统中选择的当前页面大小。
 
-Some compilers can actually compile the program, have the user run it and take note of which way the branches go under real conditions. It can then re-compile it based on what it has seen.
 
-----
+接下来是PAGE_MASK的定义。PAGE_MASK允许我们找到当前页面中的那些位，即页面中地址的偏移量。
 
-[21] In fact the most common form is Extended Backus-Naur Form, or EBNF, as it allows some extra rules which are more suitable for modern languages.
 
-----
+XXX继续简短讨论
 
-## Assembler
 
-The assembly code outputted by the compiler is still in a human readable form, should you know the specifics of the assembly code for the processor. Developers will often take a peek at the assembly output to manually check that the code is the most optimised or to discover any bugs in the compiler (this is more common than one might think, especially when the compiler is being very aggressive with optimisations).
+### 优化
 
-The assembler is a more mechanical process of converting the assembly code into a binary form. Essentially, the assembler keeps a large table of each possible instruction and its binary counterpart (called an op code for operation code). It combines these opcodes with the registers specified in the assembly to produce a binary output file.
+一旦编译器有了代码的内部表示，编译器真正有趣的部分就开始了。编译器希望为给定的输入代码找到最优化的汇编语言输出。这是一个大而复杂的问题，需要从基于计算机科学的高效算法到运行代码的特定处理器的深入知识的所有知识。
 
-This code is called object code and, at this stage, is not executable. Object code is simply a binary representation of specific input source code file. Good programming practice dictates that a programmer should not "put all the eggs in one basket" by placing all your source code in one file.
 
-## Linker
-Often in a large program, you will separate out code into multiple files to keep related functions together. Each of these files can be compiled into object code: but your final goal is to create a single executable! There needs to be some way combining each of these object files into a single executable. We call this linking.
+在生成输出时，编译器可以查看一些常见的优化。有很多很多的策略来生成最好的代码，并且它总是一个活跃的研究领域。
 
-Note that even if your program does fit in one file it still needs to be linked against certain system libraries to operate correctly. For example, the printf call is kept in a library which must be combined with your executable to work. So although you do not explicitly have to worry about linking in this case, there is most certainly still a linking process happening to create your executable.
 
-In the following sections we explain some terms essential to understanding linking.
+### 一般优化
 
-### Symbols
-Variables and functions all have names in source code which we refer to them by. One way of thinking of a statement declaring a variable int a is that you are telling the compiler "set aside some memory of sizeof(int) and from now on when I use a it will refer to this allocated memory. Similarly a function says "store this code in memory, and when I call function() jump to and execute this code".
+编译器常常可以看到某段代码不能被使用，因此将它排除在外，将特定的语言结构优化为具有相同结果的更小的结构。页面对齐操作
 
-In this case, we call a and function symbols since they are a symbolic representation of an area of memory.
+### 展开循环
 
-Symbols help humans to understand programming. You could say that the primary job of the compilation process is to remove symbols -- the processor doesn't know what a represents, all it knows is that it has some data at a particular memory address. The compilation process needs to convert a += 2 to something like "increment the value in memory at 0xABCDE by 2.
+如果代码包含一个循环(例如for循环或while循环)，并且编译器知道它将执行多少次，那么展开循环以便按顺序执行可能会更有效。这意味着，与其在循环内部执行，然后分支回开始执行重复的过程，不如复制内部循环代码，以便再次执行。
 
-### Symbol Visibility
-In some C programs, you may have seen the terms static and extern used with variables. These modifiers can effect what we call the visibility of symbols.
 
-Imagine you have split up your program in two files, but some functions need to share a variable. You only want one definition (i.e. memory location) of the shared variable (otherwise it wouldn't be shared!), but both files need to reference it.
+虽然这会增加代码的大小，但它可能允许处理器更有效地处理指令，因为分支可能会导致进入处理器的指令管道的低效。
 
-To enable this, we declare the variable in one file, and then in the other file declare a variable of the same name but with the prefix extern. extern stands for external and to a human means that this variable is declared somewhere else.
 
-What extern says to a compiler is that it should not allocate any space in memory for this variable, and leave this symbol in the object code where it will be fixed up later. The compiler can not possibly know where the symbol is actually defined but the linkerdoes, since it is its job to look at all object files together and combine them into a single executable. So the linker will see the symbol left over in the second file, and say "I've seen that symbol before in file 1, and I know that it refers to memory location 0x12345". Thus it can modify the symbol value to be the memory value of the variable in the first file.
+### 内联函数
 
-static is almost the opposite of extern. It places restrictions on the visibility of the symbol it modifies. If you declare a variable with static that says to the compiler "don't leave any symbols for this in the object code". This means that when the linker is linking together object files it will never see that symbol (and so can't make that "I've seen this before!" connection). static is good for separation and reducing conflicts -- by declaring a variable static you can reuse the variable name in other files and not end up with symbol clashes. We say we are restricting the visibility of the symbol, because we are not allowing the linker to see it. Contrast this with a more visible symbol (one not declared with static) which can be seen by the linker.
+与展开循环类似，可以在被调用函数中插入被调用函数。程序员可以指定编译器通过在函数定义中内联指定函数来尝试这样做。同样，通过这样做，您可以在代码中按顺序交换代码大小。
 
-### The linking process
-Thus the linking process is really two steps; combining all object files into one executable file and then going through each object file to resolve any symbols. This usually requires two passes; one to read all the symbol definitions and take note of unresolved symbols and a second to fix up all those unresolved symbols to the right place.
 
-The final executable should end up with no unresolved symbols; the linker will fail with an error if there are any.[22]
+### 分支预测
 
-----
+当计算机遇到if语句时，有两种可能的结果;真或假。处理器希望它的输入管道尽可能的满，所以它不能在将代码放入管道之前等待测试的结果。
 
-[22] We call this static linking. Dynamic linking is a similar concept done at executable runtime, and is described a little later on.
 
-----
+因此，编译器可以预测测试可能进行的方式。编译器可以使用一些简单的规则来猜测这样的事情，例如如果(val == = -1)可能不是真的，因为-1通常表示错误代码，希望不会太频繁地触发它。
 
-## A practical example
-We can walk through the steps taken to build a simple application step by step.
 
-Note that when you type gcc that actually runs a driver program that hides most of the steps from you. Under normal circumstances this is exactly what you want, because the exact commands and options to get a real life working executable on a real system can be quite complicated and architecture specific.
+有些编译器实际上可以编译程序，让用户运行它，并记录分支在实际情况下的运行方式。然后，它可以根据所看到的重新编译它。
 
-We will show the compilation process with the two following examples. Both are C source files, one defined the main() function for the initial program entry point, and another declares a helper type function. There is one global variable too, just for illustration.
 
-> Example 7.4. Hello World
+> [21]实际上最常见的形式是扩展Backus-Naur形式，或EBNF，因为它允许一些额外的规则更适合现代语言。
+
+
+## 汇编
+
+
+如果您知道处理器的汇编代码的细节，那么编译器输出的汇编代码仍然是人类可读的形式。开发人员通常会查看程序集输出，以手动检查代码是否得到了最优化，或者发现编译器中的任何错误(这比人们可能认为的更常见，特别是当编译器在进行优化时)。
+
+
+汇编程序是将汇编代码转换成二进制形式的更机械的过程。从本质上讲，汇编器保存了一个包含每个可能的指令及其二进制对等物的大表(称为操作码的op代码)。它将这些操作码与程序集中指定的寄存器结合起来，以生成一个二进制输出文件。
+
+
+这个代码称为目标代码，在这个阶段，它是不可执行的。目标代码只是特定输入源代码文件的二进制表示形式。良好的编程实践表明，程序员不应该通过将所有源代码放在一个文件中来“孤注一掷”。
+
+
+## 链接器
+
+通常在大型程序中，您会将代码分离到多个文件中，以便将相关函数放在一起。这些文件都可以编译成目标代码:但是您的最终目标是创建一个可执行文件!需要以某种方式将这些目标文件组合成单个可执行文件。我们称之为链接。
+
+
+请注意，即使您的程序确实适合于一个文件，它仍然需要链接到某些系统库才能正确操作。例如，printf调用保存在一个库中，该库必须与可执行文件相结合才能工作。因此，虽然在这种情况下您不必显式地担心链接，但在创建您的可执行文件时，仍然会出现一个链接过程。
+
+
+在下面的部分中，我们将解释一些理解链接所必需的术语。
+
+
+### 符号
+
+变量和函数在源代码中都有名称，我们通过这些名称引用它们。声明变量int a的语句的一种方法是告诉编译器“预留一些sizeof(int)的内存，从现在开始当我使用a它将引用这个分配的内存。”类似地，一个函数说“将此代码存储在内存中，当我调用function()时，跳转到并执行此代码”。
+
+
+在本例中，我们将其称为and函数符号，因为它们是内存区域的符号表示。
+
+
+符号帮助人们理解编程。可以这样说，编译过程的主要工作是删除符号——处理器不知道a代表什么，它只知道在特定内存地址有一些数据。编译过程需要将a += 2转换为“将内存中的值在0xABCDE上增加2”。
+
+### 符号可见性
+
+在一些C程序中，您可能见过与变量一起使用的术语静态和extern。这些修饰符可以影响我们所说的符号的可见性。
+
+
+假设您已经将程序分割为两个文件，但是有些函数需要共享一个变量。您只需要共享变量的一个定义(即内存位置)(否则它不会被共享!)，但是两个文件都需要引用它。
+
+
+为了实现这一点，我们在一个文件中声明变量，然后在另一个文件中声明一个名称相同但前缀为extern的变量。extern代表外在的，对于人类而言，它意味着这个变量被声明在其他地方。
+
+
+extern对编译器说的是，它不应该在内存中为这个变量分配任何空间，而应该将这个符号留在目标代码中，以供日后修正。编译器不可能知道符号实际上是在哪里定义的，但是linkerdoes知道，因为它的工作是将所有对象文件放在一起，并将它们合并到一个可执行文件中。因此链接器将看到第二个文件中剩余的符号，并说“我以前在文件1中见过这个符号，我知道它引用内存位置0x12345”。因此，它可以将符号值修改为第一个文件中变量的内存值。
+
+
+静态几乎与extern相反。它对它修改的符号的可见性进行了限制。如果你声明了一个静态变量，告诉编译器“不要在目标代码中留下任何符号”。这意味着当链接器将对象文件链接在一起时，它将永远不会看到那个符号(因此不能使那个“我以前见过这个”连接)。静态有助于分离和减少冲突——通过声明变量静态，您可以在其他文件中重用变量名，而不会导致符号冲突。我们说我们限制了符号的可见性，因为我们不允许链接器看到它。与此形成对比的是，链接器可以看到一个更可见的符号(一个没有声明为static的符号)。
+
+
+### 链接过程
+
+因此链接过程实际上是两个步骤;将所有目标文件组合成一个可执行文件，然后遍历每个目标文件以解析任何符号。这通常需要两次传球;一个是读取所有符号定义并注意到未解决的符号，另一个是将所有未解决的符号修复到正确的位置。
+
+
+最终可执行文件应该没有未解决的符号;如果有链接器将失败并出现错误 [22]。
+
+
+> [22]我们称之为静态链接。动态链接是在可执行运行时执行的类似概念，稍后将对此进行描述。
+
+
+
+### 一个实际的例子
+
+我们可以逐步介绍构建一个简单应用程序所采取的步骤。
+
+
+请注意，当您键入gcc时，它实际上运行一个驱动程序，该程序对您隐藏了大部分步骤。在正常情况下，这正是您想要的，因为在实际系统上使用可执行文件的命令和选项可能非常复杂，并且是特定于体系结构的。
+
+
+我们将用下面两个示例展示编译过程。这两个都是C源文件，一个为初始程序入口点定义了main()函数，另一个声明了一个helper类型函数。还有一个全局变量，仅供举例。
+
+
+> 7.4的例子。你好，世界
 
 ```c
 #include <stdio.h>
@@ -321,7 +427,7 @@ int main(void)
 }
 ```
 
-> Example 7.5. Function Example
+> 7.5的例子。函数的例子
 
 ```c
 #include <stdio.h>
@@ -339,12 +445,15 @@ int function(char *input)
 ```
 
 
-### Compiling
-All compilers have an option to only execute the first step of compilation. Usually this is something like -S and the output will generally be put into a file with the same name as the input file but with a .s extension.
+### 编译
 
-Thus we can show the first step with gcc -S as illustrated in the example below.
+所有编译器都可以选择只执行编译的第一步。通常这是类似于-S的东西，输出通常被放入与输入文件同名但扩展名为.s的文件中。
 
-> Example 7.6. Compilation Example
+
+因此，我们可以使用gcc -S展示第一步，如下例所示。
+
+
+> 7.6的例子。编译示例
 
 ```
 ianw@lime:~/programs/csbu/wk7/code$ gcc -S hello.c
@@ -404,14 +513,18 @@ function:
 ```
 
 
-The assembly is a little to complex to fully describe, but you should be able to see where i is defined as a data4 (i.e. 4 bytes or 32 bits, the size of an int), where function is defined (function:) and a call to printf().
+这个程序集有点复杂，无法完全描述，但是您应该能够看到i被定义为data4(即4字节或32位，int大小)的位置，其中定义了函数(函数:)和对printf()的调用。
 
-We now have two assembly files ready to be assembled into machine code!
 
-### Assembly
-Assembly is a fairly straight forward process. The assembler is usually called as and takes arguments in a similar fashion to gcc
+我们现在有两个装配文件准备组装成机器代码!
 
-> Example 7.7. Assembly Example
+
+### 组装
+
+装配是一个相当直接的过程。汇编程序通常被称为as，并以与gcc类似的方式接受参数
+
+
+> 7.7的例子。组装的例子
 
 ```
 ianw@lime:~/programs/csbu/wk7/code$ as -o function.o function.s
@@ -421,11 +534,13 @@ function.c  function.o  function.s  hello.c  hello.o  hello.s
 ```
 
 
-After assembling we have object code, which is ready to be linked together into the final executable. You can usually skip having to use the assembler by hand by calling the compiler with -c, which will directly convert the input file to object code, putting it in a file with the same prefix but .o as an extension.
+装配完成后，我们就有了目标代码，可以链接到最终的可执行文件中。通过使用-c调用编译器，您通常可以跳过手动使用汇编器，编译器将直接将输入文件转换为目标代码，并将其放入具有相同前缀但扩展名为.o的文件中。
 
-We can't inspect the object code directly, as it is in a binary format (in future weeks we will learn about this binary format). However we can use some tools to inspect the object files, for example readelf --symbols will show us symbols in the object file.
 
-> Example 7.8. Readelf Example
+我们不能直接检查对象代码，因为它是二进制格式的(在以后的几周里，我们将学习这种二进制格式)。但是，我们可以使用一些工具来检查对象文件，例如readelf——符号将显示对象文件中的符号。
+
+
+> 7.8的例子。Readelf例子
 
 ```
 ianw@lime:~/programs/csbu/wk7/code$ readelf --symbols ./hello.o
@@ -469,22 +584,30 @@ Symbol table '.symtab' contains 14 entries:
 ```
 
 
-Although the output is quite complicated (again!) you should be able to understand much of it. For example
+尽管输出相当复杂(又一次!)，但您应该能够理解其中的大部分内容。例如
 
-In the output of hello.o have a look at the symbol with name i. Notice how it says it is LOCAL? That is because we declared it static and as such it has been flagged as being local to this object file.
 
-In the same output, notice that the global variable is defined as a GLOBAL, meaning that it is visible outside this file. Similarly the main() function is externally visible.
+在hello的输出中。看看这个名字为i的符号，注意它是如何表示本地的吗?这是因为我们声明它是静态的，因此它被标记为这个对象文件的本地文件。
 
-Notice that the function symbol (for the call to function() is left has UND or undefined. This means that it has been left for the linker to find the address of the function.
 
-Have a look at the symbols in the function.c file and how they fit into the output.
+在相同的输出中，请注意全局变量被定义为全局变量，这意味着它在这个文件之外可见。同样，main()函数在外部可见。
 
-Linking
-Actually invoking the linker, called ld, is a very complicated process on a real system (are you sick of hearing this yet?). This is why we leave the linking process up to gcc.
 
-But of course we can spy on what gcc is doing under the hood with the -v (verbose) flag.
+注意，函数符号(用于对函数()的调用)左有一个UND或undefined。这意味着它被留给链接器去查找函数的地址。
 
-> Example 7.9. Linking Example
+
+看看函数中的符号。c文件，以及它们如何适合输出。
+
+
+### 链接
+
+实际上，调用名为ld的链接器在实际系统上是一个非常复杂的过程(您已经听腻了吗?)这就是我们将链接过程留给gcc的原因。
+
+
+但是，当然，我们可以通过-v(详细)标志来监视gcc在幕后的活动。
+
+
+> 7.9的例子。链接的例子
 
 ```
 /usr/lib/gcc-lib/ia64-linux/3.3.5/collect2 -static 
@@ -506,31 +629,49 @@ function.o
 ```
 
 
-The first thing you notice is that a program called collect2 is being called. This is a simple wrapper around ld that is used internally by gcc.
+首先您会注意到一个名为collect2的程序正在被调用。这是gcc内部使用的一个简单的ld包装器。
 
-The next thing you notice is object files starting with crt being specified to the linker. These functions are provided by gcc and the system libraries and contain code required to start the program. In actuality, the main() function is not the first one called when a program runs, but a function called _start which is in the crt object files. This function does some generic setup which application programmers do not need to worry about.
 
-The path hierarchy is quite complicated, but in essence we can see that the final step is to link in some extra object files, namely
+您注意到的下一件事是对象文件，从指定链接器的crt开始。这些函数由gcc和系统库提供，包含启动程序所需的代码。实际上，main()函数不是程序运行时调用的第一个函数，而是crt对象文件中名为_start的函数。这个函数执行一些应用程序程序员不需要担心的通用设置。
 
-* crt1.o : provided by the system libraries (libc) this object file contains the _start function which is actually the first thing called within the program.
+
+路径层次结构相当复杂，但从本质上讲，我们可以看到最后一步是链接一些额外的对象文件，即
+
+
+* crt1.o:由系统库(libc)提供的这个对象文件包含_start函数，它实际上是程序中调用的第一个函数。
   crti.o : provided by the system libraries
   crtbegin.o
   crtsaveres.o
   crtend.o
   crtn.o
 
-We discuss how these are used to start the program a little later.
+首先您会注意到一个名为collect2的程序正在被调用。这是gcc内部使用的一个简单的ld包装器。
 
-Next you can see that we link in our two object files, hello.o and function.o. After that we specify some extra libraries with -l flags. These libraries are system specific and required for every program. The major one is -lc which brings in the C library, which has all common functions like printf().
 
-After that we again link in some more system object files which do some cleanup after programs exit.
+您注意到的下一件事是对象文件，从指定链接器的crt开始。这些函数由gcc和系统库提供，包含启动程序所需的代码。实际上，main()函数不是程序运行时调用的第一个函数，而是crt对象文件中名为_start的函数。这个函数执行一些应用程序程序员不需要担心的通用设置。
 
-Although the details are complicated, the concept is straight forward. All the object files will be linked together into a single executable file, ready to run!
 
-### The Executable
-We will go into more details about the executable in the short future, but we can do some inspection in a similar fashion to the object files to see what has happened.
+路径层次结构相当复杂，但从本质上讲，我们可以看到最后一步是链接一些额外的对象文件，即
 
-> Example 7.10. Executable Example
+
+* crt1。我们稍后将讨论如何使用它们来启动程序。
+
+
+接下来您可以看到我们在两个对象文件中链接，hello。o和function.o。然后，我们用-l标志指定一些额外的库。这些库是系统特有的，每个程序都需要。主要的一个是-lc，它引入了C库，它具有所有常见的函数，如printf()。
+
+
+之后，我们再次链接到更多的系统对象文件中，这些文件在程序退出后进行一些清理。
+
+
+虽然细节很复杂，但概念是直截了当的。所有的目标文件将被链接到一个单一的可执行文件，准备运行!
+
+
+### 可执行文件
+
+在不久的将来，我们将深入讨论可执行文件的更多细节，但是我们可以以类似于对象文件的方式进行一些检查，看看发生了什么。
+
+
+> 7.10的例子。可执行文件的例子
 
 ```
 ianw@lime:~/programs/csbu/wk7/code$ gcc -o program hello.c function.c
@@ -680,8 +821,9 @@ Symbol table '.symtab' contains 127 entries:
    126: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND __gmon_start__
 ```
 
-Some things to note
+有几点需要注意
 
-* Note I built the executable the "easy" way!
-* See there are two symbol tables; the dynsym and symtab ones. We explain how the dynsym symbols work soon, but notice that some of them are versioned with an @ symbol.
-* Note the many symbols that have been included from the extra object files. Many of them start with __ to avoid clashing with any names the programmer might choose. Read through and pick out the symbols we mentioned before from the object files and see if they have changed in any way.
+
+* 注意我用“简单”的方式构建了可执行文件!
+* 见有两个符号表;dynsym和symtab。我们将很快解释dynsym符号是如何工作的，但是请注意，其中一些符号是用@符号进行版本化的。
+* 注意从额外的目标文件中包含的许多符号。其中许多以__开头，以避免与程序员可能选择的任何名称冲突。通读并从目标文件中挑出我们之前提到的符号，看看它们是否有任何变化。

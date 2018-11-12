@@ -1,38 +1,54 @@
-# Chapter 9. Dynamic Linking
+# 第9章。动态链接
 
-## Code Sharing
 
-We know that for the operating system code is considered read only, and separate from data. It seems logical then that if programs can not modify code and have large amounts of common code, instead of replicating it for every executable it should be shared between many executables.
+## 代码共享
 
-With virtual memory this can be easily done. The physical pages of memory the library code is loaded into can be easily referenced by any number of virtual pages in any number of address spaces. So while you only have one physical copy of the library code in system memory, every process can have access to that library code at any virtual address it likes.
 
-Thus people quickly came up with the idea of a shared library which, as the name suggests, is shared by multiple executables. Each executable contains a reference essentially saying "I need library foo". When the program is loaded, it is up to the system to either check if some other program has already loaded the code for library foo into memory, and thus share it by mapping pages into the executable for that physical memory, or otherwise load the library into memory for the executable.
+我们知道，对于操作系统代码只被认为是只读的，并且与数据分离。那么，如果程序不能修改代码并具有大量的公共代码，而不是为每个可执行程序复制代码，那么应该在许多可执行程序之间共享它，这似乎是合乎逻辑的。
 
-This process is called dynamic linking because it does part of the linking process "on the fly" as programs are executed in the system.
+有了虚拟内存，这很容易做到。加载库代码的物理内存页可以被任意数量的地址空间中的任意数量的虚拟页轻松引用。因此，当您在系统内存中只有一个库代码的物理副本时，每个进程都可以访问该库代码的任意虚拟地址。
 
-### Dynamic Library Details
-Libraries are very much like a program that never gets started. They have code and data sections (functions and variables) just like every executable; but no where to start running. They just provide a library of functions for developers to call.
 
-Thus ELF can represent a dynamic library just as it does an executable. There are some fundamental differences, such as there is no pointer to where execution should start, but all shared libraries are just ELF objects like any other executable.
+因此，人们很快就想到了共享库的概念，顾名思义，这个库是由多个可执行文件共享的。每个可执行文件都包含一个引用，实际上是说“我需要库foo”。当程序被加载,系统检查如果有其他程序已加载的代码库foo到内存,从而分享它的页映射到可执行的物理内存,或者可执行库加载到内存中。
 
-The ELF header has two mutually exclusive flags, ET_EXEC and ET_DYN to mark an ELF file as either an executable or a shared object file.
 
-### Including libraries in an executable
-### Compilation
-When you compile your program that uses a dynamic library, object files are left with references to the library functions just as for any other external reference.
+这个过程称为动态链接，因为当程序在系统中执行时，它会“动态地”执行链接过程的一部分。
 
-You need to include the header for the library so that the compiler knows the specific types of the functions you are calling. Note the compiler only needs to know the types associated with a function (such as, it takes an int and returns a char *) so that it can correctly allocate space for the function call.[28]
 
-### Linking
-Even though the dynamic linker does a lot of the work for shared libraries, the traditional linker still has a role to play in creating the executable.
+### 动态库详细信息
 
-The traditional linker needs to leave a pointer in the executable so that the dynamic linker knows what library will satisfy the dependencies at runtime.
+库很像一个永远不会启动的程序。它们有代码和数据部分(函数和变量)，就像每个可执行文件一样;但是没有地方开始跑步。它们只是提供了一个函数库供开发人员调用。
 
-The dynamic section of the executable requires a NEEDED entry for each shared library that the executable depends on.
 
-Again, we can inspect these fields with the readelf program. Below we have a look at a very standard binary, /bin/ls
+因此ELF可以像表示可执行程序一样表示动态库。有一些基本的区别，例如没有指向执行应该从哪里开始的指针，但是所有共享库都是ELF对象，就像任何其他可执行文件一样。
 
-> Example 9.1. Specifying Dynamic Libraries
+
+ELF头有两个互斥的标志，ET_EXEC和ET_DYN，用于将ELF文件标记为可执行文件或共享对象文件。
+
+### 在可执行文件中包含库
+
+### 编译
+
+当您编译使用动态库的程序时，对象文件会留下对库函数的引用，就像其他任何外部引用一样。
+
+
+您需要包含库的标头，以便编译器知道您调用的函数的特定类型。注意，编译器只需要知道与函数关联的类型(例如，它接受int并返回char *)，这样它就可以正确地为函数调用.[28]分配空间
+
+### 链接
+
+尽管动态链接器为共享库做了大量的工作，但是传统的链接器在创建可执行文件时仍然可以发挥作用。
+
+
+传统的链接器需要在可执行文件中留下一个指针，以便动态链接器知道在运行时满足依赖项的库是什么。
+
+
+可执行文件的动态部分需要每个可执行文件所依赖的共享库的必要条目。
+
+
+同样，我们可以使用readelf程序检查这些字段。下面我们来看一个非常标准的二进制文件，/bin/ls
+
+
+> 9.1的例子。指定动态库
 
 ```
   1 
@@ -47,11 +63,13 @@ Again, we can inspect these fields with the readelf program. Below we have a loo
  10  ... snip ...
 ```
 
-You can see that it specifies three libraries. The most common library shared by most, if not all, programs on the system is libc. There are also some other libraries that the program needs to run correctly.
+您可以看到它指定了三个库。大多数(如果不是全部的话)系统上的程序共享的最常见的库是libc。还有一些程序需要正确运行的其他库。
 
-Reading the ELF file directly is sometimes useful, but the usual way to inspect a dynamically linked executable is via ldd. ldd "walks" the dependencies of libraries for you; that is if a library depends on another library, it will show it to you.
 
-> Example 9.2. Looking at dynamic libraries
+直接读取ELF文件有时很有用，但是检查动态链接的可执行文件的通常方法是通过ldd。ldd为您“遍历”库的依赖关系;也就是说，如果一个库依赖于另一个库，它会向您显示它。
+
+
+> 9.2的例子。查看动态库
 
 ```
   1 
@@ -72,20 +90,20 @@ Reading the ELF file directly is sometimes useful, but the usual way to inspect 
     
 ```
 
-We can see above that libpthread has been required from somewhere. If we do a little digging, we can see that the requirement comes from librt.
+我们可以看到，在上面的某个地方需要libpthread。如果我们进行一些挖掘，我们可以看到需求来自于librt。
 
-----
 
-[28] This has not always been the case with the C standard. Previously, compilers would assume that any function it did not know about returned an int. On a 32 bit system, the size of a pointer is the same size as an int, so there was no problem. However, with a 64 bit system, the size of a pointer is generally twice the size of an int so if the function actually returns a pointer, its value will be destroyed. This is clearly not acceptable, as the pointer will thus not point to valid memory. The C99 standard has changed such that you are required to specify the types of included functions.
+这在C标准中并不总是如此。以前，编译器会假设它不知道的任何函数都会返回一个int，在32位系统中，指针的大小与int相同，所以没有问题。但是，对于64位系统，指针的大小通常是int类型的两倍，因此如果函数返回指针，它的值将被销毁。这显然是不可接受的，因为指针不会指向有效内存。C99标准发生了变化，要求您指定所包含函数的类型.
 
-----
+## 动态链接器
 
-## The Dynamic Linker
-The dynamic linker is the program that manages shared dynamic libraries on behalf of an executable. It works to load libraries into memory and modify the program at runtime to call the functions in the library.
+动态链接器是代表可执行文件管理共享动态库的程序。它将库加载到内存中，并在运行时修改程序以调用库中的函数。
 
-ELF allows executables to specify an interpreter, which is a program that should be used to run the executable. The compiler and static linker set the interpreter of executables that rely on dynamic libraries to be the dynamic linker.
 
-> Example 9.3. Checking the program interpreter
+ELF允许可执行程序指定一个解释器，这个程序应该用于运行可执行程序。编译器和静态链接器将依赖于动态库的可执行程序的解释器设置为动态链接器。
+
+
+> 9.3的例子。检查程序解释器
 
 ```
   1 
@@ -112,14 +130,18 @@ ELF allows executables to specify an interpreter, which is a program that should
     
 ```
 
-You can see above that the interpreter is set to be /lib/ld-linux-ia64.so.2, which is the dynamic linker. When the kernel loads the binary for execution, it will check if the PT_INTERP field is present, and if so load what it points to into memory and start it.
+上面可以看到，解释器被设置为/lib/ld-linux-ia64.so。2，它是动态链接器。当内核加载要执行的二进制文件时，它将检查PT_INTERP字段是否存在，如果存在，则将它指向的内容加载到内存中并启动它。
 
-We mentioned that dynamically linked executables leave behind references that need to be fixed with information that isn't available until runtime, such as the address of a function in a shared library. The references that are left behind are called relocations.
 
-### Relocations
-The essential part of the dynamic linker is fixing up addresses at runtime, which is the only time you can know for certain where you are loaded in memory. A relocation can simply be thought of as a note that a particular address will need to be fixed at load time. Before the code is ready to run you will need to go through and read all the relocations and fix the addresses it refers to to point to the right place.
+我们提到过，动态链接的可执行程序会留下一些引用，这些引用需要用直到运行时才可用的信息来修复，比如共享库中的函数地址。留下的引用称为重定位。
 
-> Table 9.1. Relocation Example
+
+### 搬迁
+
+动态链接器的关键部分是在运行时修复地址，这是唯一可以确定内存中加载位置的时间。可以简单地将重新定位看作是在加载时需要固定某个特定地址的说明。在代码准备运行之前，您需要检查并读取所有的重定位，并修复它所引用的地址，以指向正确的位置。
+
+
+>表9.1。搬迁的例子
 
 
 Address | Action
@@ -127,9 +149,10 @@ Address | Action
 0x123456 | Address of symbol "x"
 0x564773 | Function X
 
-There are many types of relocation for each architecture, and each types exact behaviour is documented as part of the ABI for the system. The definition of a relocation is quite straight forward.
+每个体系结构都有多种类型的重新定位，每种类型的确切行为都作为系统的ABI的一部分进行记录。搬迁的定义相当直接。
 
-> Example 9.4. Relocation as defined by ELF
+
+> 9.4的例子。按照ELF的定义进行重新定位
 
 ```
   1 
@@ -146,18 +169,23 @@ There are many types of relocation for each architecture, and each types exact b
     
 ```
 
-The r_offset field refers to the offset in the file that needs to be fixed up. The r_info field specifies the type of relocation which describes what exactly must be done to fix this code up. The simplest relocation usually defined for an architecture is simply the value of the symbol. In this case you simply substitute the address of the symbol at the location specified, and the relocation has been "fixed-up".
+r_offset字段指需要修复的文件中的偏移量。r_info字段指定了重新定位的类型，该类型描述了修复这段代码需要做什么。通常为架构定义的最简单的重新定位就是符号的值。在这种情况下，只需在指定的位置替换符号的地址，重新定位就“固定”了。
 
-The two types, one with an addend and one without specify different ways for the relocation to operate. An addend is simply something that should be added to the fixed up address to find the correct address. For example, if the relocation is for the symbol i because the original code is doing something like i[8] the addend will be set to 8. This means "find the address of i, and go 8 past it".
 
-That addend value needs to be stored somewhere. The two solutions are covered by the two forms. In the REL form the addend is actually store in the program code in the place where the fixed up address should be. This means that to fix up the address properly, you need to first read the memory you are about to fix up to get any addend, store that, find the "real" address, add the addend to it and then write it back (over the addend). The RELA format specifies the addend right there in the relocation.
 
-The trade offs of each approach should be clear. With REL you need to do an extra memory reference to find the addend before the fixup, but you don't waste space in the binary because you use relocation target memory. With RELA you keep the addend with the relocation, but waste that space in the on disk binary. Most modern systems use RELA relocations.
+这两种类型，一种带有一个加数，另一种没有指定不同的重定位操作方式。addend是应该添加到固定地址以找到正确地址的简单内容。例如，如果对符号i进行重新定位，因为原始代码正在执行类似于i[8]的操作，那么addend将被设置为8。意思是“找到我的地址，然后通过它”。
 
-### Relocations in action
-The example below shows how relocations work. We create two very simple shared libraries and reference one from in the other.
+这个addend值需要存储在某处。这两种形式涵盖了这两种解决方案。在REL表单中，addend实际上存储在程序代码中固定地址的位置。这意味着要正确地修复地址，您需要首先读取您将要修复的内存，以获得任何addend、存储它、找到“真正的”地址、将addend添加到其中，然后(在addend之上)将其写回。RELA格式指定了重新定位中的addend。
 
-> Example 9.5. Specifying Dynamic Libraries
+
+每种方法的权衡应该是明确的。使用REL时，您需要进行额外的内存引用，以便在修复之前找到加数，但是您不会在二进制文件中浪费空间，因为您使用了重新定位目标内存。使用RELA时，您保留了已重新定位的加数，但浪费了磁盘上二进制文件中的空间。大多数现代系统使用RELA重新定位。
+
+### 行动中的重新定位
+
+下面的示例展示了重新定位的工作方式。我们创建了两个非常简单的共享库，并从另一个中引用其中一个。
+
+
+> 9.5的例子。指定动态库
 
 ```
   1 
@@ -179,51 +207,67 @@ The example below shows how relocations work. We create two very simple shared l
     
 ```
 
-We thus have one relocation in addendtest.so of type R_IA64_DIR64LSB. If you look this up in the IA64 ABI, the acronym can be broken down to
+因此，我们在addendtest中有一个重定位。类型R_IA64_DIR64LSB。如果您在IA64 ABI中查找这个，可以将缩写分解为
 
-R_IA64 : all relocations start with this prefix.
 
-DIR64 : a 64 bit direct type relocation
+R_IA64:所有重定位都以这个前缀开始。
 
-LSB : Since IA64 can operate in big and little endian modes, this relocation is little endian (least significant byte).
 
-The ABI continues to say that that relocation means "the value of the symbol pointed to by the relocation, plus any addend". We can see we have an addend of 8, since sizeof(int) == 4 and we have moved two int's into the array (*j = i + 2). So at runtime, to fix this relocation you need to find the address of symbol i and put its value, plus 8 into 0x104f8.
+DIR64 : 一个64位的直接类型重定位
 
-### Position Independence
-In an executable file, the code and data segment is given a specified base address in virtual memory. The executable code is not shared, and each executable gets its own fresh address space. This means that the compiler knows exactly where the data section will be, and can reference it directly.
 
-Libraries have no such guarantee. They can know that their data section will be a specified offset from the base address; but exactly where that base address is can only be known at runtime.
+LSB:因为IA64可以在大端和小端模式下运行，所以这个重定位是小端(最小有效字节)。
 
-Consequently all libraries must be produced with code that can execute no matter where it is put into memory, known as position independent code (or PIC for short). Note that the data section is still a fixed offset from the code section; but to actually find the address of data the offset needs to be added to the load address.
 
-## Global Offset Tables
-You might have noticed a critical problem with relocations when thinking about the goals of a shared library. We mentioned previously that the big advantage of a shared library with virtual memory is that multiple programs can use the code in memory by sharing of pages.
+ABI继续说，这种重新定位意味着“重新定位所指向的符号的价值，加上任何加数”。我们可以看到我们有一个加数为8,因为sizeof(int)= = 4,我们已经把两个整数的数组(* j =我+ 2),所以在运行时,为了解决这个问题重新定位你需要找到符号的地址我并把它的值,+ 8 0 x104f8。
 
-The problem stems from the fact that libraries have no guarantee about where they will be put into memory. The dynamic linker will find the most convenient place in virtual memory for each library required and place it there. Think about the alternative if this were not to happen; every library in the system would require its own chunk of virtual memory so that no two overlapped. Every time a new library were added to the system it would require allocation. Someone could potentially be a hog and write a huge library, not leaving enough space for other libraries! And chances are, your program doesn't ever want to use that library anyway.
+### 位置独立性
 
-Thus, if you modify the code of a shared library with a relocation, that code no longer becomes sharable. We've lost the advantage of our shared library.
+在可执行文件中，在虚拟内存中给代码和数据段指定一个基本地址。可执行代码不是共享的，每个可执行代码都有自己的新地址空间。这意味着编译器知道数据部分的确切位置，并可以直接引用它。
 
-Below we explain the mechanism for doing this.
 
-### The Global Offset Table
-So imagine the situation where we take the value of a symbol. With only relocations, we would have the dynamic linker look up the memory address of that symbol and re-write the code to load that address.
+图书馆没有这样的保证。他们可以知道，他们的数据部分将是一个指定的偏移基址;但是，基本地址的确切位置只能在运行时才能知道。
 
-A fairly straight forward enhancement would be to set aside space in our binary to hold the address of that symbol, and have the dynamic linker put the address there rather than in the code directly. This way we never need to touch the code part of the binary.
 
-The area that is set aside for these addresses is called the Global Offset Table, or GOT. The GOT lives in a section of the ELF file called .got.
+因此，所有库都必须使用代码生成，这些代码无论放在内存的什么地方都可以执行，称为位置无关代码(或简称PIC)。注意，数据部分仍然是代码部分的固定偏移量;但要真正找到数据地址，偏移量需要添加到加载地址。
 
-> Figure 9.1. Memory access via the GOT
+## 全局偏移表
+
+在考虑共享库的目标时，您可能已经注意到迁移的一个关键问题。我们之前提到过，具有虚拟内存的共享库的最大优点是多个程序可以通过共享页面来使用内存中的代码。
+
+
+这个问题源于这样一个事实，即库不能保证它们将被放在内存中的位置。动态链接器将在虚拟内存中为所需的每个库找到最方便的位置并将其放在那里。如果这种情况没有发生，想想另一种选择;系统中的每个库都需要自己的虚拟内存块，这样就不会有两个库重叠。每次向系统添加新库时，都需要分配。有些人可能是一个潜在的猪和写一个巨大的图书馆，没有留下足够的空间给其他图书馆!很有可能，你的程序根本就不想使用这个库。
+
+
+因此，如果您通过重新定位来修改共享库的代码，那么该代码就不再是可共享的了。我们失去了共享库的优势。
+
+
+下面我们将解释这样做的机制。
+全局偏移表
+
+假设我们取一个符号的值。只需要重定位，动态链接器就会查找该符号的内存地址，然后重写代码以加载该地址。
+
+
+一个相当直接的改进是在二进制文件中留出空间来保存该符号的地址，并让动态链接器将地址放在那里，而不是直接放在代码中。这样我们就不需要触及二进制代码部分。
+
+
+为这些地址预留的区域称为全局偏移表或GOT。GOT活在一个名为. GOT的ELF文件中。
+
+
+>图9.1。通过GOT访问内存
 
 ![](http://www.bottomupcs.com/chapter08/figures/got-plt.png)
 
-> To keep code (green) sharable, we define process private areas to which we can store the addresses of common variables. This allows us to load the code anywhere in the process address space whilst still sharing the underlying physical pages.
+> 为了保持代码(绿色)的可共享性，我们定义了进程私有区域，我们可以将公共变量的地址存储到其中。这允许我们在进程地址空间的任何地方加载代码，同时仍然共享底层物理页面。
 
 
-The GOT is private to each process, and the process must have write permissions to it. Conversely the library code is shared and the process should have only read and execute permissions on the code; it would be a serious security breach if the process could modify code.
+GOT对每个进程都是私有的，进程必须具有对它的写权限。相反，库代码是共享的，进程应该只对代码具有读取和执行权限;如果进程可以修改代码，这将是一个严重的安全漏洞。
 
-### The GOT in action
 
-> Example 9.6. Using the GOT
+GOT在行动
+
+
+> 9.6的例子。使用GOT
 
 ```
   1 
@@ -301,17 +345,21 @@ The GOT is private to each process, and the process must have write permissions 
     
 ```
 
-Above we create a simple shared library which refers to an external symbol. We do not know the address of this symbol at compile time, so we leave it for the dynamic linker to fix up at runtime.
+在上面，我们创建了一个引用外部符号的简单共享库。我们不知道这个符号在编译时的地址，所以我们把它留给动态链接器在运行时修复。
 
-But we want our code to remain sharable, in case other processes want to use our code as well.
 
-The disassembly reveals just how we do this with the .got. On IA64 (the architecture which the library was compiled for) the register r1 is known as the global pointer and always points to where the .got section is loaded into memory.
+但我们希望我们的代码保持可共享，以防其他进程也想使用我们的代码。
 
-If we have a look at the readelf output we can see that the .got section starts 0x10570 bytes past where library was loaded into memory. Thus if the library were to be loaded into memory at address 0x6000000000000000 the .got would be at 0x6000000000010570, and register r1 would always point to this address.
 
-Working backwards through the disassembly, we can see that we store the value 100 into the memory address held in register r15. If we look back we can see that register 15 holds the value of the memory address stored in register 14. Going back one more step, we see we load this address is found by adding a small number to register 1. The GOT is simply a big long list of entries, one for each external variable. This means that the GOT entry for the external variable i is stored 24 bytes (that is 3 64 bit addresses).
+分解显示了我们如何处理.got。在IA64(为库编译的体系结构)上，寄存器r1被称为全局指针，总是指向.got部分加载到内存中的位置。
 
-> Example 9.7. Relocations against the GOT
+如果我们查看readelf输出，我们可以看到.got部分从装载到内存的库的0x10570字节开始。因此，如果在地址0x6000000000000000处将库加载到内存中，那么.got将位于0x6000000000010570处，而寄存器r1将始终指向这个地址。
+
+
+通过反汇编工作，我们可以看到我们将值100存储到寄存器r15中的内存地址中。如果我们回头看，可以看到寄存器15保存了寄存器14中存储的内存地址的值。再回头看一步，我们看到我们加载这个地址是通过添加一个小的数字来注册1。GOT只是一个长长的条目列表，每个外部变量对应一个条目。这意味着外部变量i的GOT条目存储了24字节(即3个64位地址)。
+
+
+> 9.7的例子。对GOT重新定位
 
 ```
   1 
@@ -323,38 +371,50 @@ Working backwards through the disassembly, we can see that we store the value 10
     
 ```
 
-We can also check out the relocation for this entry too. The relocation says "replace the value at offset 10588 with the memory location that symbol i is stored at".
+我们也可以查看这个条目的重新定位。重新定位表示“将偏移位置10588的值替换为符号i存储在的内存位置”。
 
-We know that the .got starts at offset 0x10570 from the previous output. We have also seen how the code loads an address 0x18 (24 in decimal) past this, giving us an address of 0x10570 + 0x18 = 0x10588 ... the address which the relocation is for!
 
-So before the program begins, the dynamic linker will have fixed up the relocation to ensure that the value of the memory at offset 0x10588 is the address of the global variable i!
+我们知道.got从前一个输出的偏移量0x10570开始。我们还看到了代码如何在这之后加载地址0x18(十进制为24)，给我们一个地址0x10570 + 0x18 = 0x10588……搬迁的地址!
 
-## Libraries
 
-### The Procedure Lookup Table
+因此，在程序开始之前，动态链接器将修复重新定位，以确保偏移0x10588处的内存值是全局变量i的地址!
 
-Libraries may contain many functions, and a program may end up including many libraries to get its work done. A program may only use one or two functions from each library of the many available, and depending on the run-time path through the code may use some functions and not others.
+# #库
 
-As we have seen, the process of dynamic linking is a fairly computationally intensive one, since it involves looking up and searching through many tables. Anything that can be done to reduce the overheads will increase performance.
 
-The Procedure Lookup Table (PLT) facilitates what is called lazy binding in programs. Binding is synonymous with the fix-up process described above for variables located in the GOT. When an entry has been "fixed-up" it is said to be "bound" to its real address.
+过程查找表
 
-As we mentioned, sometimes a program will include a function from a library but never actually call that function, depending on user input. The process of binding this function is quite intensive, involving loading code, searching through tables and writing memory. To go through the process of binding a function that is not used is simply a waste of time.
 
-Lazy binding defers this expense until the actual function is called by using a PLT.
+库可能包含许多函数，一个程序可能最终包含许多库来完成其工作。一个程序可能只使用一个或两个函数，它们来自许多可用库中的每个库，并且取决于通过代码的运行时路径，可以使用一些函数而不是其他函数。
 
-Each library function has an entry in the PLT, which initially points to some special dummy code. When the program calls the function, it actually calls the PLT entry (in the same was as variables are referenced through the GOT).
 
-This dummy function will load a few parameters that need to be passed to the dynamic linker for it to resolve the function and then call into a special lookup function of the dynamic linker. The dynamic linker finds the real address of the function, and writes that location into the calling binary over the top of the dummy function call.
+正如我们所看到的，动态链接的过程是一个计算量相当大的过程，因为它涉及到查找和搜索许多表。任何可以减少管理费用的方法都会提高性能。
 
-Thus, the next time the function is called the address can be loaded without having to go back into the dynamic loader again. If a function is never called, then the PLT entry will never be modified but there will be no runtime overhead.
 
-### The PLT in action
-Things start to get a bit hairy here! If nothing else, you should begin to appreciate that there is a fair bit of work in resolving a dynamic symbol!
+过程查找表(PLT)促进了程序中所谓的延迟绑定。对于位于GOT中的变量，绑定与上面描述的修复过程是同义词。当一个条目被“固定”后，它就被称为“绑定”到它的真实地址。
 
-Let us consider the simple "hello World" application. This will only make one library call to printf to output the string to the user.
+正如我们所提到的，有时程序会包含来自库的函数，但实际上从来不会调用该函数，这取决于用户输入。绑定这个函数的过程非常密集，包括加载代码、搜索表和写入内存。完成一个没有使用的函数的绑定过程纯粹是浪费时间。
 
-> Example 9.8. Hello World PLT example
+
+延迟绑定将推迟此开销，直到使用PLT调用实际的函数。
+
+
+每个库函数在PLT中都有一个条目，这个条目最初指向一些特殊的虚拟代码。当程序调用函数时，它实际上调用PLT条目(通过GOT引用变量也是一样的)。
+
+这个虚拟函数将加载一些需要传递给动态链接器的参数，以便解析函数，然后调用动态链接器的特殊查找函数。动态链接器查找函数的实际地址，并在虚拟函数调用的顶部将该位置写入调用二进制文件中。
+
+
+因此，下次调用函数时，可以加载地址，而不必再次回到动态加载器中。如果一个函数从未被调用，那么PLT条目将永远不会被修改，但是不会有运行时开销。
+
+### 行动中的PLT
+
+事情开始变得有点棘手了!如果没有其他事情，您应该开始认识到，在解析动态符号方面还有大量工作要做!
+
+
+让我们考虑一下简单的“hello World”应用程序。这将只对printf进行一个库调用，以将字符串输出给用户。
+
+
+> 9.8的例子。你好，世界PLT的例子
 
 ```
   1 
@@ -384,11 +444,13 @@ Let us consider the simple "hello World" application. This will only make one li
  25 
 ```
 
-We can see above that we have a R_IA64_IPLTLSB relocation for our printf symbol. This is saying "put the address of symbol printf into memory address 0x6000000000000f10". We have to start digging deeper to find the exact procedure that gets us the function.
+上面可以看到，printf符号有一个R_IA64_IPLTLSB重定位。这表示“将符号printf的地址放入内存地址0x6000000000000f10”。我们必须开始深入挖掘，找到得到函数的确切过程。
 
-Below we have a look at the disassembly of the main() function of the program.
 
-> Example 9.9. Hello world main()
+下面我们来看看程序 main() 函数的分解。
+
+
+> 9.9的例子。Hello world main()
 
 ```
   1 
@@ -494,9 +556,13 @@ The call to 0x4000000000000520 must be us calling the printf function. We can fi
     
 ```
 
-That address is (unsurprisingly) in the .plt section. So there we have our call into the PLT! But we're not satisfied with that, let's keep digging further to see what we can uncover. We disassemble the .plt section to see what that call actually does.
+上面可以看到，printf符号有一个R_IA64_IPLTLSB重定位。这表示“将符号printf的地址放入内存地址0x6000000000000f10”。我们必须开始深入挖掘，找到得到函数的确切过程。
 
-> Example 9.11. Hello world PLT
+
+下面我们来看看程序的主()函数的分解。
+
+
+> 9.9的例子。Hello world PLT
 
 ```
   1 
@@ -541,13 +607,16 @@ That address is (unsurprisingly) in the .plt section. So there we have our call 
  40           
  ```
 
-Let us step through the instructions. Firstly, we add 80 to the value in r1, storing it in r15. We know from before that r1 will be pointing to the GOT, so this is saying "store in r15 80 bytes into the GOT". The next thing we do is load into r16 the value stored in this location in the GOT, and post increment the value in r15 by 8 bytes. We then store r1 (the location of the GOT) in r14 and set r1 to be the value in the next 8 bytes after r15. Then we branch to r16.
+让我们一步一步地看一下说明书。首先，我们将r1中的值加80，并将其存储在r15中。我们从前面知道r1将指向GOT，所以这表示“将r1580字节存储到GOT”。接下来我们要做的是将存储在GOT中这个位置的值加载到r16中，并将r15中的值增加8个字节。然后，我们将r1 (GOT的位置)存储在r14中，并将r1设置为r15之后的8个字节中的值。然后转移到r16。
 
-In the previous chapter we discussed how functions are actually called through a function descriptor which contains the function address and the address of the global pointer. Here we can see that the PLT entry is first loading the function value, moving on 8 bytes to the second part of the function descriptor and then loading that value into the op register before calling the function.
 
-But what exactly are we loading? We know that r1 will be pointing to the GOT. We go 80 bytes past the got (0x50)
+在上一章中，我们讨论了如何通过包含函数地址和全局指针地址的函数描述符调用函数。在这里，我们可以看到PLT条目首先加载函数值，将8字节转移到函数描述符的第二部分，然后在调用函数之前将该值加载到op寄存器中。
 
-> Example 9.12. Hello world GOT
+
+但是我们到底在装载什么呢?我们知道r1会指向GOT。我们经过了80字节的got (0x50)
+
+
+> 9.12的例子。Hello world GOT
 
 ```
   1 
@@ -579,17 +648,21 @@ But what exactly are we loading? We know that r1 will be pointing to the GOT. We
     
 ```
 
-0x6000000000000ec0 + 0x50 = 0x6000000000000f10, or the .IA_64.pltoff section. Now we're starting to get somewhere!
+0x6000000000000ec0 + 0x50 = 0x6000000000000f10，或。ia_64。pltoff部分。现在我们开始有所进展了!
 
-We can decode the objdump output so we can see exactly what is being loaded here. Swapping the byte order of the first 8 bytes f0 04 00 00 00 00 00 40 we end up with 0x4000000000004f0. Now that address looks familiar! Looking back up at the assemble output of the PLT we see that address.
 
-The code at 0x4000000000004f0 firstly puts a zero value into r15, and then branches back to 0x40000000000004c0. Wait a minute! That's the start of our PLT section.
+我们可以解码objdump输出，这样我们就能确切地看到这里装载的是什么。交换前8个字节的字节顺序f0 04 00000000 40最后是0x4000000000004f0。现在这个地址看起来很熟悉了!回头看看PLT的组装输出，我们看到了那个地址。
 
-We can trace this code through too. Firstly we save the value of the global pointer (r2) then we load three 8 byte values into r16, r17 and finally, r1. We then branch to the address in r17. What we are seeing here is the actual call into the dynamic linker!
 
-We need to delve into the ABI to understand exactly what is being loaded at this point. The ABI says two things -- dynamically linked programs must have a special section (called the DT_IA_64_PLT_RESERVE section) that can hold three 8 byte values. There is a pointer where this reserved area in the dynamic segment of the binary.
+在0x4000000000004f0处的代码首先将一个零值放入r15，然后分支回到0x40000000000004c0。等一下!这是PLT部分的开始。
 
-> Example 9.13. Dynamic Segment
+我们也可以跟踪这段代码。首先保存全局指针(r2)的值，然后将三个8字节的值加载到r16、r17和r1中。然后，我们将分支到r17中的地址。我们在这里看到的是对动态链接器的实际调用!
+
+
+我们需要深入研究ABI，以确切地了解此时装载的是什么。ABI说了两件事——动态链接的程序必须有一个可以容纳3个8字节值的特殊部分(称为DT_IA_64_PLT_RESERVE部分)。在二进制文件的动态段中有一个指针，其中的保留区域。
+
+
+> 9.13的例子。动态段
 
 ```
   1 
@@ -624,11 +697,13 @@ We need to delve into the ABI to understand exactly what is being loaded at this
  30 
 ```
 
-Do you notice anything about it? Its the same value as the GOT. This means that the first three 8 byte entries in the GOT are actually the reserved area; thus will always be pointed to by the global pointer.
+你注意到了吗?它和GOT的值一样。这意味着GOT中的前三个8字节条目实际上是保留区域;因此，全局指针总是指向它。
 
-When the dynamic linker starts it is its duty to fill these values in. The ABI says that the first value will be filled in by the dynamic linker giving this module a unique ID. The second value is the global pointer value for the dynamic linker, and the third value is the address of the function that finds and fixes up the symbol.
 
-> Example 9.14. Code in the dynamic linker for setting up special values (from libc sysdeps/ia64/dl-machine.h)
+当动态链接器启动时，填充这些值是它的职责。ABI说，给这个模块一个唯一ID的动态链接器将填充第一个值，第二个值是动态链接器的全局指针值，第三个值是查找和修复符号的函数的地址。
+
+
+> 9.14的例子。用于设置特殊值的动态链接器中的代码(来自libc sysdeps/ia64/dl-machine.h)
 
 ```
   1 
@@ -679,90 +754,120 @@ When the dynamic linker starts it is its duty to fill these values in. The ABI s
     
 ```
 
-We can see how this gets setup by the dynamic linker by looking at the function that does this for the binary. The reserve variable is set from the PLT_RESERVE section pointer in the binary. The unique value (put into reserve[0]) is the address of the link map for this object. Link maps are the internal representation within glibc for shared objects. We then put in the address of _dl_runtime_resolve to the second value (assuming we are not using profiling). reserve[2] is finally set to gp, which has been found from r2 with the `__asm__` call.
+我们可以通过动态链接器看到它是如何被设置的通过查看为二进制函数做这个的函数。reserve变量是从二进制文件中的PLT_RESERVE部分指针中设置的。唯一值(放入reserve[0])是该对象的链接映射地址。链接映射是glibc中用于共享对象的内部表示。然后，我们将_dl_runtime_resolve的地址放入第二个值(假设我们没有使用剖析)。备用[2]最终被设置为gp，这是通过“__asm__”调用从r2中找到的。
 
-Looking back at the ABI, we see that the relocation index for the entry must be placed in r15 and the unique identifier must be passed in r16.
 
-r15 has previously been set in the stub code, before we jumped back to the start of the PLT. Have a look down the entries, and notice how each PLT entry loads r15 with an incremented value? It should come as no surprise if you look at the relocations the printf relocation is number zero.
+回头看ABI，我们看到条目的重定位索引必须放在r15中，惟一标识符必须在r16中传递。
 
-r16 we load up from the values that have been initialised by the dynamic linker, as previously discussed. Once that is ready, we can load the function address and global pointer and branch into the function.
+在我们跳到PLT的开始之前，r15已经在存根代码中被设置了。查看条目，并注意到每个PLT条目如何用递增的值加载r15 ?如果您查看重新定位，应该不会感到意外，printf重新定位是0号。
 
-What happens at this point is the dynamic linker function _dl_runtime_resolve is run. It finds the relocation; remember how the relocation specified the name of the symbol? It uses this name to find the right function; this might involve loading the library from disk if it is not already in memory, or otherwise sharing the code.
 
-The relocation record provides the dynamic linker with the address it needs to "fix up"; remember it was in the GOT and loaded by the initial PLT stub? This means that after the first time the function is called, the second time it is loaded it will get the direct address of the function; short circuiting the dynamic linker.
+r16我们从动态链接器初始化的值加载，如前所述。一旦准备好了，我们就可以将函数地址和全局指针加载到函数中。
 
-### Summary
-You've seen the exact mechanism behind the PLT, and consequently the inner workings of the dynamic linker. The important points to remember are
+此时运行的是动态链接器函数_dl_runtime_resolve。它找到了搬迁;还记得重定位如何指定符号的名称吗?它使用这个名称来查找正确的函数;如果库不在内存中，那么可能需要从磁盘加载库，或者以其他方式共享代码。
 
-Library calls in your program actually call a stub of code in the PLT of the binary.
 
-That stub code loads an address and jumps to it.
+重新定位记录为动态链接器提供它需要“修复”的地址;还记得它是在GOT中被初始PLT存根加载的吗?这意味着在第一次调用函数之后，第二次加载函数时，它将得到函数的直接地址;使动态链接器短路。
 
-Initially, that address points to a function in the dynamic linker which is capable of looking up the "real" function, given the information in the relocation entry for that function.
+### 总结
 
-The dynamic linker re-writes the address that the stub code reads, so that the next time the function is called it will go straight to the right address.
+您已经看到了PLT背后的确切机制，以及动态链接器的内部工作方式。要记住的重点是
 
-## Working with libraries and the linker
-The presence of the dynamic linker provides both some advantages we can utilise and some extra issues that need to be resolved to get a functional system.
 
-### Library versions
-One potential issue is different versions of libraries. With only static libraries there is much less potential for problems, as all library code is built directly into the binary of the application. If you want to use a new version of the library you need to recompile it into a new binary, replacing the old one.
+程序中的库调用实际上是在二进制文件的PLT中调用一小段代码。
 
-This is obviously fairly impractical for common libraries, the most common of course being libc which is included in most all applications. If it were only available as a static library any change would require every single application in the system be rebuilt.
 
-However, changes in the way the dynamic library work could cause multiple problems. In the best case, the modifications are completely compatible and nothing externally visible is changed. On the other hand the changes might cause the application to crash; for example if a function that used to take an int changes to take an int *. Worse, the new library version could have changed semantics and suddenly start silently returning different, possibly wrong values. This can be a very nasty bug to try and track down; when an application crashes you can use a debugger to isolate where the error occurs whilst data corruption or modification may only show up in seemingly unrelated parts of the application.
+这个存根代码加载一个地址并跳转到它。
 
-The dynamic linker requires a way to determine the version of libraries within the system so that newer revisions can be identified. There are a number of schemes a modern dynamic linker can use to find the right versions of libraries.
+
+最初，该地址指向动态链接器中的一个函数，该函数能够查找“真实”函数，给定该函数的重定位条目中的信息。
+
+
+动态链接器重写存根代码读取的地址，以便下次调用该函数时，它将直接转到正确的地址。
+
+##与库和链接器一起工作
+
+动态链接器的出现既提供了一些我们可以利用的优势，也提供了一些需要解决的额外问题，以获得一个功能系统。
+
+
+### 库版本
+
+一个潜在的问题是不同版本的库。由于只有静态库，出现问题的可能性就小得多，因为所有库代码都直接构建到应用程序的二进制文件中。如果您想使用新版本的库，您需要将它重新编译成一个新的二进制文件，替换旧的。
+
+对于公共库来说，这显然是相当不切实际的，最常见的当然是libc，它包含在大多数应用程序中。如果它只能作为静态库使用，任何更改都需要重新构建系统中的每个应用程序。
+
+
+然而，动态库工作方式的改变可能会导致多个问题。在最好的情况下，修改是完全兼容的，外部可见的内容不会改变。另一方面，更改可能导致应用程序崩溃;例如，如果一个使用int的函数改变为使用int *。更糟糕的是，新的库版本可能会改变语义，然后突然开始悄悄地返回不同的、可能是错误的值。这可能是一个非常令人讨厌的bug;当应用程序崩溃时，您可以使用调试器来隔离错误发生的位置，而数据损坏或修改可能只出现在应用程序看似不相关的部分。
+
+动态链接器需要一种方法来确定系统中库的版本，以便能够识别新的版本。现代动态链接器可以使用许多方案来找到正确的库版本。
 
 ### sonames
-Using sonames we can add some extra information to a library to help identify versions.
+使用sonames，我们可以向库中添加一些额外的信息来帮助识别版本。
 
-As we have seen previously, an application lists the libraries it requires in DT_NEEDED fields in the dynamic section of the binary. The actual library is held in a file on disc, usually in /lib for core system libraries or /usr/lib for optional libraries.
 
-To allow multiple versions of the library to exist on disk, they obviously require differing file names. The soname scheme uses a combination of names and file system links to build a hierarchy of libraries.
+正如我们前面看到的，应用程序在二进制文件的动态部分列出了它在dt_required字段中需要的库。实际的库保存在磁盘上的文件中，通常保存在/lib中，用于核心系统库，或/usr/lib中用于可选库。
 
-This is done by introducing the concept of major and minor library revisions. A minor revision is one wholly backwards compatible with a previous version of the library; this usually consists of only bug fixes. A major revision is therefore any revision that is not compatible; e.g. changes the inputs to functions or the way a function behaves.
 
-As each library revision, major or minor, will need to be kept in a separate file on disk, this forms the basis of the library hierarchy. The library name is by convention libNAME.so.MAJOR.MINOR[29]. However, if every application were directly linked against this file we would have the same issue as with a static library; every time a minor change happened we would need to rebuild the application to point to the new library.
+为了允许库的多个版本存在于磁盘上，它们显然需要不同的文件名。soname方案使用名称和文件系统链接的组合来构建库的层次结构。
 
-What we really want to refer to is the major number of the library. If this changes, we reasonably are required to recompile our application, since we need to make sure our program is still compatible with the new library.
+这是通过引入主库和次要库修订的概念来实现的。一个小的修订是一个完全向后兼容以前版本的库;这通常只包含bug修复。因此，主要修订是不兼容的任何修订;改变函数的输入或函数的行为方式。
 
-Thus the soname is the libNAME.so.MAJOR. The soname should be set in the DT_SONAME field of the dynamic section in a shared library; the library author can specify this version when they build the library.
 
-Thus each minor version library file on disc can specify the same major version number in it's DT_SONAME field, allowing the dynamic linker to know that this particular library file implements a particular major revision of the library API and ABI.
+由于每个库修订(主要的或次要的)都需要保存在磁盘上的单独文件中，这就形成了库层次结构的基础。库的名称由约定的libNAME.so.MAJOR.MINOR[29]命名。然而，如果每个应用程序都直接链接到这个文件上，我们就会遇到与静态库相同的问题;每次发生微小的更改时，我们都需要重新构建应用程序以指向新库。
 
-To keep track of this, an application called ldconfig is commonly run to create symbolic links named for the major version to the latest minor version on the system. ldconfig works by running through all the libraries that implement a particular major revision number, and then picks out the one with the highest minor revision. It then creates a symbolic link from libNAME.so.MAJOR to the actual library file on disc, i.e. libNAME.so.MAJOR.MINOR.
+我们真正想要参考的是图书馆的主要数字。如果发生了更改，则需要合理地重新编译应用程序，因为我们需要确保我们的程序仍然与新库兼容。
 
-XXX : talk about libtool versions
 
-The final piece of the hierarchy is the compile name for the library. When you compile your program, to link against a library you use the -lNAME flag, which goes off searching for the libNAME.so file in the library search path. Notice however, we have not specified any version number; we just want to link against the latest library on the system. It is up to the installation procedure for the library to create the symbolic link between the compile libNAME.so name and the latest library code on the system. Usually this is handled by your package management system (dpkg or rpm). This is not an automated process because it is possible that the latest library on the system may not be the one you wish to always compile against; for example if the latest installed library were a development version not appropriate for general use.
+因此soname是libNAME.so.MAJOR。soname应该设置在共享库中动态部分的DT_SONAME字段中;库作者可以在构建库时指定这个版本。
 
-The general process is illustrated below.
 
-> Figure 9.2.  sonames
+因此，磁盘上的每个小版本库文件都可以在它的DT_SONAME字段中指定相同的主版本号，以便动态链接器知道这个特定的库文件实现了对库API和ABI的一个特定的主要修订。
 
-Describing the soname system
 
-### How the dynamic linker looks up libraries
-When the application starts, the dynamic linker looks at the DT_NEEDED field to find the required libraries. This field contains the soname of the library, so the next step is for the dynamic linker to walk through all the libraries in its search path looking for it.
+为了跟踪这一点，通常会运行一个名为ldconfig的应用程序，以创建系统上最新版本的符号链接，这些链接是以主版本命名的。ldconfig通过运行所有实现特定主要修订号的库来工作，然后选择最小修订号最高的库。然后它从libNAME.so中创建一个符号链接。主要到光盘上的实际库文件，即libNAME.so.MAJOR.MINOR。
 
-This process conceptually involves two steps. Firstly the dynamic linker needs to search through all the libraries to find those that implement the given soname. Secondly the file names for the minor revisions need to be compared to find the latest version, which is then ready to be loaded.
+XXX:谈谈libtool版本
 
-We mentioned previously that there is a symbolic link setup by ldconfig between the library soname and the latest minor revision. Thus the dynamic linker should need to only follow that link to find the correct file to load, rather than having to open all possible libraries and decide which one to go with each time the application is required.
 
-Since file system access is so slow, ldconfig also creates a cache of libraries installed in the system. This cache is simply a list of sonames of libraries available to the dynamic linker and a pointer to the major version link on disk, saving the dynamic linker having to read entire directories full of files to locate the correct link. You can analyse this with /sbin/ldconfig -p; it actually lives in the file /etc/ldconfig.so.cache. If the library is not found in the cache the dynamic linker will fall back to the slower option of walking the file system, thus it is important to re-run ldconfig when new libraries are installed.
+层次结构的最后一部分是库的编译名称。在编译程序时，要链接到库，需要使用-lNAME标志，它会停止搜索libNAME。文件在库搜索路径中。但是请注意，我们没有指定任何版本号;我们只是想链接到系统上最新的库。在编译libNAME之间创建符号链接取决于库的安装过程。所以命名和最新的库代码在系统上。通常由包管理系统(dpkg或rpm)处理。这不是一个自动化的过程，因为系统上的最新库可能不是您希望始终针对它进行编译的库;例如，如果最新安装的库是不适合一般使用的开发版本。
 
-### Finding symbols
-We've already discussed how the dynamic linker gets the address of a library function and puts it in the PLT for the program to use. But so far we haven't discussed just how the dynamic linker finds the address of the function. The whole process is called binding, because the symbol name is bound to the address it represents.
 
-The dynamic linker has a few pieces of information; firstly the symbol that it is searching for, and secondly a list of libraries that that symbol might be in, as defined by the DT_NEEDED fields in the binary.
+一般过程如下图所示。
 
-Each shared object library has a section, marked SHT_DYNSYM and called .dynsym which is the minimal set of symbols required for dynamic linking -- that is any symbol in the library that may be called by an external program.
 
-### Dynamic Symbol Table
-In fact, there are three sections that all play a part in describing the dynamic symbols. Firstly, let us look at the definition of a symbol from the ELF specification
+>图9.2。sonam
 
-> Example 9.15. Symbol definition from ELF
+
+描述soname系统
+
+### 动态链接器如何查找库
+
+当应用程序启动时，动态链接器查看dt_required字段以查找所需的库。这个字段包含库的soname，因此下一步是让动态链接器遍历其搜索路径中查找它的所有库。
+
+
+这个过程在概念上包括两个步骤。首先，动态链接器需要搜索所有库，以找到实现给定soname的库。其次，需要比较小版本的文件名，以找到最新版本，然后就可以加载了。
+
+我们在前面提到过，ldconfig在库soname和最新的小版本之间设置了一个符号链接。因此，动态链接器应该只需要跟随该链接找到要加载的正确文件，而不必在每次需要应用程序时打开所有可能的库并决定使用哪个库。
+
+
+由于文件系统访问非常慢，ldconfig还创建了安装在系统中的库的缓存。这个缓存只是动态链接器可用的库调用列表和指向磁盘上主要版本链接的指针，这样动态链接器就不必读取整个目录中的文件来定位正确的链接。你可以用/sbin/ldconfig -p来分析;它实际上存在于文件/etc/ldconfig.so.cache中。如果在缓存中没有找到库，动态链接器将退回到遍历文件系统的较慢选项，因此在安装新库时重新运行ldconfig非常重要。
+
+### 发现符号
+
+我们已经讨论了动态链接器如何获取库函数的地址，并将其放入PLT中供程序使用。但到目前为止，我们还没有讨论动态链接器如何找到函数的地址。整个过程称为绑定，因为符号名绑定到它表示的地址。
+
+
+动态链接器有一些信息;首先是它正在搜索的符号，其次是该符号可能所在的库列表，由二进制文件中的dt_required字段定义。
+
+
+每个共享对象库都有一个部分，标记为SHT_DYNSYM并称为.dynsym，这是动态链接所需的最小符号集——这是库中任何可以由外部程序调用的符号。
+
+### 动态符号表
+
+事实上，有三个部分在描述动态符号时都起了作用。首先，让我们看看ELF规范中符号的定义
+
+
+> 9.15的例子。ELF(小精灵)的符号定义
 
 ```
   1 
@@ -787,20 +892,26 @@ st_info | Information on the binding of the symbol (described below) and what ty
 st_other | Not currently used
 st_shndx | Index of the section this symbol resides in (see st_value
 
-As you can see, the actual string of the symbol name is held in a separate section (.dynstr; the entry in the .dynsym section only holds an index into the string section. This creates some level of overhead for the dynamic linker; the dynamic linker must read all of the symbol entries in the .dynsym section and then follow the index pointer to find the symbol name for comparison.
+如您所见，符号名称的实际字符串保存在一个单独的部分(.dynstr;dynsym部分中的条目只包含字符串部分的索引。这为动态链接器创建了一定程度的开销;动态链接器必须读取.dynsym部分中的所有符号条目，然后跟随索引指针查找符号名称以进行比较。
 
-To speed this process up, a third section called .hash is introduced, containing a hash table of symbol names to symbol table entries. This hash table is pre-computed when the library is built and allows the dynamic linker to find the symbol entry much faster, generally with only one or two lookups.
 
-### Symbol Binding
-Whilst we usually say the process of finding the address of a symbol refers is the process of binding that symbol, the symbol binding has a separate meaning.
+为了加快这一过程，我们引入了第三部分.hash，其中包含一个符号名到符号表条目的hash表。这个哈希表是在构建库时预先计算的，允许动态链接器更快地查找符号条目，通常只有一两个查找。
 
-The binding of a symbol dictates its external visibility during the dynamic linking process. A local symbol is not visible outside the object file it is defined in. A global symbol is visible to other object files, and can satisfy undefined references in other objects.
+### 符号绑定
 
-A weak reference is a special type of lower priority global reference. This means it is designed to be overridden, as we will see shortly.
+虽然我们通常说找到一个符号的地址的过程指的是绑定那个符号的过程，但符号绑定有一个单独的含义。
 
-Below we have an example C program which we analyse to inspect the symbol bindings.
 
-> Example 9.16. Examples of symbol bindings
+符号的绑定决定了它在动态链接过程中的外部可见性。在其定义的对象文件之外，局部符号是不可见的。全局符号对其他对象文件可见，可以满足其他对象中未定义的引用。
+
+
+弱引用是低优先级全局引用的一种特殊类型。这意味着它被设计成被覆盖，我们很快就会看到。
+
+
+下面是一个示例C程序，我们分析它来检查符号绑定。
+
+
+> 9.16的例子。符号绑定示例
 
 ```
   1 
@@ -856,18 +967,22 @@ Below we have an example C program which we analyse to inspect the symbol bindin
     
 ```
 
-Notice the use of #pragma to define the weak symbol. A pragma is a way of communicating extra information to the compiler; its use is not common but occasionally is required to get the compiler to do out of the ordinary operations.x
+注意使用#pragma来定义弱符号。语用是向编译器传递额外信息的一种方式;它的使用并不常见，但有时需要编译器做一些普通的操作
 
-We inspect the symbols with two different tools; in both cases the binding is shown in the second column; the codes should be quite straight forward (are are documented in the tools man page).
+
+我们用两种不同的工具检查符号;在这两种情况下，绑定都显示在第二列;代码应该相当直接(在工具手册中有文档说明)。
 
 ### Overriding symbols
-It is often very useful for a programmer to be able to override a symbol in a library; that is to subvert the normal symbol with a different definition.
+对于程序员来说，能够覆盖库中的符号通常是非常有用的;那就是用不同的定义颠覆普通的符号。
 
-We mentioned that the order that libraries is searched is given by the order of the DT_NEEDED fields within the library. However, it is possible to insert libraries as the last libraries to be searched; this means that any symbols within them will be found as the final reference.
 
-This is done via an environment variable called LD_PRELOAD which specifies libraries that the linker should load last.
+我们提到，库搜索的顺序是由库中dt_required字段的顺序给出的。但是，可以插入库作为最后要搜索的库;这意味着，它们中的任何符号都将作为最终引用。
 
-> Example 9.17. Example of LD_PRELOAD
+
+这是通过一个名为LD_PRELOAD的环境变量完成的，该变量指定链接器应该最后加载的库。
+
+
+> 9.17的例子。LD_PRELOAD的例子
 
 ```
   1 
@@ -904,32 +1019,42 @@ This is done via an environment variable called LD_PRELOAD which specifies libra
     15187
 ```
 
-In the above example we override the getpid function to print out a small statement when it is called. We use the dlysm function provided by libc with an argument telling it to continue on and find the next symbol called getpid.
+在上面的示例中，我们覆盖getpid函数，在调用它时打印一个小语句。我们使用libc提供的dlysm函数和一个参数，告诉它继续，并找到下一个名为getpid的符号。
 
-### Weak symbols over time
-The concept of the weak symbol is that the symbol is marked as a lower priority and can be overridden by another symbol. Only if no other implementation is found will the weak symbol be the one that it used.
 
-The logical extension of this for the dynamic loader is that all libraries should be loaded, and any weak symbols in those libraries should be ignored for normal symbols in any other library. This was indeed how weak symbol handling was originally implemented in Linux by glibc.
+### 随着时间的推移，符号越来越弱
 
-However, this was actually incorrect to the letter of the Unix standard at the time (SysVr4). The standard actually dictates that weak symbols should only be handled by the static linker; they should remain irrelevant to the dynamic linker (see the section on binding order below).
+弱符号的概念是，符号被标记为较低的优先级，可以被另一个符号覆盖。只有当没有找到其他实现时，弱符号才会是它所使用的符号。
 
-At the time, the Linux implementation of making the dynamic linker override weak symbols matched with SGI's IRIX platform, but differed to others such as Solaris and AIX. When the developers realised this behaviour violated the standard it was reversed, and the old behaviour relegated to requiring a special environment flag (LD_DYNAMIC_WEAK) be set.
 
-### Specifying binding order
-We have seen how we can override a function in another library by preloading another shared library with the same symbol defined. The symbol that gets resolved as the final one is the last one in the order that the dynamic loader loads the libraries.
+动态加载器的逻辑扩展是，应该加载所有库，对于其他库中的普通符号，应该忽略这些库中的任何弱符号。这就是glibc最初在Linux中实现弱符号处理的方式。
 
-Libraries are loaded in the order they are specified in the DT_NEEDED flag of the binary. This in turn is decided from the order that libraries are passed in on the command line when the object is built. When symbols are to be located, the dynamic linker starts at the last loaded library and works backwards until the symbol is found.
+但是，这实际上与Unix标准(SysVr4)中的文字不符。标准实际上规定弱符号只能由静态链接器处理;它们应该与动态链接器无关(参见下面关于绑定顺序的部分)。
 
-Some shared libraries, however, need a way to override this behaviour. They need to say to the dynamic linker "look first inside me for these symbols, rather than working backwards from the last loaded library". Libraries can set the DT_SYMBOLIC flag in their dynamic section header to get this behaviour (this is usually set by passing the -Bsymbolic flag on the static linkers command line when building the shared library).
 
-What this flag is doing is controlling symbol visibility. The symbols in the library can not be overridden so could be considered private to the library that is being loaded.
+当时，使动态链接器覆盖弱符号的Linux实现与SGI的IRIX平台相匹配，但与Solaris和AIX等其他实现不同。当开发人员意识到这种行为违反了标准时，它被逆转了，旧的行为降级为需要一个特殊的环境标志(LD_DYNAMIC_WEAK)。
 
-However, this loses a lot of granularity since the library is either flagged for this behaviour, or it is not. A better system would allow us to make some symbols private and some symbols public.
+### 指定绑定顺序
 
-### Symbol Versioning
-That better system comes from symbol versioning. With symbol versioning we specify some extra input to the static linker to give it some more information about the symbols in our shared library.
+我们已经看到了如何通过预加载另一个具有相同符号定义的共享库来覆盖另一个库中的函数。按照动态加载器加载库的顺序，最后一个符号被解析为最后一个符号。
 
-> Example 9.18. Example of symbol versioning
+
+库是按照二进制文件的dt_required标志中指定的顺序加载的。这又取决于在构建对象时在命令行上传递库的顺序。当要定位符号时，动态链接器从最后加载的库开始，向后工作，直到找到符号为止。
+
+
+然而，一些共享库需要一种方法来覆盖这种行为。他们需要对动态链接器说:“首先在我的内部寻找这些符号，而不是从上次加载的库向后工作”。库可以在其动态部分标头中设置dt_symbol标志来获得这种行为(这通常通过在构建共享库时在静态链接器命令行上传递- bsymbol标志来设置)。
+
+这个标志的作用是控制符号可见性。库中的符号不能被重写，因此可以认为是正在加载的库的私有符号。
+
+
+但是，由于库不是为这种行为标记的，就是没有标记的，因此这会丢失很多粒度。一个更好的系统将允许我们使一些符号私有，一些符号公开。
+
+### 符號 Symbol 版本控制
+
+更好的系统来自于符号版本控制。对于符号版本控制，我们为静态链接器指定一些额外的输入，以便为它提供关于共享库中的符号的更多信息。
+
+
+> 9.18的例子。符号版本控制的例子
 
 ```
   1 
@@ -999,16 +1124,14 @@ That better system comes from symbol versioning. With symbol versioning we speci
  65 
 ```
 
-In the simplest case as above, we simply state if the symbol is global or local. Thus in the case above the foo function is most likely a support function for test_foo; whilst we are happy for the overall functionality of the test_foo function to be overridden, if we do use the shared library version it needs to have unaltered access nobody should modify the support function.
+在如上所述的最简单的情况下，我们只是简单地说明符号是全局的还是局部的。因此，在foo函数之上的情况下，最有可能是test_foo的支持函数;虽然我们很高兴test_foo函数的整体功能被覆盖，但是如果我们使用共享库版本，它需要保持不变的访问，没有人应该修改支持函数。
 
-This allows us to keep our namespace better organised. Many libraries might want to implement something that could be named like a common function like read or write; however if they all did the actual version given to the program might be completely wrong. By specifying symbols as local only the developer can be sure that nothing will conflict with that internal name, and conversely the name he chose will not influence any other program.
 
-An extension of this scheme is symbol versioning. With this you can specify multiple versions of the same symbol in the same library. The static linker appends some version information after the symbol name (something like @VER) describing what version the symbol is given.
+这使我们能够更好地组织名称空间。许多库可能希望实现一些可以命名为普通函数的东西，比如读写;然而，如果他们都这么做了，给程序的实际版本可能是完全错误的。通过将符号指定为本地符号，只有开发人员才能确保不会与内部名称冲突，相反，他选择的名称不会影响任何其他程序。
 
-If the developer implements a function that has the same name but possibly a binary or programatically different implementation he can increase the version number. When new applications are built against the shared library, they will pick up the latest version of the symbol. However, applications built against earlier versions of the same library will be requesting older versions (e.g. will have older @VER strings in the symbol name they request) and thus get the original implementation. XXX : example
+该方案的一个扩展是符号版本控制。这样，您就可以在同一个库中指定同一符号的多个版本。静态链接器在符号名(类似于@VER)之后附加一些版本信息，这些信息描述了给出的符号的版本。
 
----
 
-[29] You can optionally have a release as a final identifier after the minor number. Generally this is enough to distinguish all the various versions library.
+如果开发人员实现了一个名称相同但可能是二进制或编程方式不同的实现的函数，他可以增加版本号。当根据共享库构建新的应用程序时，它们将获得符号的最新版本。但是，针对同一库的早期版本构建的应用程序将请求旧版本(例如，在它们请求的符号名中包含较旧的@VER字符串)，从而获得原始实现。XXX:示例
 
----
+> [29]您可以选择将一个版本作为次要编号之后的最终标识符。通常，这足以区分所有不同的版本库。
