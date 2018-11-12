@@ -114,7 +114,7 @@ C99標准只是說，結構在內存中按照聲明中指定的順序排列，�
 
 > 7.1的例子。結構體填充例子
 
-```
+```c
 $ cat struct.c
 #include <stdio.h>
 
@@ -197,7 +197,7 @@ $ ./struct-packed
 
 > 7.2的例子。堆棧對齊的例子
 
-```
+```c
 $ cat stack.c
 #include <stdio.h>
 

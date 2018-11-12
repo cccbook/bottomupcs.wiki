@@ -52,7 +52,7 @@ ELF頭有兩個互斥的標志，ET_EXEC和ET_DYN，用於將ELF文件標記為�
 
 ```
   1 
-                $ readelf --dynamic /bin/ls 
+    $ readelf --dynamic /bin/ls 
     
     Dynamic segment at offset 0x22f78 contains 27 entries:
   5   Tag        Type                         Name/Value
@@ -73,7 +73,7 @@ ELF頭有兩個互斥的標志，ET_EXEC和ET_DYN，用於將ELF文件標記為�
 
 ```
   1 
-                $ ldd /bin/ls
+    $ ldd /bin/ls
             librt.so.1 => /lib/tls/librt.so.1 (0x2000000000058000)
             libacl.so.1 => /lib/libacl.so.1 (0x2000000000078000)
   5         libc.so.6.1 => /lib/tls/libc.so.6.1 (0x2000000000098000)
@@ -107,7 +107,7 @@ ELF允許可執行程序指定一個解釋器，這個程序應該用於運行�
 
 ```
   1 
-            ianw@lime:~/programs/csbu$ readelf --headers /bin/ls
+    ianw@lime:~/programs/csbu$ readelf --headers /bin/ls
     
     Program Headers:
   5   Type           Offset             VirtAddr           PhysAddr
@@ -156,7 +156,7 @@ Address | Action
 
 ```
   1 
-              typedef struct {
+    typedef struct {
       Elf32_Addr    r_offset;  <--- address to fix
       Elf32_Word    r_info;    <--- symbol table pointer and relocation type
   5 }
@@ -189,7 +189,7 @@ r_offset字段指需要修復的文件中的偏移量。r_info字段指定了重
 
 ```
   1 
-                $ cat addendtest.c
+    $ cat addendtest.c
     extern int i[4];
     int *j = i + 2;
   5 
@@ -272,7 +272,7 @@ GOT對每個進程都是私有的，進程必須具有對它的寫權限。相�
 
 ```
   1 
-                $ cat got.c
+    $ cat got.c
     extern int i;
     
   5 void test(void)
@@ -364,7 +364,7 @@ GOT對每個進程都是私有的，進程必須具有對它的寫權限。相�
 
 ```
   1 
-                $ readelf --relocs ./got.so
+    $ readelf --relocs ./got.so
     
     Relocation section '.rela.dyn' at offset 0x3f8 contains 1 entries:
   5   Offset          Info           Type           Sym. Value    Sym. Name + Addend
@@ -419,7 +419,7 @@ GOT對每個進程都是私有的，進程必須具有對它的寫權限。相�
 
 ```
   1 
-                $ cat hello.c
+    $ cat hello.c
     #include <stdio.h>
     
   5 int main(void)
@@ -455,7 +455,7 @@ GOT對每個進程都是私有的，進程必須具有對它的寫權限。相�
 
 ```
   1 
-                4000000000000790 <main>:
+    4000000000000790 <main>:
     4000000000000790:       00 08 15 08 80 05       [MII]       alloc r33=ar.pfs,5,4,0
     4000000000000796:       20 02 30 00 42 60                   mov r34=r12
   5 400000000000079c:       04 08 00 84                         mov r35=r1
@@ -568,7 +568,7 @@ GOT對每個進程都是私有的，進程必須具有對它的寫權限。相�
 
 ```
   1 
-                40000000000004c0 <.plt>:
+    40000000000004c0 <.plt>:
     40000000000004c0:       0b 10 00 1c 00 21       [MMI]       mov r2=r14;;
     40000000000004c6:       e0 00 08 00 48 00                   addl r14=0,r2
   5 40000000000004cc:       00 00 04 00                         nop.i 0x0;;
@@ -622,7 +622,7 @@ GOT對每個進程都是私有的，進程必須具有對它的寫權限。相�
 
 ```
   1 
-                $ objdump --disassemble-all ./hello 
+    $ objdump --disassemble-all ./hello 
     Disassembly of section .got:
     
   5 6000000000000ec0 <.got>:
@@ -709,7 +709,7 @@ GOT對每個進程都是私有的，進程必須具有對它的寫權限。相�
 
 ```
   1 
-                /* Set up the loaded object described by L so its unrelocated PLT
+    /* Set up the loaded object described by L so its unrelocated PLT
        entries will jump to the on-demand fixup code in dl-runtime.c.  */
     
   5 static inline int __attribute__ ((unused, always_inline))
@@ -873,7 +873,7 @@ r16我們從動態鏈接器初始化的值加載，如前所述。一旦准備�
 
 ```
   1 
-                typedef struct {
+    typedef struct {
               Elf32_Word    st_name;
               Elf32_Addr    st_value;
   5           Elf32_Word    st_size;
@@ -917,7 +917,7 @@ st_shndx | Index of the section this symbol resides in (see st_value
 
 ```
   1 
-                $ cat test.c
+    $ cat test.c
     static int static_variable;
     
   5 extern int extern_variable;
@@ -989,7 +989,7 @@ st_shndx | Index of the section this symbol resides in (see st_value
 
 ```
   1 
-                  $ cat override.c
+    $ cat override.c
     #define _GNU_SOURCE 1
     #include <stdio.h>
   5 #include <stdlib.h>
@@ -1061,7 +1061,7 @@ st_shndx | Index of the section this symbol resides in (see st_value
 
 ```
   1 
-                  $ cat Makefile
+    $ cat Makefile
     all: test testsym
     
   5 clean:
