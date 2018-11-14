@@ -347,8 +347,8 @@ Often we do not want the standard file descriptors mentioned in the section call
 
 名稱 | 命令	| 描述	| 示例
 -----|-----|-------|------------------------------
-重定向文件 	| 	> filename	| 文件名|從標準輸出所有輸出並將其放入文件名。注意，使用>>將附加到文件，而不是覆蓋它		| 	ls > filename
-從文件讀取	| 	< filename	| 將文件中的所有數據複製到程序| echo的標準輸入	| echo < filename
+重定向文件 	| 	> filename	| 從標準輸出所有輸出並將其放入文件名。注意，使用>>將附加到文件，而不是覆蓋它		| 	ls > filename
+從文件讀取	| 	< filename	| 將文件中的所有數據複製到程序	| echo < filename
 管道 pipe |  `program1 | program2` | 	從程序1的標準中取出所有東西，並將其傳遞給程序2	| `ls | more`
 
 ## 實作管道 Implementing pipe
