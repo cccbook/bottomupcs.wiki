@@ -837,7 +837,9 @@ r16我們從動態鏈接器初始化的值加載，如前所述。一旦准備�
 一般過程如下圖所示。
 
 
-> 圖9.2。sonam
+> 圖9.2。soname
+
+![](http://www.bottomupcs.com/chapter08/figures/libs.png)
 
 
 描述soname系統
