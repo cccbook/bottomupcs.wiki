@@ -609,8 +609,7 @@ To be completely safe programmers need to never assume the size of any of their 
 
 > 表2.13。標準整數類型和大小 (Standard Integer Types and Sizes)
 
-| C99最小尺寸(比特)|普通尺寸(32位架構)
-型態 Type | C99最小尺寸(比特) C99 minimum size (bits) | 普通尺寸(32位架構) Common size (32 bit architecture)
+Type 型態 | C99最小尺寸(比特) C99 minimum size (bits) | 普通尺寸(32位架構) Common size (32 bit architecture)
 -----|---|-------
 char | 8 | 8
 short | 16 | 16
