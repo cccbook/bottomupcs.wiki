@@ -430,8 +430,8 @@ We can also use the same repeated division scheme to change the base of a number
 
 商 Quotient     |     | 餘數 Remainder | 
 -------------|-----|------------------ 
-20310 ÷ 16 = | 	12 | 11 (0xB) | 
-1210 ÷ 16 =  | 0   | 12 (0xC) | ↑
+203<sub>10</sub> ÷ 16 = | 	12 | 11 (0xB) | 
+12<sub>10</sub> ÷ 16 =  | 0   | 12 (0xC) | ↑
 
 因此，十六進制中的203是0xCB。
 
